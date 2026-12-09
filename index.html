@@ -3,15 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ToonForge 3D — Free 3D Explainer Shorts Studio</title>
-  <meta name="description" content="Turn any idea into a viral 3D animated YouTube Short, TikTok, or Reel right in your browser. 100% free, no watermark, 1080p MP4 export." />
-  <meta property="og:title" content="ToonForge 3D — Free 3D Explainer Shorts Studio" />
-  <meta property="og:description" content="Paste AI-generated 3D scenes, add your voiceover, and export crisp 1080p MP4 videos directly in your browser." />
-  <meta property="og:type" content="website" />
+  <title>ToonForge 3D — Realistic 3D Explainer Shorts Studio</title>
+  <meta name="description" content="Claude writes the script and the 3D Three.js scene code, you add the voiceover, and the MP4 video is rendered right in your browser. 100% free." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- NAVBAR -->
   <nav class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
@@ -23,41 +19,41 @@
         <a href="#how-it-works">How It Works</a>
         <a href="#faq">FAQ</a>
       </div>
-      <a href="#studio" class="btn btn-primary btn-sm">Start Creating</a>
+      <a href="#studio" class="btn btn-primary btn-sm">Open Studio</a>
     </div>
   </nav>
 
-  <!-- HERO -->
   <header class="hero">
     <div class="container hero-inner">
-      <div class="pill">100% Free • Runs in Your Browser • Zero Watermark</div>
-      <h1>Create Viral <span class="gradient-text">3D Explainer Shorts</span> in Minutes</h1>
+      <div class="pill">Realistic 3D Explainer Engine • Custom Three.js Code • 1080p MP4</div>
+      <h1>Realistic <span class="gradient-text">3D Explainer Shorts</span> From Your Voiceover</h1>
       <p class="hero-sub">
-        Generate a 3D scene script with Claude or ChatGPT, add your voiceover, preview live in WebGL, and export crisp <strong>1080p MP4</strong> videos with animated captions, SFX, and music.
+        Claude writes the narration script and custom Three.js 3D scene code, you record or upload the voiceover, and the entire MP4 video renders right here in your browser.
       </p>
       <div class="hero-pills">
-        <span>9:16 Shorts &amp; TikTok</span>
-        <span>16:9 YouTube</span>
-        <span>Animated Word Captions</span>
-        <span>Local MP4 Export</span>
+        <span>X-Ray Cutaways</span>
+        <span>Instanced Block Swarms</span>
+        <span>3D Dimension Lines</span>
+        <span>Physics Debris &amp; Camera Shake</span>
       </div>
     </div>
   </header>
 
-  <!-- MAIN STUDIO -->
   <main id="studio" class="container studio-layout">
     <div class="studio-left">
       <!-- STEP 1 -->
       <section class="card">
         <div class="card-head">
-          <h2><span class="step-badge">1</span> Generate Your 3D Script</h2>
-          <span class="tag">Works with Claude, ChatGPT &amp; Gemini</span>
+          <h2><span class="step-badge">1</span> Get the Script &amp; 3D Code from Claude</h2>
+          <span class="tag">Free Claude Plan Works</span>
         </div>
         <p class="hint">
-          Enter any topic below, copy the tailored Master Prompt, and paste it into your favorite AI. It will give you a narration script and a ready-to-paste 3D JSON scene block.
+          1. Copy the Master Prompt and paste it into a new Claude chat (or type your topic first to embed it automatically).<br />
+          2. Claude replies with your voiceover script and full Three.js 3D scene code.<br />
+          <strong>Best topics:</strong> legendary objects (Trojan Horse, trebuchet, Viking longship), ancient wonders, rockets, ships, machines, and things counted or stacked.
         </p>
         <div class="topic-row">
-          <input id="topicInput" type="text" placeholder="e.g. How Black Holes Bend Time" />
+          <input id="topicInput" type="text" placeholder="Optional: type topic (e.g. How a Viking Longship Crossed the Atlantic) or leave blank" />
           <button id="copyPromptBtn" class="btn btn-primary">Copy Master Prompt</button>
         </div>
         <div class="quick-links">
@@ -70,43 +66,46 @@
       <!-- STEP 2 -->
       <section class="card">
         <div class="card-head">
-          <h2><span class="step-badge">2</span> Add Voiceover Audio</h2>
+          <h2><span class="step-badge">2</span> Upload or Record Your Voiceover</h2>
           <button id="clearAudioBtn" class="btn btn-ghost btn-sm" style="display:none;">Remove Audio</button>
         </div>
         <p class="hint">
-          Upload an <code>.mp3</code>, <code>.wav</code>, or <code>.m4a</code> recording (or record right now with your mic). Your 3D scenes automatically sync to the exact length of your voiceover.
+          Read Claude's script word for word (a phone voice memo or AI voice like ElevenLabs works great). Supports <code>.mp3</code>, <code>.wav</code>, and <code>.m4a</code>.
         </p>
         <div class="audio-actions">
           <label class="dropzone" for="audioInput" id="dropzone">
             <input id="audioInput" type="file" accept="audio/*" hidden />
-            <strong>Click to upload voiceover</strong>
-            <span>or drag &amp; drop MP3, WAV, M4A</span>
+            <strong>Choose voiceover file or drop it here</strong>
+            <span>MP3, WAV, M4A</span>
           </label>
           <button id="recordBtn" class="btn btn-ghost record-btn">● Record Mic</button>
         </div>
-        <div id="audioStatus" class="status">No voiceover loaded yet (preview &amp; export still work with SFX + music).</div>
+        <div id="audioStatus" class="status">No voiceover uploaded yet (preview &amp; export still work with default shot timings).</div>
       </section>
 
       <!-- STEP 3 -->
       <section class="card">
         <div class="card-head">
-          <h2><span class="step-badge">3</span> Paste 3D Scene JSON</h2>
-          <button id="loadJsonBtn" class="btn btn-primary btn-sm">Apply Scene</button>
+          <h2><span class="step-badge">3</span> Paste the 3D Code &amp; Build Preview</h2>
+          <div style="display:flex; gap:8px;">
+            <button id="pasteClipBtn" class="btn btn-ghost btn-sm">Paste from Clipboard</button>
+            <button id="loadJsonBtn" class="btn btn-primary btn-sm">Build Preview</button>
+          </div>
         </div>
         <div class="example-bar">
-          <span>Try an example:</span>
-          <button class="chip" data-example="pyramid">Great Pyramid</button>
-          <button class="chip" data-example="rocket">Space Rocket</button>
-          <button class="chip" data-example="bitcoin">Bitcoin 21M</button>
+          <span>Try a 3D showcase:</span>
+          <button class="chip" data-example="pyramid">Great Pyramid (550 Blocks + X-Ray)</button>
+          <button class="chip" data-example="trojan">Trojan Horse (Cutaway)</button>
+          <button class="chip" data-example="trebuchet">Medieval Trebuchet (Physics Smash)</button>
         </div>
-        <textarea id="jsonInput" spellcheck="false" placeholder="Paste the JSON code block from Claude or ChatGPT here..."></textarea>
+        <textarea id="jsonInput" spellcheck="false" placeholder="Paste the full Three.js 3D scene code from Claude here..."></textarea>
         <div id="jsonStatus" class="status"></div>
       </section>
 
       <!-- STEP 4 -->
       <section class="card">
         <div class="card-head">
-          <h2><span class="step-badge">4</span> Style &amp; Export MP4</h2>
+          <h2><span class="step-badge">4</span> Export the Video</h2>
           <span class="tag">30 fps H.264 + AAC</span>
         </div>
 
@@ -144,11 +143,11 @@
           </label>
 
           <label class="control">
-            <span>Background Music</span>
+            <span>Soft Music</span>
             <select id="optMusic">
               <option value="ambient" selected>Soft Ambient</option>
-              <option value="lofi">Lo-Fi Chords</option>
-              <option value="epic">Epic Drone</option>
+              <option value="lofi">Lo-Fi Pulse</option>
+              <option value="epic">Cinematic Drone</option>
               <option value="none">Off</option>
             </select>
           </label>
@@ -156,14 +155,14 @@
           <label class="control">
             <span>Aspect Ratio</span>
             <select id="optAspect">
-              <option value="9:16" selected>9:16 (Shorts / TikTok)</option>
+              <option value="9:16" selected>9:16 (Shorts / Reels)</option>
               <option value="1:1">1:1 (Square)</option>
               <option value="16:9">16:9 (YouTube)</option>
             </select>
           </label>
 
           <label class="control">
-            <span>Export Quality</span>
+            <span>Quality</span>
             <select id="optQuality">
               <option value="1080" selected>1080p Full HD</option>
               <option value="720">720p HD (Faster)</option>
@@ -172,9 +171,9 @@
         </div>
 
         <button id="exportBtn" class="btn btn-accent export-btn">
-          Export MP4 Video
+          Export MP4
         </button>
-        <p class="export-tip">Keep this browser tab open &amp; visible while exporting for fastest encoding.</p>
+        <p class="export-tip">Keep this tab open and visible while exporting.</p>
 
         <div id="progressWrap" class="progress-wrap">
           <div id="progressBar" class="progress-bar"></div>
@@ -188,8 +187,8 @@
       <div class="card preview-card">
         <div class="preview-header">
           <span class="live-dot"></span>
-          <strong>Live 3D Preview</strong>
-          <span id="sceneBadge" class="scene-badge">Scene 1 / 4</span>
+          <strong>3D Viewport Preview</strong>
+          <span id="sceneBadge" class="scene-badge">Shot 1 / 5</span>
         </div>
 
         <div id="stageFrame" class="stage-frame ratio-9-16">
@@ -197,7 +196,7 @@
         </div>
 
         <div class="timeline-box">
-          <input id="seekBar" type="range" min="0" max="15" step="0.01" value="0" />
+          <input id="seekBar" type="range" min="0" max="20" step="0.01" value="0" />
           <div class="time-meta">
             <span id="timeLabel">0.0s / 0.0s</span>
             <span id="aspectLabel">9:16 • 30 fps</span>
@@ -212,59 +211,48 @@
     </aside>
   </main>
 
-  <!-- HOW IT WORKS -->
   <section id="how-it-works" class="container section-block">
-    <h2 class="section-title">How It Works</h2>
+    <h2 class="section-title">4 Tips So It Works First Time</h2>
     <div class="steps-grid">
       <div class="card info-card">
-        <div class="info-num">01</div>
-        <h3>Prompt Any AI</h3>
-        <p>Copy our structured Master Prompt into Claude, ChatGPT, or Gemini. It writes your narration and directs every 3D object, camera angle, and animation.</p>
+        <div class="info-num">TIP 01</div>
+        <h3>Start a Fresh Chat</h3>
+        <p>Start a new Claude chat for each video and paste the Master Prompt so Claude focuses 100% on the Three.js scene architecture.</p>
       </div>
       <div class="card info-card">
-        <div class="info-num">02</div>
-        <h3>Add Your Voice</h3>
-        <p>Drop in an ElevenLabs, CapCut, or phone recording—or hit Record right here. The timeline automatically aligns your scenes and captions.</p>
+        <div class="info-num">TIP 02</div>
+        <h3>Copy the Whole Code Block</h3>
+        <p>Use Claude's copy button on the JavaScript code block—or click "Paste from Clipboard" in Step 3—down to the very last bracket.</p>
       </div>
       <div class="card info-card">
-        <div class="info-num">03</div>
-        <h3>Export 1080p MP4</h3>
-        <p>Our WebCodecs engine renders every 3D frame cleanly at 30fps and mixes voice, SFX, and music into a ready-to-post MP4 on your own device.</p>
+        <div class="info-num">TIP 03</div>
+        <h3>Keep the Tab Open</h3>
+        <p>During MP4 export, your browser renders every 3D frame at 1080p 30fps via WebCodecs. Keep the tab in front until the download completes.</p>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
   <section id="faq" class="container section-block">
-    <h2 class="section-title">Frequently Asked Questions</h2>
+    <h2 class="section-title">FAQ</h2>
     <div class="faq-list">
       <details class="card faq-item" open>
-        <summary>Is ToonForge 3D really 100% free with no watermark?</summary>
-        <p>Yes! Because all 3D rendering and MP4 video encoding happens directly inside your browser using WebGL and WebCodecs, there are zero cloud rendering fees.</p>
+        <summary>What kind of 3D code does this engine run?</summary>
+        <p>It runs real Three.js JavaScript paired with our built-in ToonKit (<code>TK</code>) procedural library—supporting instanced meshes, procedural stone/wood/metal bump textures, X-ray glass cutaways, 3D dimension callouts, scale human figures, and physics debris.</p>
       </details>
       <details class="card faq-item">
-        <summary>Which browsers support MP4 export?</summary>
-        <p>Chrome, Edge, Brave, Arc, Opera, and Safari 16.4+ support WebCodecs H.264 MP4 export. Note that the website must be served over HTTPS (GitHub Pages and Name.com SSL both provide this automatically).</p>
-      </details>
-      <details class="card faq-item">
-        <summary>Can I monetize videos made with this studio?</summary>
-        <p>Yes. Every video, caption, and procedural audio track rendered here is yours to publish on YouTube Shorts, TikTok, Instagram Reels, or client projects.</p>
-      </details>
-      <details class="card faq-item">
-        <summary>Why do I need to keep the tab open while exporting?</summary>
-        <p>Modern browsers pause background tabs to save battery. Keeping the tab visible ensures smooth, fast frame-by-frame encoding.</p>
+        <summary>Does it work on phones as well as laptops?</summary>
+        <p>Yes. Any modern mobile or desktop browser with WebGL and WebCodecs (Chrome, Edge, Safari 16.4+) can preview and export MP4 videos locally.</p>
       </details>
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-inner">
       <div class="brand">
         <span class="brand-icon">3D</span>
         <span>Toon<strong>Forge</strong></span>
       </div>
-      <p>Built with Three.js, Web Audio API &amp; WebCodecs. Runs 100% client-side.</p>
+      <p>Powered by Three.js r170, ToonKit Procedural 3D &amp; WebCodecs MP4.</p>
     </div>
   </footer>
 

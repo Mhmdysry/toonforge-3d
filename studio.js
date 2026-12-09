@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -1971,6 +1972,195 @@ recordBtn.addEventListener('click', async () => {
   }
 });
 
+// ============================================================================
+// UPGRADE: DRACO 20 .GLB CATALOG + 3D MOUSE ORBIT + KOKORO-82M AI VOICEOVER
+// ============================================================================
+const dracoLoader = new DRACOLoader();
+dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+const mainGltfLoader = new GLTFLoader();
+mainGltfLoader.setDRACOLoader(dracoLoader);
+
+TK.gltf = {
+  catalog: {
+    soldier: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/Soldier.glb',
+    robot: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/RobotExpressive/RobotExpressive.glb',
+    horse: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/Horse.glb',
+    flamingo: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/Flamingo.glb',
+    parrot: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/Parrot.glb',
+    stork: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/Stork.glb',
+    ferrari: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/ferrari.glb',
+    fox: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb',
+    helmet: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb',
+    flight_helmet: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/FlightHelmet/glTF-Binary/FlightHelmet.glb',
+    lantern: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Lantern/glTF-Binary/Lantern.glb',
+    car: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb',
+    camera: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/AntiqueCamera/glTF-Binary/AntiqueCamera.glb',
+    boombox: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/BoomBox/glTF-Binary/BoomBox.glb',
+    brain: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/BrainStem/glTF-Binary/BrainStem.glb',
+    cesium_man: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/glTF-Binary/CesiumMan.glb',
+    duck: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Duck/glTF-Binary/Duck.glb',
+    avocado: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Avocado/glTF-Binary/Avocado.glb',
+    water_bottle: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/WaterBottle/glTF-Binary/WaterBottle.glb',
+    fish: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/BarramundiFish/glTF-Binary/BarramundiFish.glb'
+  },
+  _cache: new Map(),
+  _mixers: [],
+  add(nameOrUrl, parentGroup, opts = {}) {
+    const key = String(nameOrUrl || 'robot').toLowerCase().trim();
+    const url = TK.gltf.catalog[key] || nameOrUrl;
+    const holder = new THREE.Group();
+    if (opts.pos) holder.position.copy(TK.v3(opts.pos));
+    if (opts.rotY !== undefined) holder.rotation.y = opts.rotY;
+    parentGroup.add(holder);
+
+    const mount = (gltf) => {
+      let model;
+      try { model = SkeletonUtils.clone(gltf.scene); }
+      catch { model = gltf.scene.clone(true); }
+
+      const box1 = new THREE.Box3().setFromObject(model);
+      const sz = box1.getSize(new THREE.Vector3());
+      const maxDim = Math.max(sz.x, sz.y, sz.z) || 1;
+      const targetSize = opts.size || (opts.scale ? opts.scale * 2.4 : 2.6);
+      model.scale.setScalar(targetSize / maxDim);
+
+      const box2 = new THREE.Box3().setFromObject(model);
+      const center = box2.getCenter(new THREE.Vector3());
+      model.position.set(-center.x, -box2.min.y, -center.z);
+      model.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+      holder.add(model);
+
+      if (gltf.animations && gltf.animations.length) {
+        const mixer = new THREE.AnimationMixer(model);
+        const clip = (opts.anim && THREE.AnimationClip.findByName(gltf.animations, opts.anim)) || gltf.animations[0];
+        mixer.clipAction(clip).play();
+        const entry = { mixer, speed: opts.speed || 1, holder };
+        TK.gltf._mixers.push(entry);
+        holder.userData.setTime = (t) => mixer.setTime(t * entry.speed);
+      }
+      renderPreview();
+    };
+
+    if (TK.gltf._cache.has(url)) mount(TK.gltf._cache.get(url));
+    else mainGltfLoader.load(url, (gltf) => { TK.gltf._cache.set(url, gltf); mount(gltf); });
+    return holder;
+  }
+};
+
+// Interactive 3D Viewport Mouse/Touch Orbiting (Drag to rotate, double-click to reset)
+let orbitYaw = 0, orbitPitch = 0, orbitZoom = 1, isDraggingCanvas = false, lastMouseX = 0, lastMouseY = 0;
+previewCanvas.style.cursor = 'grab';
+previewCanvas.addEventListener('pointerdown', (e) => {
+  isDraggingCanvas = true; lastMouseX = e.clientX; lastMouseY = e.clientY;
+  previewCanvas.style.cursor = 'grabbing';
+});
+window.addEventListener('pointermove', (e) => {
+  if (!isDraggingCanvas) return;
+  orbitYaw -= (e.clientX - lastMouseX) * 0.008;
+  orbitPitch = TK.clamp(orbitPitch + (e.clientY - lastMouseY) * 0.006, -0.6, 0.8);
+  lastMouseX = e.clientX; lastMouseY = e.clientY;
+  if (!isPlaying) renderPreview();
+});
+window.addEventListener('pointerup', () => {
+  isDraggingCanvas = false; previewCanvas.style.cursor = 'grab';
+});
+previewCanvas.addEventListener('dblclick', () => {
+  orbitYaw = 0; orbitPitch = 0; orbitZoom = 1;
+  if (!isPlaying) renderPreview();
+});
+
+const _origLookAt = camera.lookAt.bind(camera);
+camera.lookAt = function(x, y, z) {
+  const target = (x instanceof THREE.Vector3) ? x : new THREE.Vector3(x, y, z);
+  if (orbitYaw !== 0 || orbitPitch !== 0 || orbitZoom !== 1) {
+    const offset = camera.position.clone().sub(target).multiplyScalar(orbitZoom);
+    offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), orbitYaw);
+    offset.y = Math.max(0.4, offset.y + orbitPitch * 4);
+    camera.position.copy(target).add(offset);
+  }
+  TK.gltf._mixers.forEach(m => {
+    if (m.holder.parent && m.holder.parent.visible) m.mixer.setTime(currentTime * m.speed);
+  });
+  return _origLookAt(target.x, target.y, target.z);
+};
+
+// In-Browser Free Kokoro-82M Neural AI Voiceover Generator (Auto-injected into Step 2)
+(function injectKokoroTTS() {
+  if (!dropzone || document.getElementById('kokoroBar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'kokoroBar';
+  bar.style.cssText = 'display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;background:#0b0e18;padding:10px;border-radius:10px;border:1px solid #252e46;';
+  bar.innerHTML = `
+    <span style="font-size:12.5px;font-weight:700;color:#facc15;">⚡ Free AI Voiceover (Kokoro-82M):</span>
+    <select id="kokoroVoice" style="background:#161d30;color:#f8fafc;border:1px solid #252e46;border-radius:7px;padding:6px 10px;font-size:12.5px;">
+      <option value="am_adam" selected>Adam · Deep American Narrator</option>
+      <option value="am_michael">Michael · Energetic Storyteller</option>
+      <option value="af_heart">Heart · Warm Female Narrator</option>
+      <option value="bm_george">George · British Documentary</option>
+      <option value="bf_emma">Emma · British Clear</option>
+    </select>
+    <button id="genKokoroBtn" class="btn btn-primary btn-sm" style="margin-left:auto;">🎙️ Auto-Generate &amp; Sync Voiceover</button>
+  `;
+  dropzone.parentElement.insertAdjacentElement('afterend', bar);
+
+  let kokoroEngine = null;
+  const genBtn = document.getElementById('genKokoroBtn');
+  genBtn.addEventListener('click', async () => {
+    if (!project || !project.shots?.length) return;
+    stopPlayback();
+    genBtn.disabled = true;
+    try {
+      if (!kokoroEngine) {
+        audioStatus.className = 'status';
+        audioStatus.textContent = 'Loading Kokoro-82M AI Voice model (~86 MB, cached after first run)...';
+        const { KokoroTTS } = await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
+        kokoroEngine = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'q8', device: 'wasm' });
+      }
+
+      const voice = document.getElementById('kokoroVoice').value;
+      const chunks = [];
+      let sampleRate = 24000;
+
+      for (let i = 0; i < project.shots.length; i++) {
+        const line = (project.shots[i].narration || project.shots[i].text || '').trim();
+        audioStatus.textContent = `Synthesizing AI voice for Shot ${i + 1} of ${project.shots.length}...`;
+        await new Promise(r => setTimeout(r, 10));
+        if (!line) continue;
+
+        const out = await kokoroEngine.generate(line, { voice });
+        sampleRate = out.sampling_rate || 24000;
+        const pauseSamples = Math.floor(sampleRate * 0.28);
+        const padded = new Float32Array(out.audio.length + pauseSamples);
+        padded.set(out.audio, 0);
+        chunks.push(padded);
+        project.shots[i].duration = padded.length / sampleRate;
+      }
+
+      const totalLen = chunks.reduce((a, c) => a + c.length, 0);
+      const tmpCtx = new AudioContext();
+      const audioBuf = tmpCtx.createBuffer(1, totalLen, sampleRate);
+      const channel = audioBuf.getChannelData(0);
+      let offset = 0;
+      chunks.forEach(c => { channel.set(c, offset); offset += c.length; });
+      await tmpCtx.close();
+
+      uploadedAudioBuffer = audioBuf;
+      clearAudioBtn.style.display = 'inline-flex';
+      buildTimelineAndMeshes(project);
+      currentTime = 0;
+      renderPreview();
+
+      audioStatus.className = 'status ok';
+      audioStatus.textContent = `✓ Generated ${audioBuf.duration.toFixed(1)}s AI voiceover & synced every 3D shot to its exact spoken sentence!`;
+    } catch (err) {
+      console.error(err);
+      audioStatus.className = 'status err';
+      audioStatus.textContent = `Kokoro TTS error: ${err.message}`;
+    } finally {
+      genBtn.disabled = false;
+    }
+  });
+})();
 jsonInput.value = SHOWCASE_SCRIPTS.pyramid;
 loadProjectFromText();
 updatePreviewAspect();

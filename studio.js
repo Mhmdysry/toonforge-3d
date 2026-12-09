@@ -11,14 +11,13 @@ function getProceduralTexture(kind, baseHex = '#d6b87c') {
   if (textureCache.has(key)) return textureCache.get(key);
 
   const c = document.createElement('canvas');
-  c.width = 512;
-  c.height = 512;
+  c.width = 512; c.height = 512;
   const ctx = c.getContext('2d');
   ctx.fillStyle = baseHex;
   ctx.fillRect(0, 0, 512, 512);
 
   if (kind === 'stone') {
-    for (let i = 0; i < 4000; i++) {
+    for (let i = 0; i < 3800; i++) {
       const x = ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 * 512;
       const y = ((Math.sin(i * 78.233) * 43758.5453) % 1 + 1) % 1 * 512;
       ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.09)' : 'rgba(255,255,255,0.08)';
@@ -26,19 +25,17 @@ function getProceduralTexture(kind, baseHex = '#d6b87c') {
     }
     ctx.strokeStyle = 'rgba(0,0,0,0.32)';
     ctx.lineWidth = 4;
-    const rows = 8, rowH = 512 / rows;
-    for (let r = 0; r < rows; r++) {
-      const y = r * rowH;
+    for (let r = 0; r < 8; r++) {
+      const y = r * 64;
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
       for (let x = (r % 2) * 64; x < 512; x += 128) {
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + rowH); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 64); ctx.stroke();
       }
     }
   } else if (kind === 'wood') {
-    for (let i = 0; i < 160; i++) {
-      const y = (i / 160) * 512;
+    for (let i = 0; i < 150; i++) {
       ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.05)';
-      ctx.fillRect(0, y, 512, 3);
+      ctx.fillRect(0, (i / 150) * 512, 512, 3);
     }
     ctx.strokeStyle = 'rgba(0,0,0,0.38)';
     ctx.lineWidth = 3;
@@ -79,8 +76,7 @@ const TK = {
   easeInOut(t) { const x = TK.clamp(t); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; },
   elastic(t) {
     const x = TK.clamp(t);
-    if (x === 0 || x === 1) return x;
-    return Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * ((2 * Math.PI) / 3)) + 1;
+    return (x === 0 || x === 1) ? x : Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * ((2 * Math.PI) / 3)) + 1;
   },
 
   mat: {
@@ -135,12 +131,10 @@ const TK = {
       return TK.mesh.shadow(m);
     },
     arch(w = 3.2, h = 4.0, d = 1.0, mat, pos) {
-      const g = new THREE.Group();
-      const m = mat || TK.mat.stone();
-      const pillarW = w * 0.24;
-      g.add(TK.mesh.box(pillarW, h * 0.65, d, m, [-w / 2 + pillarW / 2, h * 0.325, 0]));
-      g.add(TK.mesh.box(pillarW, h * 0.65, d, m, [w / 2 - pillarW / 2, h * 0.325, 0]));
-      const ring = new THREE.Mesh(new THREE.TorusGeometry((w - pillarW) / 2, pillarW * 0.55, 12, 24, Math.PI), m);
+      const g = new THREE.Group(), m = mat || TK.mat.stone(), pw = w * 0.24;
+      g.add(TK.mesh.box(pw, h * 0.65, d, m, [-w / 2 + pw / 2, h * 0.325, 0]));
+      g.add(TK.mesh.box(pw, h * 0.65, d, m, [w / 2 - pw / 2, h * 0.325, 0]));
+      const ring = new THREE.Mesh(new THREE.TorusGeometry((w - pw) / 2, pw * 0.55, 12, 24, Math.PI), m);
       ring.position.y = h * 0.65;
       g.add(TK.mesh.shadow(ring));
       if (pos) g.position.copy(TK.v3(pos));
@@ -153,8 +147,7 @@ const TK = {
       return TK.mesh.shadow(m);
     },
     column(r = 0.35, h = 3.6, mat, pos) {
-      const g = new THREE.Group();
-      const m = mat || TK.mat.stone('#f1f5f9');
+      const g = new THREE.Group(), m = mat || TK.mat.stone('#f1f5f9');
       g.add(TK.mesh.box(r * 2.6, h * 0.08, r * 2.6, m, [0, h * 0.04, 0]));
       g.add(TK.mesh.cyl(r * 0.88, r, h * 0.84, m, [0, h * 0.5, 0], 16));
       g.add(TK.mesh.box(r * 2.8, h * 0.08, r * 2.8, m, [0, h * 0.96, 0]));
@@ -162,11 +155,8 @@ const TK = {
       return g;
     },
     gear(r = 1.2, teeth = 12, thickness = 0.3, mat, pos) {
-      const g = new THREE.Group();
-      const m = mat || TK.mat.metal();
-      const core = TK.mesh.cyl(r * 0.85, r * 0.85, thickness, m, [0, 0, 0], 24);
-      core.rotation.x = Math.PI / 2;
-      g.add(core);
+      const g = new THREE.Group(), m = mat || TK.mat.metal();
+      g.add(TK.mesh.cyl(r * 0.85, r * 0.85, thickness, m, [0, 0, 0], 24).rotateX(Math.PI / 2));
       for (let i = 0; i < teeth; i++) {
         const a = (i / teeth) * Math.PI * 2;
         const tooth = TK.mesh.box(r * 0.25, r * 0.28, thickness * 0.95, m, [Math.cos(a) * r * 0.92, Math.sin(a) * r * 0.92, 0]);
@@ -177,11 +167,9 @@ const TK = {
       return g;
     },
     boatHull(len = 7.0, w = 2.2, h = 1.2, mat, pos) {
-      const g = new THREE.Group();
-      const m = mat || TK.mat.wood('#6b4226');
+      const g = new THREE.Group(), m = mat || TK.mat.wood('#6b4226');
       const mid = TK.mesh.cyl(w / 2, w * 0.3, len * 0.65, m, [0, h / 2, 0], 16);
-      mid.rotation.z = Math.PI / 2;
-      mid.scale.set(1, 1, 0.65);
+      mid.rotation.z = Math.PI / 2; mid.scale.set(1, 1, 0.65);
       const bow = TK.mesh.cone(w * 0.35, len * 0.28, m, [len * 0.42, h * 0.6, 0], 12);
       bow.rotation.z = -Math.PI / 2.3;
       const stern = TK.mesh.cone(w * 0.35, len * 0.28, m, [-len * 0.42, h * 0.6, 0], 12);
@@ -192,8 +180,7 @@ const TK = {
     },
     human(color = '#38bdf8', scale = 1, hasShield = false) {
       const g = new THREE.Group();
-      const bodyMat = TK.mat.solid(color, 0.4);
-      const skinMat = TK.mat.solid('#f1c27d', 0.5);
+      const bodyMat = TK.mat.solid(color, 0.4), skinMat = TK.mat.solid('#f1c27d', 0.5);
       const legL = TK.mesh.cyl(0.09, 0.08, 0.65, bodyMat, [-0.12, 0.32, 0], 10);
       const legR = TK.mesh.cyl(0.09, 0.08, 0.65, bodyMat, [0.12, 0.32, 0], 10);
       const torso = TK.mesh.box(0.42, 0.62, 0.24, bodyMat, [0, 0.92, 0]);
@@ -225,8 +212,7 @@ const TK = {
       const leafMat = TK.mat.solid('#15803d', 0.6);
       for (let i = 0; i < 6; i++) {
         const leaf = TK.mesh.box(1.3, 0.06, 0.32, leafMat, [0, 2.55, 0]);
-        leaf.rotation.y = (i * Math.PI) / 3;
-        leaf.rotation.z = -0.35;
+        leaf.rotation.y = (i * Math.PI) / 3; leaf.rotation.z = -0.35;
         leaf.position.x = Math.cos((i * Math.PI) / 3) * 0.55;
         leaf.position.z = Math.sin((i * Math.PI) / 3) * 0.55;
         g.add(leaf);
@@ -236,15 +222,10 @@ const TK = {
     }
   },
 
-  // HIGH-DETAIL ONE-LINE PREFABS (Saves 75% of Claude Free Plan Tokens!)
   prefab: {
     pyramid(opts = {}) {
-      const layers = opts.layers || 11;
-      const blockH = opts.blockH || 0.46;
-      const blockW = opts.blockW || 0.72;
-      const color = opts.color || '#dfb873';
-      const g = new THREE.Group();
-      const blocks = [];
+      const layers = opts.layers || 11, blockH = opts.blockH || 0.46, blockW = opts.blockW || 0.72;
+      const g = new THREE.Group(), blocks = [];
       for (let y = 0; y < layers; y++) {
         const side = layers - y;
         for (let ix = 0; ix < side; ix++) {
@@ -261,16 +242,14 @@ const TK = {
       }
       const inst = new THREE.InstancedMesh(
         new THREE.BoxGeometry(blockW * 0.96, blockH * 0.94, blockW * 0.96),
-        TK.mat.stone(color),
+        TK.mat.stone(opts.color || '#dfb873'),
         blocks.length
       );
       inst.castShadow = true; inst.receiveShadow = true;
       g.add(inst);
-
       const capstone = TK.mesh.cone(0.62, 0.75, TK.mat.gold('#facc15'), [0, layers * blockH + 0.35, 0], 4);
       capstone.rotation.y = Math.PI / 4;
       g.add(capstone);
-
       const dummy = new THREE.Object3D();
       g.userData.animateStack = (p) => {
         const sp = TK.clamp(p / 0.82);
@@ -291,51 +270,39 @@ const TK = {
     },
 
     ship(opts = {}) {
-      const g = new THREE.Group();
-      const len = opts.length || 7.2;
+      const g = new THREE.Group(), len = opts.length || 7.2;
       const wood = TK.mat.wood(opts.color || '#6b4226');
       g.add(TK.mesh.boatHull(len, 2.2, 1.2, wood, [0, 0.3, 0]));
-      // Mast, yardarm & billowing striped sail
       g.add(TK.mesh.cyl(0.11, 0.14, 4.8, wood, [0, 2.7, 0], 12));
-      const sail = TK.mesh.box(0.12, 2.7, 2.9, TK.mat.solid(opts.sailColor || '#dc2626', 0.6), [0.22, 3.1, 0]);
-      g.add(sail);
-      // Shields & animated oars along both sides
+      g.add(TK.mesh.box(0.12, 2.7, 2.9, TK.mat.solid(opts.sailColor || '#dc2626', 0.6), [0.22, 3.1, 0]));
       const oars = [];
       for (let i = -3; i <= 3; i++) {
         [-0.95, 0.95].forEach(side => {
-          const shield = TK.mesh.cyl(0.28, 0.28, 0.06, TK.mat.gold('#f59e0b'), [i * 0.75, 0.95, side], 16);
-          shield.rotation.x = Math.PI / 2;
-          g.add(shield);
+          g.add(TK.mesh.cyl(0.28, 0.28, 0.06, TK.mat.gold('#f59e0b'), [i * 0.75, 0.95, side], 16).rotateX(Math.PI / 2));
           const oar = TK.mesh.cyl(0.03, 0.04, 2.2, wood, [i * 0.75, 0.75, side * 1.4], 8);
           oar.rotation.x = side > 0 ? 0.95 : -0.95;
           g.add(oar);
-          oars.push({ mesh: oar, side });
+          oars.push({ mesh: oar });
         });
       }
       g.userData.animateRow = (t) => {
         g.rotation.z = Math.sin(t * 2.2) * 0.04;
         g.rotation.x = Math.cos(t * 1.8) * 0.03;
-        oars.forEach((o, i) => {
-          o.mesh.rotation.z = Math.sin(t * 3.8 + (i % 3) * 0.2) * 0.35;
-        });
+        oars.forEach((o, i) => { o.mesh.rotation.z = Math.sin(t * 3.8 + (i % 3) * 0.2) * 0.35; });
       };
       return g;
     },
 
     castleWall(opts = {}) {
-      const g = new THREE.Group();
-      const rows = opts.rows || 8, cols = opts.cols || 8;
-      const bw = 0.88, bh = 0.52, bd = 0.75;
-      const mat = TK.mat.stone(opts.color || '#cbd5e1');
-      const bricks = [];
+      const g = new THREE.Group(), rows = opts.rows || 8, cols = opts.cols || 8;
+      const bw = 0.88, bh = 0.52, bd = 0.75, mat = TK.mat.stone(opts.color || '#cbd5e1'), bricks = [];
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const x0 = opts.x ?? 1.5, y0 = r * bh + bh / 2, z0 = (c - (cols - 1) / 2) * bw;
           const dist = Math.hypot(y0 - 2.3, z0);
           const m = TK.mesh.box(bd, bh * 0.95, bw * 0.95, mat, [x0, y0, z0]);
           g.add(m);
-          const hit = dist < 2.25;
-          const force = Math.max(0, (2.4 - dist) * 4.2);
+          const hit = dist < 2.25, force = Math.max(0, (2.4 - dist) * 4.2);
           bricks.push({
             mesh: m, x0, y0, z0, hit,
             vx: hit ? (2.5 + force * 1.4 + ((r * 7 + c * 13) % 5) * 0.4) : 0,
@@ -362,8 +329,7 @@ const TK = {
 
     rocket(opts = {}) {
       const g = new THREE.Group();
-      const bodyMat = TK.mat.metal(opts.color || '#f8fafc', 0.25);
-      const accentMat = TK.mat.solid('#ef4444', 0.35);
+      const bodyMat = TK.mat.metal(opts.color || '#f8fafc', 0.25), accentMat = TK.mat.solid('#ef4444', 0.35);
       g.add(TK.mesh.cyl(0.68, 0.78, 3.8, bodyMat, [0, 2.2, 0], 24));
       g.add(TK.mesh.cone(0.68, 1.4, accentMat, [0, 4.8, 0], 24));
       for (let i = 0; i < 4; i++) {
@@ -397,8 +363,7 @@ const TK = {
       return g;
     },
     crowd(count = 16, radius = 4.8, color = '#f59e0b', scale = 0.35, hasShield = false) {
-      const g = new THREE.Group();
-      const people = [];
+      const g = new THREE.Group(), people = [];
       for (let i = 0; i < count; i++) {
         const a = (i / count) * Math.PI * 2;
         const h = TK.mesh.human(i % 2 === 0 ? color : '#e2e8f0', scale, hasShield);
@@ -413,12 +378,10 @@ const TK = {
   },
 
   ui: {
-    // Auto-fitting 3D callout card that never overflows its border
     label(text, pos = [0, 4, 0], color = '#facc15', subtext = '', stemHeight = 0) {
       const g = new THREE.Group();
       const c = document.createElement('canvas');
-      c.width = 680;
-      c.height = subtext ? 184 : 132;
+      c.width = 680; c.height = subtext ? 184 : 132;
       const ctx = c.getContext('2d');
 
       ctx.fillStyle = 'rgba(11, 15, 27, 0.93)';
@@ -426,19 +389,16 @@ const TK = {
       ctx.lineWidth = 8;
       ctx.beginPath();
       ctx.roundRect(12, 12, c.width - 24, c.height - 24, 24);
-      ctx.fill();
-      ctx.stroke();
+      ctx.fill(); ctx.stroke();
 
-      const titleStr = String(text);
+      const titleStr = String(text), maxTextW = c.width - 64;
       let titleFont = 44;
       ctx.font = `900 ${titleFont}px system-ui, -apple-system, sans-serif`;
-      const maxTextW = c.width - 64;
-      const measured = ctx.measureText(titleStr).width;
-      if (measured > maxTextW) {
-        titleFont = Math.max(22, Math.floor(titleFont * (maxTextW / measured)));
+      const mW = ctx.measureText(titleStr).width;
+      if (mW > maxTextW) {
+        titleFont = Math.max(20, Math.floor(titleFont * (maxTextW / mW)));
         ctx.font = `900 ${titleFont}px system-ui, -apple-system, sans-serif`;
       }
-
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -448,9 +408,9 @@ const TK = {
         const subStr = String(subtext);
         let subFont = 28;
         ctx.font = `700 ${subFont}px system-ui, -apple-system, sans-serif`;
-        const subM = ctx.measureText(subStr).width;
-        if (subM > maxTextW) {
-          subFont = Math.max(18, Math.floor(subFont * (maxTextW / subM)));
+        const subW = ctx.measureText(subStr).width;
+        if (subW > maxTextW) {
+          subFont = Math.max(16, Math.floor(subFont * (maxTextW / subW)));
           ctx.font = `700 ${subFont}px system-ui, -apple-system, sans-serif`;
         }
         ctx.fillStyle = color;
@@ -460,48 +420,40 @@ const TK = {
       const tex = new THREE.CanvasTexture(c);
       const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
       const aspect = c.width / c.height;
-      sprite.scale.set(0.96 * aspect, 0.96, 1);
+      sprite.scale.set(0.95 * aspect, 0.95, 1);
       sprite.renderOrder = 999;
       g.add(sprite);
 
       if (stemHeight > 0) {
-        const stem = TK.mesh.cyl(0.03, 0.03, stemHeight, TK.mat.glow(color, 1), [0, -stemHeight / 2 - 0.45, 0], 8);
-        const dot = TK.mesh.sphere(0.11, TK.mat.glow(color, 1.5), [0, -stemHeight - 0.45, 0], 10);
-        g.add(stem, dot);
+        g.add(TK.mesh.cyl(0.03, 0.03, stemHeight, TK.mat.glow(color, 1), [0, -stemHeight / 2 - 0.45, 0], 8));
+        g.add(TK.mesh.sphere(0.11, TK.mat.glow(color, 1.5), [0, -stemHeight - 0.45, 0], 10));
       }
       g.position.copy(TK.v3(pos));
       return g;
     },
 
     dimensionLine(from, to, text = '100M', color = '#facc15') {
-      const p1 = TK.v3(from), p2 = TK.v3(to);
-      const dir = p2.clone().sub(p1);
-      const len = dir.length() || 1;
-      const mid = p1.clone().add(p2).multiplyScalar(0.5);
-      const g = new THREE.Group();
-      const mat = TK.mat.glow(color, 1.1);
+      const p1 = TK.v3(from), p2 = TK.v3(to), dir = p2.clone().sub(p1);
+      const len = dir.length() || 1, mid = p1.clone().add(p2).multiplyScalar(0.5);
+      const g = new THREE.Group(), mat = TK.mat.glow(color, 1.1);
       const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, len, 10), mat);
       bar.position.copy(mid);
       bar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
       g.add(bar);
       [p1, p2].forEach(pt => {
         const cap = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.07, 0.45), mat);
-        cap.position.copy(pt);
-        cap.quaternion.copy(bar.quaternion);
+        cap.position.copy(pt); cap.quaternion.copy(bar.quaternion);
         g.add(cap);
       });
       const badge = TK.ui.label(text, mid.clone().add(new THREE.Vector3(0, 0.35, 0.4)), color);
-      badge.scale.setScalar(0.78);
+      badge.scale.setScalar(0.76);
       g.add(badge);
       return g;
     },
 
     arrow3D(from, to, color = '#38bdf8') {
-      const p1 = TK.v3(from), p2 = TK.v3(to);
-      const dir = p2.clone().sub(p1);
-      const len = Math.max(0.5, dir.length());
-      const g = new THREE.Group();
-      const mat = TK.mat.glow(color, 1.0);
+      const p1 = TK.v3(from), p2 = TK.v3(to), dir = p2.clone().sub(p1);
+      const len = Math.max(0.5, dir.length()), g = new THREE.Group(), mat = TK.mat.glow(color, 1.0);
       const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, len - 0.5, 14), mat);
       shaft.position.y = (len - 0.5) / 2;
       const head = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.6, 16), mat);
@@ -530,7 +482,7 @@ function buildMasterPrompt(topic, lang, region, durationPref) {
 - Regional Context: ${chosenRegion}
 - Target Duration: ${chosenDur}
 
-ACTION: Start with a 2-line Producer's Note recommending the ideal duration and shot count for "${cleanTopic}" (and why that pacing lets the story breathe). If Language was set to "Ask me in chat", ask me to confirm my preferred language and duration first; otherwise generate the full VOICEOVER SCRIPT and 3D SCENE CODE right now.`
+ACTION: Start with a 2-line Producer's Note recommending the ideal duration and shot count for "${cleanTopic}" (and why that pacing lets the story breathe). If Language is set to "Ask me in chat", ask me to confirm my preferred language and duration first; otherwise generate the full VOICEOVER SCRIPT and 3D SCENE CODE right now.`
     : `USER PREFERENCES SO FAR:
 - Language: ${chosenLang}
 - Regional Context: ${chosenRegion}
@@ -556,7 +508,7 @@ Never write dry, rushed Wikipedia summaries. Every script MUST follow a natural,
 PACING RULES (NO RUSHING!):
 - Each shot MUST last **5.0 to 6.5 seconds** so the viewer's brain can absorb the 3D scene and camera movement.
 - Speaking rate: **~2.1 words per second** (10 to 13 natural, conversational words per 5.5-second shot).
-- Write the voiceover script, ` + "`narration`" + ` fields, and 3D callout labels in the user's chosen language.
+- Write the voiceover script, \`narration\` fields, and 3D callout labels in the user's chosen language.
 
 ====================================================================
 PART 2: COMPACT, HIGH-DETAIL 3D CODE ARCHITECTURE (FREE-PLAN FRIENDLY)
@@ -900,6 +852,7 @@ const jsonStatus = document.getElementById('jsonStatus');
 const optCaptions = document.getElementById('optCaptions');
 const optHighlight = document.getElementById('optHighlight');
 const optCaptionStyle = document.getElementById('optCaptionStyle');
+const optCaptionPos = document.getElementById('optCaptionPos');
 const optPacing = document.getElementById('optPacing');
 const optSfx = document.getElementById('optSfx');
 const optMusic = document.getElementById('optMusic');
@@ -1055,7 +1008,7 @@ function applyEnvPreset(envName, t) {
 }
 
 // ============================================================================
-// 6. SCENE PARSER & COMPILER (WITH PACING MULTIPLIER)
+// 6. SCENE PARSER & COMPILER
 // ============================================================================
 function disposeGroup(grp) {
   grp.traverse(c => {
@@ -1077,7 +1030,7 @@ function parseUserSceneCode(rawText) {
   try {
     const runner = new Function('THREE', 'TK', `"use strict"; let SCENE = null; ${code}\n return window.SCENE || SCENE;`);
     result = runner(THREE, TK);
-  } catch (err) {
+  } catch {
     const fallbackRunner = new Function('THREE', 'TK', `return (${code});`);
     result = fallbackRunner(THREE, TK);
   }
@@ -1165,8 +1118,7 @@ function updatePreviewAspect() {
 function renderFrameAtTime(t, targetCanvas, targetCtx) {
   if (!project || !timeline.length) return 0;
 
-  const W = targetCanvas.width;
-  const H = targetCanvas.height;
+  const W = targetCanvas.width, H = targetCanvas.height;
   const clampedT = TK.clamp(t, 0, Math.max(0, totalDuration - 0.0001));
   const active = timeline.find(s => clampedT >= s.start && clampedT < s.end) || timeline[timeline.length - 1];
   const localT = clampedT - active.start;
@@ -1185,9 +1137,7 @@ function renderFrameAtTime(t, targetCanvas, targetCtx) {
   }
 
   const camSpec = active.camera || {};
-  const from = camSpec.from || [-8, 5, 13];
-  const to = camSpec.to || [4, 6, 11];
-  const look = camSpec.lookAt || [0, 2.5, 0];
+  const from = camSpec.from || [-8, 5, 13], to = camSpec.to || [4, 6, 11], look = camSpec.lookAt || [0, 2.5, 0];
   const cp = TK.easeInOut(p);
 
   let cx = TK.lerp(from[0], to[0], cp);
@@ -1243,12 +1193,11 @@ function drawCaptions(ctx, wordTimings, t, W, H) {
   const chunkStart = Math.floor(activeWordIdx / chunkSize) * chunkSize;
   const chunk = wordTimings.slice(chunkStart, chunkStart + chunkSize);
 
-  const style = optCaptionStyle.value;
-  const highlightColor = optHighlight.value || '#facc15';
+  const style = optCaptionStyle ? optCaptionStyle.value : 'pop';
+  const highlightColor = optHighlight ? optHighlight.value : '#facc15';
   const baseUnit = Math.min(W, H);
-  const drawY = H * 0.81;
+  const drawY = (optCaptionPos && optCaptionPos.value === 'center') ? H * 0.52 : H * 0.81;
 
-  // Detect Arabic / RTL scripts
   const rawJoined = chunk.map(w => w.word).join(' ');
   const isRTL = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\u0590-\u05FF]/.test(rawJoined);
 
@@ -1258,7 +1207,7 @@ function drawCaptions(ctx, wordTimings, t, W, H) {
 
   const wordsText = chunk.map(w => (isRTL || style === 'clean') ? w.word : w.word.toUpperCase());
 
-  // Enforce strict 82% horizontal safe zone so captions NEVER go beyond screen edge!
+  // 82% Horizontal Safe Zone — automatically scales down font size so text NEVER overflows screen edges
   const maxSafeWidth = W * 0.82;
   let fontSize = Math.round(baseUnit * 0.062);
 
@@ -1269,7 +1218,7 @@ function drawCaptions(ctx, wordTimings, t, W, H) {
   let totalW = widths.reduce((a, b) => a + b, 0) + spaceW * Math.max(0, chunk.length - 1);
 
   if (totalW > maxSafeWidth) {
-    fontSize = Math.max(Math.round(baseUnit * 0.033), Math.floor(fontSize * (maxSafeWidth / totalW)));
+    fontSize = Math.max(Math.round(baseUnit * 0.032), Math.floor(fontSize * (maxSafeWidth / totalW)));
     ctx.font = `900 ${fontSize}px ${fontFamily}`;
     spaceW = ctx.measureText(' ').width;
     widths = wordsText.map(txt => ctx.measureText(txt).width);
@@ -1279,12 +1228,504 @@ function drawCaptions(ctx, wordTimings, t, W, H) {
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
   ctx.lineWidth = Math.round(fontSize * 0.19);
-  ctx.direction = isRTL ? 'rtl' : 'ltr';
+  ctx.textAlign = 'left';
 
   if (style === 'pill') {
-    const padX = fontSize * 0.55;
-    const padY = fontSize * 0.35;
+    const padX = fontSize * 0.55, padY = fontSize * 0.35;
     ctx.fillStyle = 'rgba(10, 14, 24, 0.86)';
     ctx.beginPath();
     ctx.roundRect((W - totalW) / 2 - padX, drawY - fontSize / 2 - padY, totalW + padX * 2, fontSize + padY * 2, 18);
-    ctx
+    ctx.fill();
+  }
+
+  let cursorX = isRTL ? (W + totalW) / 2 : (W - totalW) / 2;
+  wordsText.forEach((text, i) => {
+    const wWidth = widths[i];
+    const drawX = isRTL ? (cursorX - wWidth) : cursorX;
+    const isCurrent = (chunkStart + i) === activeWordIdx;
+
+    ctx.save();
+    if (isCurrent && style === 'pop') {
+      const cx = drawX + wWidth / 2;
+      ctx.translate(cx, drawY);
+      ctx.scale(1.13, 1.13);
+      ctx.translate(-cx, -drawY);
+    }
+    if (style !== 'pill') {
+      ctx.strokeStyle = '#000000';
+      ctx.strokeText(text, drawX, drawY);
+    }
+    ctx.fillStyle = isCurrent ? highlightColor : '#ffffff';
+    ctx.fillText(text, drawX, drawY);
+    ctx.restore();
+
+    cursorX += isRTL ? -(wWidth + spaceW) : (wWidth + spaceW);
+  });
+
+  ctx.restore();
+}
+
+// ============================================================================
+// 8. PROCEDURAL SOUND DESIGN & WEBCODECS MP4 EXPORTER
+// ============================================================================
+function scheduleSfx(ctx, dest, type, when) {
+  if (!type || type === 'none') return;
+  const gain = ctx.createGain();
+  gain.connect(dest);
+
+  if (type === 'boom' || type === 'thud' || type === 'stone') {
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(type === 'boom' ? 110 : 145, when);
+    osc.frequency.exponentialRampToValueAtTime(32, when + (type === 'boom' ? 0.55 : 0.3));
+    gain.gain.setValueAtTime(0.5, when);
+    gain.gain.exponentialRampToValueAtTime(0.001, when + (type === 'boom' ? 0.6 : 0.34));
+    osc.connect(gain);
+    osc.start(when);
+    osc.stop(when + 0.65);
+  } else if (type === 'wood' || type === 'pop' || type === 'ding' || type === 'chime') {
+    const osc = ctx.createOscillator();
+    osc.type = type === 'wood' ? 'triangle' : 'sine';
+    const f0 = type === 'wood' ? 190 : type === 'chime' ? 660 : 880;
+    const f1 = type === 'wood' ? 95 : 1320;
+    osc.frequency.setValueAtTime(f0, when);
+    osc.frequency.exponentialRampToValueAtTime(f1, when + 0.16);
+    gain.gain.setValueAtTime(0.001, when);
+    gain.gain.linearRampToValueAtTime(0.28, when + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, when + 0.42);
+    osc.connect(gain);
+    osc.start(when);
+    osc.stop(when + 0.45);
+  } else {
+    const len = Math.floor(ctx.sampleRate * 0.38);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(300, when);
+    filter.frequency.exponentialRampToValueAtTime(1800, when + 0.18);
+    filter.frequency.exponentialRampToValueAtTime(360, when + 0.38);
+    gain.gain.setValueAtTime(0.001, when);
+    gain.gain.linearRampToValueAtTime(0.24, when + 0.12);
+    gain.gain.exponentialRampToValueAtTime(0.001, when + 0.38);
+    src.connect(filter).connect(gain);
+    src.start(when);
+  }
+}
+
+function scheduleMusic(ctx, dest, style, startTime, duration) {
+  if (!style || style === 'none') return [];
+  const master = ctx.createGain();
+  const level = style === 'epic' ? 0.075 : 0.05;
+  master.gain.setValueAtTime(0.001, startTime);
+  master.gain.linearRampToValueAtTime(level, startTime + 0.7);
+  master.gain.setValueAtTime(level, Math.max(startTime + 0.7, startTime + duration - 0.7));
+  master.gain.linearRampToValueAtTime(0.001, startTime + duration);
+  master.connect(dest);
+
+  const freqs = style === 'epic' ? [65.41, 98.0, 130.81, 196.0] : [130.81, 196.0, 246.94, 293.66];
+  return freqs.map(f => {
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = f;
+    osc.connect(master);
+    osc.start(startTime);
+    osc.stop(startTime + duration);
+    return osc;
+  });
+}
+
+async function renderMixedAudioBuffer(durationSec, sampleRate = 48000) {
+  const totalSamples = Math.ceil(durationSec * sampleRate);
+  const offline = new OfflineAudioContext(2, totalSamples, sampleRate);
+  const compressor = offline.createDynamicsCompressor();
+  compressor.connect(offline.destination);
+
+  if (uploadedAudioBuffer) {
+    const voice = offline.createBufferSource();
+    voice.buffer = uploadedAudioBuffer;
+    voice.connect(compressor);
+    voice.start(0);
+  }
+  scheduleMusic(offline, compressor, optMusic.value, 0, durationSec);
+  if (optSfx.checked) {
+    timeline.forEach(shot => scheduleSfx(offline, compressor, shot.sfx, shot.start + 0.02));
+  }
+  return await offline.startRendering();
+}
+
+async function exportMP4() {
+  if (typeof VideoEncoder === 'undefined') {
+    exportStatus.className = 'status err';
+    exportStatus.textContent = 'WebCodecs is unavailable in this browser. Open in Chrome, Edge, or Safari 16.4+ over HTTPS.';
+    return;
+  }
+
+  stopPlayback();
+  exportBtn.disabled = true;
+  progressWrap.style.display = 'block';
+  progressBar.style.width = '0%';
+  exportStatus.className = 'status';
+  exportStatus.textContent = 'Initializing H.264 & AAC encoders...';
+
+  try {
+    const fps = 30;
+    const [width, height] = getDimensions(true);
+    const totalFrames = Math.ceil(totalDuration * fps);
+    const bitrate = Math.max(width, height) >= 1920 ? 6_500_000 : 3_200_000;
+
+    let videoCodec = null;
+    for (const codec of ['avc1.64002a', 'avc1.4d002a', 'avc1.42002a']) {
+      const support = await VideoEncoder.isConfigSupported({ codec, width, height, bitrate, framerate: fps });
+      if (support.supported) { videoCodec = codec; break; }
+    }
+    if (!videoCodec) throw new Error('Browser does not support H.264 encoding at this resolution.');
+
+    const sampleRate = 48000, numberOfChannels = 2;
+    const hasAudio = Boolean(uploadedAudioBuffer || optMusic.value !== 'none' || optSfx.checked);
+    let enableAudio = false;
+    if (hasAudio && typeof AudioEncoder !== 'undefined') {
+      const audioCheck = await AudioEncoder.isConfigSupported({
+        codec: 'mp4a.40.2', sampleRate, numberOfChannels, bitrate: 128_000
+      });
+      enableAudio = audioCheck.supported;
+    }
+
+    const muxer = new Muxer({
+      target: new ArrayBufferTarget(),
+      video: { codec: 'avc', width, height },
+      audio: enableAudio ? { codec: 'aac', sampleRate, numberOfChannels } : undefined,
+      fastStart: 'in-memory'
+    });
+
+    const videoEncoder = new VideoEncoder({
+      output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+      error: (err) => { throw err; }
+    });
+    videoEncoder.configure({ codec: videoCodec, width, height, bitrate, framerate: fps });
+
+    const exportCanvas = document.createElement('canvas');
+    exportCanvas.width = width; exportCanvas.height = height;
+    const exportCtx = exportCanvas.getContext('2d');
+
+    for (let frame = 0; frame < totalFrames; frame++) {
+      renderFrameAtTime(frame / fps, exportCanvas, exportCtx);
+      while (videoEncoder.encodeQueueSize > 8) {
+        await new Promise(r => setTimeout(r, 10));
+      }
+      const vf = new VideoFrame(exportCanvas, {
+        timestamp: Math.round((frame / fps) * 1_000_000),
+        duration: Math.round((1 / fps) * 1_000_000)
+      });
+      videoEncoder.encode(vf, { keyFrame: frame % 60 === 0 });
+      vf.close();
+
+      if (frame % 4 === 0 || frame === totalFrames - 1) {
+        const pct = Math.round(((frame + 1) / totalFrames) * (enableAudio ? 86 : 98));
+        progressBar.style.width = `${pct}%`;
+        exportStatus.textContent = `Rendering 3D frame ${frame + 1} / ${totalFrames} (${pct}%)...`;
+        await new Promise(r => setTimeout(r, 0));
+      }
+    }
+
+    await videoEncoder.flush();
+    videoEncoder.close();
+
+    if (enableAudio) {
+      exportStatus.textContent = 'Mixing voiceover, SFX & music...';
+      const mixed = await renderMixedAudioBuffer(totalDuration, sampleRate);
+      const audioEncoder = new AudioEncoder({
+        output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+        error: (err) => { throw err; }
+      });
+      audioEncoder.configure({ codec: 'mp4a.40.2', sampleRate, numberOfChannels, bitrate: 128_000 });
+
+      const left = mixed.getChannelData(0), right = mixed.getChannelData(1), chunkFrames = 4096;
+      for (let offset = 0; offset < mixed.length; offset += chunkFrames) {
+        const size = Math.min(chunkFrames, mixed.length - offset);
+        const planar = new Float32Array(size * numberOfChannels);
+        planar.set(left.subarray(offset, offset + size), 0);
+        planar.set(right.subarray(offset, offset + size), size);
+        const audioData = new AudioData({
+          format: 'f32-planar', sampleRate, numberOfChannels, numberOfFrames: size,
+          timestamp: Math.round((offset / sampleRate) * 1_000_000), data: planar
+        });
+        audioEncoder.encode(audioData);
+        audioData.close();
+      }
+      await audioEncoder.flush();
+      audioEncoder.close();
+    }
+
+    progressBar.style.width = '100%';
+    muxer.finalize();
+    const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${(project.title || 'toonforge-3d').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.mp4`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+    exportStatus.className = 'status ok';
+    exportStatus.textContent = `Done! Downloaded ${(blob.size / (1024 * 1024)).toFixed(2)} MB MP4 (${width}×${height}).`;
+  } catch (err) {
+    console.error(err);
+    exportStatus.className = 'status err';
+    exportStatus.textContent = `Export error: ${err.message}`;
+  } finally {
+    exportBtn.disabled = false;
+    renderPreview();
+  }
+}
+
+// ============================================================================
+// 9. LIVE PREVIEW, CLIPBOARD HELPER & UI EVENTS
+// ============================================================================
+function renderPreview() {
+  const idx = renderFrameAtTime(currentTime, previewCanvas, previewCtx);
+  seekBar.value = currentTime.toFixed(2);
+  timeLabel.textContent = `${currentTime.toFixed(1)}s / ${totalDuration.toFixed(1)}s`;
+  sceneBadge.textContent = `Shot ${idx + 1} / ${timeline.length}`;
+  return idx;
+}
+
+function stopLiveAudio() {
+  if (liveVoiceNode) { try { liveVoiceNode.stop(); } catch {} liveVoiceNode = null; }
+  liveMusicNodes.forEach(n => { try { n.stop(); } catch {} });
+  liveMusicNodes = [];
+}
+
+function startPlayback() {
+  if (!timeline.length) return;
+  if (currentTime >= totalDuration - 0.05) currentTime = 0;
+
+  if (!liveAudioCtx) liveAudioCtx = new AudioContext();
+  if (liveAudioCtx.state === 'suspended') liveAudioCtx.resume();
+  stopLiveAudio();
+
+  if (uploadedAudioBuffer) {
+    liveVoiceNode = liveAudioCtx.createBufferSource();
+    liveVoiceNode.buffer = uploadedAudioBuffer;
+    liveVoiceNode.connect(liveAudioCtx.destination);
+    liveVoiceNode.start(0, currentTime);
+  }
+  liveMusicNodes = scheduleMusic(
+    liveAudioCtx, liveAudioCtx.destination, optMusic.value,
+    liveAudioCtx.currentTime, Math.max(0.1, totalDuration - currentTime)
+  );
+
+  isPlaying = true;
+  lastTriggeredSceneIdx = -1;
+  lastRafTime = performance.now();
+  playBtn.textContent = '⏸ Pause';
+  requestAnimationFrame(tick);
+}
+
+function stopPlayback() {
+  isPlaying = false;
+  stopLiveAudio();
+  playBtn.textContent = '▶ Play Preview';
+}
+
+function tick(now) {
+  if (!isPlaying) return;
+  const dt = (now - lastRafTime) / 1000;
+  lastRafTime = now;
+  currentTime += dt;
+
+  if (currentTime >= totalDuration) {
+    currentTime = totalDuration;
+    renderPreview();
+    stopPlayback();
+    return;
+  }
+
+  const activeIdx = renderPreview();
+  if (activeIdx !== lastTriggeredSceneIdx) {
+    lastTriggeredSceneIdx = activeIdx;
+    if (optSfx.checked && liveAudioCtx) {
+      scheduleSfx(liveAudioCtx, liveAudioCtx.destination, timeline[activeIdx].sfx, liveAudioCtx.currentTime);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+async function decodeUploadedBlob(blob, label) {
+  try {
+    const arr = await blob.arrayBuffer();
+    const tmpCtx = new AudioContext();
+    uploadedAudioBuffer = await tmpCtx.decodeAudioData(arr);
+    await tmpCtx.close();
+    audioStatus.className = 'status ok';
+    audioStatus.textContent = `Loaded "${label}" (${uploadedAudioBuffer.duration.toFixed(1)}s) — shots & captions synced!`;
+    clearAudioBtn.style.display = 'inline-flex';
+    if (project) {
+      buildTimelineAndMeshes(project);
+      currentTime = 0;
+      renderPreview();
+    }
+  } catch (err) {
+    audioStatus.className = 'status err';
+    audioStatus.textContent = `Could not decode audio: ${err.message}`;
+  }
+}
+
+function loadProjectFromText() {
+  try {
+    project = parseUserSceneCode(jsonInput.value);
+    stopPlayback();
+    currentTime = 0;
+    buildTimelineAndMeshes(project);
+    renderPreview();
+    jsonStatus.className = 'status ok';
+    jsonStatus.textContent = `Built "${project.title || '3D Scene'}" (${project.shots.length} shots • ${totalDuration.toFixed(1)}s).`;
+  } catch (err) {
+    console.error(err);
+    jsonStatus.className = 'status err';
+    jsonStatus.textContent = `3D Code Error: ${err.message}`;
+  }
+}
+
+async function copyTextSafe(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+}
+
+copyPromptBtn.addEventListener('click', async () => {
+  const promptText = buildMasterPrompt(
+    topicInput ? topicInput.value : '',
+    promptLang ? promptLang.value : '',
+    promptRegion ? promptRegion.value : '',
+    promptDuration ? promptDuration.value : ''
+  );
+  await copyTextSafe(promptText);
+  const old = copyPromptBtn.textContent;
+  copyPromptBtn.textContent = '✓ Master Prompt Copied!';
+  setTimeout(() => (copyPromptBtn.textContent = old), 1800);
+});
+
+if (pasteClipBtn) {
+  pasteClipBtn.addEventListener('click', async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) { jsonInput.value = text; loadProjectFromText(); }
+    } catch {
+      jsonInput.focus();
+      jsonStatus.className = 'status err';
+      jsonStatus.textContent = 'Press Ctrl+V (or Cmd+V) inside the box to paste.';
+    }
+  });
+}
+
+document.querySelectorAll('[data-example]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const code = SHOWCASE_SCRIPTS[btn.dataset.example];
+    if (!code) return;
+    jsonInput.value = code;
+    loadProjectFromText();
+  });
+});
+
+loadJsonBtn.addEventListener('click', loadProjectFromText);
+playBtn.addEventListener('click', () => (isPlaying ? stopPlayback() : startPlayback()));
+restartBtn.addEventListener('click', () => { currentTime = 0; renderPreview(); startPlayback(); });
+exportBtn.addEventListener('click', exportMP4);
+
+seekBar.addEventListener('input', () => {
+  stopPlayback();
+  currentTime = Number(seekBar.value);
+  renderPreview();
+});
+
+[optCaptions, optHighlight, optCaptionStyle, optCaptionPos].forEach(el => {
+  if (el) el.addEventListener('input', renderPreview);
+});
+
+if (optPacing) {
+  optPacing.addEventListener('change', () => {
+    if (project) {
+      stopPlayback();
+      buildTimelineAndMeshes(project);
+      currentTime = Math.min(currentTime, totalDuration);
+      renderPreview();
+    }
+  });
+}
+
+optAspect.addEventListener('change', updatePreviewAspect);
+
+audioInput.addEventListener('change', (e) => {
+  const file = e.target.files?.[0];
+  if (file) decodeUploadedBlob(file, file.name);
+});
+
+['dragenter', 'dragover'].forEach(evt => {
+  dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+});
+['dragleave', 'drop'].forEach(evt => {
+  dropzone.addEventListener(evt, (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); });
+});
+dropzone.addEventListener('drop', (e) => {
+  const file = e.dataTransfer?.files?.[0];
+  if (file) decodeUploadedBlob(file, file.name);
+});
+
+clearAudioBtn.addEventListener('click', () => {
+  uploadedAudioBuffer = null;
+  audioInput.value = '';
+  clearAudioBtn.style.display = 'none';
+  audioStatus.className = 'status';
+  audioStatus.textContent = 'Voiceover removed.';
+  if (project) {
+    buildTimelineAndMeshes(project);
+    currentTime = 0;
+    renderPreview();
+  }
+});
+
+recordBtn.addEventListener('click', async () => {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    mediaRecorder.stop();
+    recordBtn.classList.remove('recording');
+    recordBtn.textContent = '● Record Mic';
+    return;
+  }
+  try {
+    activeMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recordedChunks = [];
+    mediaRecorder = new MediaRecorder(activeMicStream);
+    mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      activeMicStream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+      decodeUploadedBlob(blob, 'Mic Recording');
+    };
+    mediaRecorder.start();
+    recordBtn.classList.add('recording');
+    recordBtn.textContent = '■ Stop Recording';
+    audioStatus.className = 'status';
+    audioStatus.textContent = 'Recording voiceover... click Stop when finished.';
+  } catch (err) {
+    audioStatus.className = 'status err';
+    audioStatus.textContent = `Mic access denied: ${err.message}`;
+  }
+});
+
+jsonInput.value = SHOWCASE_SCRIPTS.pyramid;
+loadProjectFromText();
+updatePreviewAspect();
+// === END OF STUDIO.JS ===

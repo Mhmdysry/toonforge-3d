@@ -3,12 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Viral Video Templates — ToonForge 3D Studio</title>
+  <title>Open-Source 3D &amp; Stickman Studio — ToonForge</title>
   <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
   <style>
-    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 26px; }
+    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
     .tpl-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; cursor: pointer; transition: all 0.18s; }
-    .tpl-card:hover, .tpl-card.active { border-color: var(--accent); background: #192036; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
+    .tpl-card:hover, .tpl-card.active { border-color: var(--accent); background: #192036; transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0,0,0,0.5); }
     .tpl-badge { font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
     .tpl-card h3 { margin: 6px 0; font-size: 16px; }
     .tpl-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
@@ -24,61 +32,53 @@
         <span>Toon<strong>Forge</strong></span>
       </a>
       <div class="nav-links">
-        <a href="./index.html#studio">Toon Studio 3D (Free)</a>
-        <a href="./templates.html" style="color:#facc15;font-weight:600;">Templates</a>
+        <a href="./index.html#studio">3D Explainer Studio</a>
+        <a href="./templates.html" style="color:#facc15;font-weight:600;">Open-Source Engines</a>
         <a href="./pricing.html">Pricing</a>
         <a href="./pricing.html#affiliates">Affiliates</a>
       </div>
-      <a href="./pricing.html" class="btn btn-primary btn-sm">Creator Plans</a>
+      <a href="./index.html#studio" class="btn btn-primary btn-sm">Main 3D Studio</a>
     </div>
   </nav>
 
-  <header class="hero" style="padding: 36px 0 20px;">
+  <header class="hero" style="padding: 34px 0 18px;">
     <div class="container hero-inner">
-      <div class="pill">5 Distinct 3D &amp; 2.5D Engines • 22 Languages • 1080p MP4 Export</div>
-      <h1>Pick a <span class="gradient-text">Viral Video Template</span></h1>
+      <div class="pill">Powered by GLTFLoader (.glb) • Rough.js • GSAP • kaomei/stickman-video-director</div>
+      <h1>Open-Source <span class="gradient-text">3D &amp; Stickman Engines</span></h1>
       <p class="hero-sub">
-        Each template below runs its own dedicated 3D/2.5D visual engine. Copy the tailored Master Prompt for Claude, paste Claude's reply into Step 3, and export your MP4.
+        Real streamed <code>.glb</code> 3D models with skeletal animation, authentic <strong>Rough.js + GSAP</strong> hand-drawn ink &amp; stickman kinematics, and the <strong>kaomei</strong> open-source director prompts.
       </p>
     </div>
   </header>
 
   <section class="container">
-    <!-- 5 DISTINCT TEMPLATE CARDS -->
     <div class="tpl-grid">
-      <div class="tpl-card active" data-tpl="word-quiz">
-        <div class="tpl-badge">22 Languages • 3D Quiz</div>
-        <h3>Word Quiz 3D</h3>
-        <p>3D rotating mystery objects (Squeegee, Hex Key, Carabiner) + ticking 3-2-1 countdown ring + bass-hit reveal &amp; phonetics.</p>
-        <div class="meta-pills"><span>3D Objects</span><span>3-2-1 Timer</span></div>
+      <div class="tpl-card active" data-tpl="glb-3d">
+        <div class="tpl-badge">Three.js GLTFLoader + RoomEnvironment</div>
+        <h3>Real .GLB 3D Models &amp; Characters</h3>
+        <p>Streams real rigged &amp; textured <code>.glb</code> 3D models (Soldier, Expressive Robot, Galloping Horse, Fox, Sci-Fi Helmet, Lantern, Car) from GitHub CDNs.</p>
+        <div class="meta-pills"><span>Skeletal Animation</span><span>Drop Custom .GLB</span></div>
       </div>
 
-      <div class="tpl-card" data-tpl="animated-history">
-        <div class="tpl-badge">Ricks Clips Style • 2.5D</div>
-        <h3>Animated History</h3>
-        <p>Flat 2D cartoon characters (round white heads &amp; stick limbs) standing inside a real 3D Three.js ship/town environment.</p>
-        <div class="meta-pills"><span>2D in 3D World</span><span>Deadpan Twist</span></div>
+      <div class="tpl-card" data-tpl="stickman-rough">
+        <div class="tpl-badge">kaomei/stickman-video-director + Rough.js</div>
+        <h3>Rough.js Stickman Director</h3>
+        <p>Uses open-source <strong>Rough.js</strong> hand-drawn sketchy ink &amp; hachure shading + <strong>GSAP</strong> kinematics across kaomei's A1/A2/A3 stickman styles.</p>
+        <div class="meta-pills"><span>Rough.js Ink</span><span>20 Stickman Styles</span></div>
       </div>
 
-      <div class="tpl-card" data-tpl="ink-legends">
-        <div class="tpl-badge">Zelva Style • 3D Noir</div>
-        <h3>Ink Legends</h3>
-        <p>Graphic-novel ink warriors inside a 3D world lit in deep midnight blues and burning amber fire with fast camera cuts.</p>
-        <div class="meta-pills"><span>Blue &amp; Amber</span><span>3D Embers</span></div>
+      <div class="tpl-card" data-tpl="ink-noir">
+        <div class="tpl-badge">Rough.js Cross-Hatch + 3D Embers</div>
+        <h3>Hand-Drawn Ink Legends</h3>
+        <p>Combines 3D volumetric fire embers with Rough.js cross-hatched comic ink illustrations in deep midnight blue &amp; burning amber.</p>
+        <div class="meta-pills"><span>Sketchy Hachure</span><span>Blue &amp; Amber</span></div>
       </div>
 
-      <div class="tpl-card" data-tpl="stickman-history">
-        <div class="tpl-badge">Comedy + Facts • 3D Room</div>
-        <h3>Stickman History</h3>
-        <p>Goofy 3D/2D stickman inside a 3D medieval castle room showing how people slept in cupboard beds, with comic speech bubbles.</p>
-        <div class="meta-pills"><span>3D Diorama</span><span>Stick Rig</span></div>
-      </div>
-
-      <div class="tpl-card" data-tpl="house-timelapse">
-        <div class="tpl-badge">Locked Camera • 3D Build</div>
-        <h3>House Build Timelapse</h3>
-        <p>Locked isometric 3D camera watching an old ruin get cleared and rebuilt: slab, timber frame, walls, roof, pond &amp; warm lights.</p>
-        <div class="meta-pills"><span>3D Timelapse</span><span>Step-by-Step</span></div>
+      <div class="tpl-card" data-tpl="glb-quiz">
+        <div class="tpl-badge">Real .GLB 3D + 3-2-1 Timer</div>
+        <h3>3D .GLB Mystery Quiz</h3>
+        <p>Rotates real PBR <code>.glb</code> 3D models &amp; beveled tools on a spotlight podium with a ticking 3-2-1 ring and 22-language reveal card.</p>
+        <div class="meta-pills"><span>PBR .GLB Assets</span><span>Bass-Drop SFX</span></div>
       </div>
     </div>
 
@@ -87,12 +87,20 @@
         <!-- STEP 1 -->
         <section class="card">
           <div class="card-head">
-            <h2><span class="step-badge">1</span> Configure Template &amp; Copy Master Prompt</h2>
+            <h2><span class="step-badge">1</span> Configure Open-Source Skill &amp; Copy Prompt</h2>
             <button id="suggestBtn" class="btn btn-ghost btn-sm">✨ Suggest Topic</button>
           </div>
           <p class="hint" id="tplDescHint"></p>
 
           <div class="settings-grid" style="margin-bottom:12px;">
+            <label class="control">
+              <span>Visual Style Preset</span>
+              <select id="stylePreset">
+                <option value="A1" selected>A1 · Classic Parchment / Studio</option>
+                <option value="A2">A2 · Midnight Blueprint &amp; Neon</option>
+                <option value="A3">A3 · Amber Fire &amp; Dark Ink</option>
+              </select>
+            </label>
             <label class="control">
               <span>Language</span>
               <select id="tplLang">
@@ -101,30 +109,21 @@
                 <option value="Spanish">Spanish · Español</option>
                 <option value="French">French · Français</option>
                 <option value="German">German · Deutsch</option>
-                <option value="Turkish">Turkish · Türkçe</option>
-                <option value="Hindi">Hindi · हिन्दी</option>
-                <option value="Russian">Russian · Русский</option>
-                <option value="Portuguese">Portuguese · Português</option>
-                <option value="Indonesian">Indonesian</option>
-              </select>
-            </label>
-            <label class="control">
-              <span>Target Length</span>
-              <select id="tplLength">
-                <option value="30" selected>30 seconds (6 beats)</option>
-                <option value="45">45 seconds (8 beats)</option>
-                <option value="60">60 seconds (10 beats)</option>
               </select>
             </label>
           </div>
 
           <div class="topic-row" style="margin-bottom:10px;">
-            <input id="tplTopic" type="text" value="Everyday Tools You See But Cannot Name (Squeegee, Hex Key, Carabiner)" />
-            <button id="copyTplPromptBtn" class="btn btn-primary">Copy Master Prompt</button>
+            <input id="tplTopic" type="text" value="How Ancient Cavalry & Foot Soldiers Fought in Formation" />
+            <button id="copyPromptBtn" class="btn btn-primary">Copy Skill Prompt</button>
           </div>
           <div class="quick-links">
             <a href="https://claude.ai/new" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Open Claude ↗</a>
             <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Open ChatGPT ↗</a>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              + Drop Custom .GLB 3D Model
+              <input id="glbInput" type="file" accept=".glb,.gltf" hidden />
+            </label>
           </div>
         </section>
 
@@ -132,57 +131,47 @@
         <section class="card">
           <div class="card-head">
             <h2><span class="step-badge">2</span> Upload Voiceover (Optional)</h2>
-            <button id="clearAudioBtn" class="btn btn-ghost btn-sm" style="display:none;">Remove Audio</button>
           </div>
-          <p class="hint">
-            Read the voiceover script from Claude/ChatGPT and upload your <code>.mp3</code>, <code>.wav</code>, or <code>.m4a</code> file (or preview with built-in ticking, bass-drop, and ambient SFX).
-          </p>
-          <label class="dropzone" for="tplAudioInput">
-            <input id="tplAudioInput" type="file" accept="audio/*" hidden />
-            <strong>Click to upload voiceover audio</strong>
-            <span>Automatically syncs countdowns &amp; scene beats</span>
+          <label class="dropzone" for="audioInput">
+            <input id="audioInput" type="file" accept="audio/*" hidden />
+            <strong>Click to upload voiceover (.mp3, .wav, .m4a)</strong>
+            <span>Syncs skeletal .GLB animations, Rough.js drawings &amp; captions</span>
           </label>
-          <div id="audioStatus" class="status">Using default 30s timing + procedural tick/bass-hit SFX.</div>
+          <div id="audioStatus" class="status">Using default timing + procedural SFX.</div>
         </section>
 
-        <!-- STEP 3: PASTE BOX -->
+        <!-- STEP 3 -->
         <section class="card">
           <div class="card-head">
-            <h2><span class="step-badge">3</span> Paste Claude's Reply or 3D Code Here</h2>
+            <h2><span class="step-badge">3</span> Paste Scene Code from Claude</h2>
             <div style="display:flex;gap:8px;">
               <button id="pasteBtn" class="btn btn-ghost btn-sm">Paste from Clipboard</button>
-              <button id="buildBtn" class="btn btn-primary btn-sm">Build 3D Preview</button>
+              <button id="buildBtn" class="btn btn-primary btn-sm">Build Preview</button>
             </div>
           </div>
-          <p class="hint">
-            Paste <strong>either</strong> the JavaScript <code>window.SCENE</code> code block from Claude <strong>or</strong> plain Markdown text (like your Squeegee / Hex Key / Carabiner script)—the engine parses both automatically!
-          </p>
-          <textarea id="codeBox" spellcheck="false" style="height:210px;"></textarea>
-          <div id="parseStatus" class="status ok">Loaded 3D Word Quiz Showcase (Squeegee → Hex Key → Carabiner).</div>
-
-          <div style="display:flex;gap:10px;margin-top:14px;">
-            <button id="exportBtn" class="btn btn-accent export-btn">Export 1080p MP4 Video</button>
-          </div>
+          <textarea id="codeBox" spellcheck="false" style="height:220px;"></textarea>
+          <div id="parseStatus" class="status ok"></div>
+          <button id="exportBtn" class="btn btn-accent export-btn" style="margin-top:14px;">Export 1080p MP4 Video</button>
           <div id="exportStatus" class="status"></div>
         </section>
       </div>
 
-      <!-- STICKY LIVE 3D VIEWPORT -->
+      <!-- LIVE VIEWPORT -->
       <aside class="studio-right">
         <div class="card preview-card">
           <div class="preview-header">
             <span class="live-dot"></span>
-            <strong id="activeTplTitle">Word Quiz 3D Preview</strong>
-            <span id="shotBadge" class="scene-badge">Beat 1 / 6</span>
+            <strong id="activeTplTitle">Real .GLB 3D Engine</strong>
+            <span id="shotBadge" class="scene-badge">Shot 1 / 4</span>
           </div>
           <div class="stage-frame ratio-9-16">
             <canvas id="previewCanvas" width="720" height="1280"></canvas>
           </div>
           <div class="timeline-box">
-            <input id="seekBar" type="range" min="0" max="30" step="0.01" value="0" />
+            <input id="seekBar" type="range" min="0" max="24" step="0.01" value="0" />
             <div class="time-meta">
-              <span id="timeLabel">0.0s / 30.0s</span>
-              <span>3D WebGL • 30 fps</span>
+              <span id="timeLabel">0.0s / 24.0s</span>
+              <span>GLTFLoader + Rough.js • 30 fps</span>
             </div>
           </div>
           <div class="player-controls">
@@ -195,230 +184,395 @@
   </section>
 
   <script type="module">
-    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import rough from 'https://cdn.jsdelivr.net/npm/roughjs@4.6.6/+esm';
+    import gsap from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm';
     import { Muxer, ArrayBufferTarget } from 'https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.mjs';
 
     // ========================================================================
-    // 1. MULTILINGUAL PRONUNCIATION DICTIONARY (FROM YOUR CLAUDE OUTPUT!)
+    // 1. REAL .GLB 3D MODEL LOADER + ROUGH.JS HAND-DRAWN SKETCH ENGINE
     // ========================================================================
-    const PRONUNCIATIONS = {
-      SQUEEGEE: { English: 'SKWEE-jee', Arabic: 'سكويجي', Spanish: 'es-cuÍ-yi', French: 'skwi-ji', German: 'skwii-dschi', Turkish: 'sükui-ci', Hindi: 'स्क्वीजी', Russian: 'скви́джи', Portuguese: 'is-kuuí-dji', Indonesian: 'skwiji' },
-      'HEX KEY': { English: 'HEKS-kee', Arabic: 'هيكس كي', Spanish: 'jeks kí', French: 'èks ki', German: 'heks-kii', Turkish: 'heks ki', Hindi: 'हेक्स की', Russian: 'хекс ки', Portuguese: 'éks kii', Indonesian: 'heks ki' },
-      CARABINER: { English: 'kar-uh-BEE-ner', Arabic: 'كارابينر', Spanish: 'ka-ra-bi-NEr', French: 'ka-ra-bi-NÈR', German: 'ka-ra-BII-ner', Turkish: 'karabina', Hindi: 'कैराबीनर', Russian: 'караби́нер', Portuguese: 'ka-ra-bi-NÉR', Indonesian: 'karabiner' }
-    };
+    const previewCanvas = document.getElementById('previewCanvas');
+    const ctx2d = previewCanvas.getContext('2d');
+    const rc = rough.canvas(previewCanvas);
 
-    // ========================================================================
-    // 2. THREE.JS 3D OBJECT BUILDERS FOR EACH DISTINCT TEMPLATE
-    // ========================================================================
     const webglCanvas = document.createElement('canvas');
+    const bloomCanvas = document.createElement('canvas');
     const renderer = new THREE.WebGLRenderer({ canvas: webglCanvas, antialias: true, alpha: true });
     renderer.shadowMap.enabled = true;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 9 / 16, 0.1, 150);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.0));
-    const dirLight = new THREE.DirectionalLight(0xfff7ed, 1.6);
-    dirLight.position.set(7, 14, 10);
+    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+    const camera = new THREE.PerspectiveCamera(40, 9 / 16, 0.1, 200);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 0.9));
+    const dirLight = new THREE.DirectionalLight(0xfff7ed, 1.5);
+    dirLight.position.set(8, 16, 12);
     dirLight.castShadow = true;
     scene.add(dirLight);
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.85);
-    rimLight.position.set(-8, 6, -8);
-    scene.add(rimLight);
 
-    const rootGroup = new THREE.Group();
-    scene.add(rootGroup);
+    const floorMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(18, 18, 0.4, 48),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.2 })
+    );
+    floorMesh.position.y = -0.2;
+    floorMesh.receiveShadow = true;
+    scene.add(floorMesh);
 
-    // 3D Tool 1: Window Squeegee (Rubber blade + brass/steel channel + ergonomic handle)
-    function build3DSqueegee() {
-      const g = new THREE.Group();
-      const handleMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.35 });
-      const metalMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 });
-      const rubberMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.6 });
+    const activeGroup = new THREE.Group();
+    scene.add(activeGroup);
 
-      const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.2, 2.2, 20), handleMat);
-      grip.position.y = -0.7;
-      const neck = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.45, 0.3), metalMat);
-      neck.position.y = 0.5;
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.28, 0.24), metalMat);
-      bar.position.y = 0.78;
-      const blade = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.42, 0.08), rubberMat);
-      blade.position.set(0, 1.05, 0.05);
-      g.add(grip, neck, bar, blade);
-      return g;
-    }
+    const gltfLoader = new GLTFLoader();
+    const gltfCache = new Map();
+    const activeMixers = [];
 
-    // 3D Tool 2: L-Shaped Hex Key (Allen Wrench with hexagonal 6-sided cross-section!)
-    function build3DHexKey() {
-      const g = new THREE.Group();
-      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.92, roughness: 0.18 });
-      const longArm = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 3.4, 6), chromeMat);
-      longArm.position.set(-0.5, 0, 0);
-      const bend = new THREE.Mesh(new THREE.SphereGeometry(0.27, 12, 12), chromeMat);
-      bend.position.set(-0.5, 1.7, 0);
-      const shortArm = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 1.5, 6), chromeMat);
-      shortArm.rotation.z = Math.PI / 2;
-      shortArm.position.set(0.25, 1.7, 0);
-      g.add(longArm, bend, shortArm);
-      return g;
-    }
+    const GLB_CATALOG = {
+      soldier: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/Soldier.glb',
+      robot: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/RobotExpressive/RobotExpressive.glb',
+      horse: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/Horse.glb',
+      fox: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb',
+      helmet: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb',
+      lantern: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Lantern/glTF-Binary/Lantern.glb',
+      car: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb'
+    };
 
-    // 3D Tool 3: Climbing Carabiner with animated snapping spring gate!
-    function build3DCarabiner() {
-      const g = new THREE.Group();
-      const bodyMat = new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.85, roughness: 0.22 });
-      const gateMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.18 });
+    const TK = {
+      v3(v, y = 0, z = 0) { return Array.isArray(v) ? new THREE.Vector3(v[0]||0, v[1]||0, v[2]||0) : new THREE.Vector3(Number(v)||0, y, z); },
+      clamp(v, a = 0, b = 1) { return Math.min(b, Math.max(a, v)); },
+      lerp(a, b, t) { return a + (b - a) * TK.clamp(t); },
+      easeInOut(t) { return gsap.parseEase('power2.inOut')(TK.clamp(t)); },
+      easeOut(t) { return gsap.parseEase('back.out(1.4)')(TK.clamp(t)); },
 
-      // C-shaped main loop
-      const loop = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.24, 16, 40, Math.PI * 1.55), bodyMat);
-      loop.rotation.z = Math.PI * 0.22;
-      g.add(loop);
-
-      // Pivoting spring gate
-      const gatePivot = new THREE.Group();
-      gatePivot.position.set(1.05, -0.98, 0);
-      const gateBar = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 2.05, 16), gateMat);
-      gateBar.position.y = 1.0;
-      const lockSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.55, 16), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.9, roughness: 0.2 }));
-      lockSleeve.position.y = 1.65;
-      gatePivot.add(gateBar, lockSleeve);
-      g.add(gatePivot);
-
-      g.userData.animateGate = (localT) => {
-        gatePivot.rotation.z = Math.max(0, Math.sin(localT * 3.5)) * 0.45;
-      };
-      return g;
-    }
-
-    // 2D Flat Cartoon Billboard Character (Round white head + stick limbs) for Animated History 2.5D!
-    function build2DCartoonSprite(poseIdx = 0) {
-      const c = document.createElement('canvas');
-      c.width = 512; c.height = 640;
-      const ctx = c.getContext('2d');
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 14;
-      ctx.lineCap = 'round';
-
-      // Stick legs & arms
-      ctx.beginPath(); ctx.moveTo(220, 410); ctx.lineTo(190, 590); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(292, 410); ctx.lineTo(322, 590); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(195, 290); ctx.lineTo(115, 240); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(317, 290); ctx.lineTo(395, 220); ctx.stroke();
-
-      // Pirate coat torso
-      ctx.fillStyle = poseIdx % 2 === 0 ? '#dc2626' : '#2563eb';
-      ctx.beginPath(); ctx.roundRect(190, 250, 132, 170, 28); ctx.fill(); ctx.stroke();
-
-      // Signature Round White 2D Head
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(256, 155, 92, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-      // Eyes & Eyepatch
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath(); ctx.arc(222, 145, 12, 0, Math.PI * 2); ctx.fill();
-      if (poseIdx !== 4) {
-        ctx.lineWidth = 10;
-        ctx.beginPath(); ctx.moveTo(170, 115); ctx.lineTo(340, 175); ctx.stroke();
-        ctx.beginPath(); ctx.arc(290, 148, 24, 0, Math.PI * 2); ctx.fill();
-      } else {
-        // Flipped patch up in the dark!
-        ctx.beginPath(); ctx.arc(290, 145, 12, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(290, 95, 22, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.beginPath(); ctx.arc(256, 195, 18, 0, Math.PI); ctx.stroke();
-
-      const tex = new THREE.CanvasTexture(c);
-      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide });
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 4.0), mat);
-      mesh.position.y = 2.0;
-      return mesh;
-    }
-
-    // ========================================================================
-    // 3. TEMPLATE PRESETS & DEFAULT SCRIPTS
-    // ========================================================================
-    const TEMPLATES = {
-      'word-quiz': {
-        name: 'Word Quiz 3D',
-        desc: '3D rotating objects + giant 3-2-1 ticking countdown ring + bass-hit reveal & 22-language pronunciation card.',
-        suggestions: [
-          'Everyday Tools You See But Cannot Name (Squeegee, Hex Key, Carabiner)',
-          'Kitchen Gadgets Everyone Uses But Nobody Can Name',
-          'Ancient Weapons Quiz: Level 1 to Level 3'
-        ],
-        defaultText: `# VIRAL WORD QUIZ SHORT
-Title: Everyday Tools You See But Cannot Name!
-[0:00-0:04 | HOOK] You use these things almost every day… but do you actually know their names?
-[0:04-0:11 | LEVEL 1] First one! Three… two… one… It's a Squeegee!
-[0:11-0:18 | LEVEL 2] Okay, harder! Three… two… one… It's a Hex Key!
-[0:18-0:25 | LEVEL 3] Almost nobody gets this one! Three… two… one… It's a Carabiner!
-[0:25-0:30 | OUTRO] How many did you get right? One, two, or all three? Comment your score!`
+      mat: {
+        metal(color = '#cbd5e1', rough = 0.2) { return new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0.9 }); },
+        gold(color = '#facc15') { return new THREE.MeshStandardMaterial({ color, roughness: 0.15, metalness: 0.95 }); },
+        stone(color = '#d9b372') { return new THREE.MeshStandardMaterial({ color, roughness: 0.75, metalness: 0.08 }); },
+        wood(color = '#8b5a2b') { return new THREE.MeshStandardMaterial({ color, roughness: 0.65, metalness: 0.06 }); },
+        glow(color = '#38bdf8', intensity = 1.6) { return new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: intensity }); }
       },
-      'animated-history': {
-        name: 'Animated History (2D in 3D World)',
-        desc: 'Flat 2D cartoon characters (round white heads & stick limbs) inside a 3D Three.js pirate ship & ocean world.',
-        suggestions: [
-          'Why Pirates Actually Wore Eyepatches (Not Because of Missing Eyes)',
-          'Why Wild West Saloons Had Swinging Doors Halfway Up',
-          'Why Victorian Doctors Carried Walking Sticks Filled With Perfume'
-        ],
-        defaultText: `Title: Why Pirates Actually Wore Eyepatches
-[Beat 1] Everyone thinks pirates wore eyepatches because they lost an eye in battle.
-[Beat 2] In reality fighting on a 3D wooden ship meant jumping from bright sunlight into pitch-black decks below.
-[Beat 3] Human eyes take twenty minutes to adapt to darkness, which is fatal during a sword fight.
-[Beat 4] So pirates kept one eye covered in total darkness all day long.
-[Beat 5] The second they jumped below deck they flipped the patch up and could see in the dark instantly.`
+
+      mesh: {
+        box(w, h, d, mat, pos) {
+          const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(w, h, d) * 0.1), mat || TK.mat.stone());
+          m.castShadow = true; m.receiveShadow = true;
+          if (pos) m.position.copy(TK.v3(pos));
+          return m;
+        },
+        cyl(rT, rB, h, mat, pos, segs = 24) {
+          const m = new THREE.Mesh(new THREE.CylinderGeometry(rT, rB, h, segs), mat || TK.mat.metal());
+          m.castShadow = true; m.receiveShadow = true;
+          if (pos) m.position.copy(TK.v3(pos));
+          return m;
+        }
       },
-      'ink-legends': {
-        name: 'Ink Legends (Zelva Style)',
-        desc: 'Graphic-novel ink warriors in a 3D world lit in deep midnight blues and burning amber fire.',
-        suggestions: [
-          'The Lone Samurai Who Held a Bridge Against 500 Warriors',
-          'The Night 300 Spartans Built a Wall of Bronze Shields'
-        ],
-        defaultText: `Title: The Lone Warrior on the Burning Bridge
-[Beat 1] Under a sky of burning amber embers one warrior stood alone on a narrow canyon bridge.
-[Beat 2] Five hundred soldiers charged across the timber planks expecting an easy victory.
-[Beat 3] Because the bridge was only two meters wide their massive army could only fight two at a time.
-[Beat 4] Torches lit the midnight blue fog as every clash echoed down the gorge.
-[Beat 5] By dawn the army retreated, defeated by pure geometry and a single blade.`
+
+      gltf: {
+        add(nameOrUrl, group, opts = {}) {
+          const url = GLB_CATALOG[nameOrUrl] || nameOrUrl;
+          const holder = new THREE.Group();
+          if (opts.pos) holder.position.copy(TK.v3(opts.pos));
+          if (opts.rotY !== undefined) holder.rotation.y = opts.rotY;
+          group.add(holder);
+
+          const mount = (gltf) => {
+            const model = (nameOrUrl === 'horse' || nameOrUrl === 'helmet' || nameOrUrl === 'lantern' || nameOrUrl === 'car')
+              ? gltf.scene.clone(true)
+              : SkeletonUtils.clone(gltf.scene);
+
+            // Auto-normalize size so every .GLB model fits the stage cleanly
+            const box = new THREE.Box3().setFromObject(model);
+            const size = box.getSize(new THREE.Vector3());
+            const maxDim = Math.max(size.x, size.y, size.z) || 1;
+            const targetSize = opts.size || 2.6;
+            model.scale.setScalar(targetSize / maxDim);
+
+            const box2 = new THREE.Box3().setFromObject(model);
+            model.position.y -= box2.min.y;
+            model.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+            holder.add(model);
+
+            if (gltf.animations && gltf.animations.length) {
+              const mixer = new THREE.AnimationMixer(model);
+              const clip = (opts.anim && THREE.AnimationClip.findByName(gltf.animations, opts.anim)) || gltf.animations[0];
+              const action = mixer.clipAction(clip);
+              action.play();
+              activeMixers.push({ mixer, speed: opts.speed || 1 });
+            }
+            renderAtTime(currentTime);
+          };
+
+          if (gltfCache.has(url)) mount(gltfCache.get(url));
+          else gltfLoader.load(url, (gltf) => { gltfCache.set(url, gltf); mount(gltf); });
+          return holder;
+        }
       },
-      'stickman-history': {
-        name: 'Stickman History (3D Castle Bedroom)',
-        desc: 'Goofy 3D/2D stick-figure villager inside a 3D medieval castle room showing how people slept inside wooden cupboard beds.',
-        suggestions: [
-          'Why Medieval People Slept Sitting Up Inside Tiny Wooden Cupboards',
-          'How People Brushed Their Teeth Before Toothpaste Existed'
-        ],
-        defaultText: `Title: Why Medieval People Slept Inside Cupboards
-[Beat 1] If you visited a medieval bedroom you would think everyone slept inside kitchen cabinets.
-[Beat 2] People actually slept sitting halfway upright inside short wooden box-beds with doors.
-[Beat 3] First, closing the wooden doors trapped body heat when stone castles froze solid in winter.
-[Beat 4] Second, superstition made them believe lying flat made you look like a corpse.
-[Beat 5] Plus you could lock the cupboard door so castle rats could not steal your midnight cheese.`
-      },
-      'house-timelapse': {
-        name: 'House Build 3D Timelapse',
-        desc: 'Locked isometric 3D camera watching an old ruin get cleared and rebuilt step-by-step: foundation, timber frame, walls, roof, pond & warm lights.',
-        suggestions: [
-          'From Abandoned Stone Ruin to Cozy Timber Cabin in 30 Seconds',
-          'Building a Modern Glass & Cedar Lakehouse Step by Step'
-        ],
-        defaultText: `Title: From Ruin to Cozy Cabin Timelapse
-[Stage 1] Clearing the collapsed stone ruin and leveling the grassy hillside lot.
-[Stage 2] Pouring the reinforced concrete foundation slab and stone porch base.
-[Stage 3] Raising sixteen heavy oak timber columns and roof rafters.
-[Stage 4] Installing the cedar walls, pitched slate roof tiles, and stone chimney.
-[Stage 5] Filling the garden pond and switching on warm glowing evening windows.`
+
+      ui: {
+        label(text, pos = [0, 3.6, 0], color = '#facc15', sub = '') {
+          const c = document.createElement('canvas'); c.width = 640; c.height = sub ? 170 : 120;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = 'rgba(11, 15, 27, 0.92)'; ctx.strokeStyle = color; ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.roundRect(10, 10, c.width - 20, c.height - 20, 22); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.font = '900 42px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(text).slice(0, 24), c.width / 2, sub ? 58 : c.height / 2);
+          if (sub) { ctx.fillStyle = color; ctx.font = '700 28px system-ui, sans-serif'; ctx.fillText(String(sub).slice(0, 28), c.width / 2, 118); }
+          const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
+          sp.scale.set(4.2, sub ? 1.12 : 0.8, 1); sp.position.copy(TK.v3(pos));
+          return sp;
+        }
       }
     };
 
     // ========================================================================
-    // 4. SMART PARSER (HANDLES BOTH CLAUDE MARKDOWN & WINDOW.SCENE JS CODE!)
+    // 2. ROUGH.JS + KAOMEI/STICKMAN-VIDEO-DIRECTOR HAND-DRAWN RENDERER
     // ========================================================================
-    const previewCanvas = document.getElementById('previewCanvas');
-    const ctx2d = previewCanvas.getContext('2d');
+    function drawRoughStickmanScene(ctx, rc, W, H, shot, localT, p) {
+      const style = document.getElementById('stylePreset').value;
+      const isDark = (style !== 'A1') || (currentTpl === 'ink-noir');
+      const bg = isDark ? (style === 'A3' || currentTpl === 'ink-noir' ? '#090a10' : '#0b1120') : '#f6f1e3';
+      const ink = isDark ? '#f8fafc' : '#1e293b';
+      const accent = (style === 'A3' || currentTpl === 'ink-noir') ? '#f97316' : '#eab308';
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle paper grid or amber fire glow
+      if (isDark) {
+        const g = ctx.createRadialGradient(W / 2, H * 0.48, 20, W / 2, H * 0.48, W * 0.65);
+        g.addColorStop(0, currentTpl === 'ink-noir' ? 'rgba(249, 115, 22, 0.25)' : 'rgba(56, 189, 248, 0.16)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      const groundY = H * 0.66;
+      const seed = (shot.index + 1) * 17;
+
+      // Hand-drawn Rough.js ground line & sketchy backdrop props
+      rc.line(60, groundY, W - 60, groundY, { stroke: ink, strokeWidth: 4, roughness: 2.2, seed });
+
+      const propType = shot.prop || 'cupboard';
+      if (propType === 'cupboard') {
+        // Rough.js hachure-shaded medieval wooden box-bed cupboard!
+        rc.rectangle(W / 2 + 40, groundY - 290, 210, 290, {
+          stroke: ink, fill: '#9a5b25', fillStyle: 'hachure', fillWeight: 3, hachureGap: 10, strokeWidth: 3.5, roughness: 2, seed: seed + 1
+        });
+        rc.rectangle(W / 2 + 55, groundY - 265, 85, 240, {
+          stroke: ink, fill: accent, fillStyle: 'cross-hatch', strokeWidth: 3, roughness: 1.8, seed: seed + 2
+        });
+      } else if (propType === 'bridge') {
+        rc.rectangle(40, groundY - 10, W - 80, 45, {
+          stroke: ink, fill: '#b45309', fillStyle: 'hachure', strokeWidth: 3.5, roughness: 2.4, seed: seed + 3
+        });
+        rc.circle(W * 0.78, H * 0.24, 130, {
+          stroke: accent, fill: accent, fillStyle: 'solid', roughness: 2.5, seed: seed + 4
+        });
+      } else if (propType === 'chart') {
+        [110, 190, 280].forEach((bh, bi) => {
+          const curH = bh * TK.easeOut((p - bi * 0.15) / 0.5);
+          rc.rectangle(W * 0.52 + bi * 70, groundY - curH, 52, curH, {
+            stroke: ink, fill: bi === 2 ? accent : '#38bdf8', fillStyle: 'hachure', strokeWidth: 3, seed: seed + bi
+          });
+        });
+      }
+
+      // Rough.js Expressive Stickman Character (kaomei style with hand-drawn head & GSAP limbs)
+      const cx = (shot.prop ? W * 0.34 : W * 0.5) + Math.sin(localT * 2.5) * 14;
+      const bounce = Math.abs(Math.sin(localT * 6)) * 12;
+      const headY = groundY - 255 - bounce;
+      const hipY = groundY - 105 - bounce;
+
+      // Torso & limbs
+      const stride = Math.sin(localT * 6) * 32;
+      rc.line(cx, headY + 46, cx, hipY, { stroke: ink, strokeWidth: 5, roughness: 1.8, seed: seed + 10 });
+      rc.line(cx, hipY, cx - 28 + stride, groundY, { stroke: ink, strokeWidth: 5, roughness: 1.8, seed: seed + 11 });
+      rc.line(cx, hipY, cx + 28 - stride, groundY, { stroke: ink, strokeWidth: 5, roughness: 1.8, seed: seed + 12 });
+
+      const armWave = Math.sin(localT * 7) * 28;
+      rc.line(cx, headY + 75, cx - 65, headY + 45 + armWave, { stroke: ink, strokeWidth: 4.5, roughness: 1.8, seed: seed + 13 });
+      rc.line(cx, headY + 75, cx + 75, headY + 35 - armWave, { stroke: ink, strokeWidth: 4.5, roughness: 1.8, seed: seed + 14 });
+
+      // Sketchy Hand-Drawn Head
+      rc.circle(cx, headY, 92, {
+        stroke: ink, fill: '#ffffff', fillStyle: 'solid', strokeWidth: 4.5, roughness: 2.0, seed: seed + 15
+      });
+
+      // Eyes & expression
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.arc(cx - 16, headY - 6, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 16, headY - 6, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(cx, headY + 14, 14, 0, Math.PI); ctx.stroke();
+
+      // Rough.js Sketchy Callout Banner at Top
+      if (shot.badge) {
+        rc.rectangle(W * 0.12, H * 0.12, W * 0.76, 96, {
+          stroke: ink, fill: accent, fillStyle: 'hachure', fillWeight: 2.5, hachureGap: 8, strokeWidth: 3.5, roughness: 2, seed
+        });
+        ctx.fillStyle = isDark ? '#ffffff' : '#0f172a';
+        ctx.font = '900 36px system-ui, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(shot.badge.toUpperCase(), W / 2, H * 0.12 + 48);
+      }
+    }
+
+    // ========================================================================
+    // 3. OPEN-SOURCE SHOWCASE SCRIPTS FOR ALL 4 ENGINES
+    // ========================================================================
+    const TEMPLATES = {
+      'glb-3d': {
+        name: 'Real .GLB 3D Models & Characters',
+        desc: 'Streams real rigged & textured .GLB 3D models (soldier, robot, horse, fox, helmet, lantern, car) via Three.js GLTFLoader + RoomEnvironment.',
+        suggestions: [
+          'How Ancient Cavalry & Foot Soldiers Fought in Formation',
+          'Why Robotics Engineers Build Expressive Humanoid Robots',
+          'Inside the Engineering of Modern Armored Helmets & Vehicles'
+        ],
+        code: `window.SCENE = {
+  title: "Real .GLB 3D Models in Action",
+  shots: [
+    {
+      duration: 5.5,
+      narration: "Instead of basic blocks, this engine streams real rigged and textured GLB 3D models directly from GitHub.",
+      camera: { from: [-4.5, 2.6, 7.5], to: [4.5, 3.0, 7.0], lookAt: [0, 1.3, 0] },
+      build(group, THREE, TK) {
+        TK.gltf.add('soldier', group, { pos: [-1.6, 0, 0], size: 2.5, rotY: Math.PI });
+        TK.gltf.add('horse', group, { pos: [1.5, 0, -0.4], size: 2.8, speed: 1.2 });
+        group.add(TK.ui.label("REAL .GLB 3D MODELS", [0, 3.8, 0], "#facc15", "SKELETAL ANIMATION MIXER"));
+        return () => {};
+      }
+    },
+    {
+      duration: 5.5,
+      narration: "Characters like this expressive 3D robot play real skeletal animations like waving, walking, and dancing.",
+      camera: { from: [3.5, 2.4, 6.8], to: [-3.5, 2.8, 6.5], lookAt: [0, 1.4, 0] },
+      build(group, THREE, TK) {
+        TK.gltf.add('robot', group, { pos: [-1.3, 0, 0], size: 2.7, anim: 'Wave' });
+        TK.gltf.add('fox', group, { pos: [1.6, 0, 0.2], size: 2.0, speed: 1.1 });
+        group.add(TK.ui.label("GLTFLOADER + SKELETONUTILS", [0, 3.8, 0], "#38bdf8", "ZERO SERVER COST"));
+        return () => {};
+      }
+    },
+    {
+      duration: 5.5,
+      narration: "High-detail PBR assets like this battle-damaged sci-fi helmet reflect real studio lighting in real time.",
+      camera: { from: [-3.2, 2.2, 5.8], to: [3.2, 2.5, 5.5], lookAt: [0, 1.3, 0] },
+      build(group, THREE, TK) {
+        const helm = TK.gltf.add('helmet', group, { pos: [-1.4, 0.4, 0], size: 2.1 });
+        TK.gltf.add('car', group, { pos: [1.5, 0, 0], size: 2.2 });
+        group.add(TK.ui.label("PBR ROOM ENVIRONMENT", [0, 3.6, 0], "#4ade80", "DROP ANY .GLB FILE ABOVE"));
+        return (localT) => { helm.rotation.y = localT * 1.4; };
+      }
+    }
+  ]
+};`
+      },
+
+      'stickman-rough': {
+        name: 'Rough.js Stickman Director (kaomei)',
+        desc: 'Authentic hand-drawn sketchy ink & hachure shading powered by open-source Rough.js + GSAP and kaomei/stickman-video-director.',
+        suggestions: [
+          'Why Medieval People Slept Sitting Up Inside Wooden Cupboards',
+          'How Ancient Messengers Memorized 10,000 Words Without Paper',
+          'Why Roman Concrete Lasts 2,000 Years Longer Than Ours'
+        ],
+        code: `window.SCENE = {
+  title: "Why Medieval People Slept in Cupboards",
+  mode: "rough2d",
+  shots: [
+    {
+      duration: 5.2,
+      narration: "If you walked into a medieval bedroom, you would think everyone slept inside kitchen cabinets.",
+      prop: "cupboard",
+      badge: "MEDIEVAL BOX-BEDS"
+    },
+    {
+      duration: 5.2,
+      narration: "People actually slept sitting halfway upright inside short wooden boxes with heavy doors.",
+      prop: "chart",
+      badge: "3X WARMER IN WINTER"
+    },
+    {
+      duration: 5.2,
+      narration: "Locking the cupboard doors trapped body heat and kept castle rats away from your midnight cheese.",
+      prop: "bridge",
+      badge: "ZERO RATS ALLOWED"
+    }
+  ]
+};`
+      },
+
+      'ink-noir': {
+        name: 'Hand-Drawn Ink Legends (Rough.js + Embers)',
+        desc: 'Dark graphic-novel aesthetic using Rough.js cross-hatched ink lines over deep midnight blue and blazing amber.',
+        suggestions: [
+          'The Lone Samurai Who Held a Narrow Bridge Against 500 Warriors',
+          'How One Greek Runner Started the 26-Mile Marathon'
+        ],
+        code: `window.SCENE = {
+  title: "The Lone Warrior on the Bridge",
+  mode: "rough2d",
+  shots: [
+    {
+      duration: 5.2,
+      narration: "Under a sky of burning amber embers one warrior stood alone on a narrow canyon bridge.",
+      prop: "bridge",
+      badge: "1 VS 500 WARRIORS"
+    },
+    {
+      duration: 5.2,
+      narration: "Because the timber bridge was only two meters wide their massive army could only fight two at a time.",
+      prop: "chart",
+      badge: "2 METER BOTTLENECK"
+    }
+  ]
+};`
+      },
+
+      'glb-quiz': {
+        name: '3D .GLB Mystery Object Quiz',
+        desc: 'Combines real PBR .GLB 3D models & beveled tools on a spotlight stage with a ticking 3-2-1 countdown ring and 22-language reveal card.',
+        suggestions: [
+          'Everyday Objects & Gear: Level 1 to Level 3 Quiz',
+          'Can You Name These 3 Historical Artifacts Before the Timer Ends?'
+        ],
+        code: `window.SCENE = {
+  title: "3D .GLB Mystery Object Challenge",
+  shots: [
+    {
+      duration: 6.5,
+      narration: "Level one! Three, two, one... It is a Vintage Street Lantern!",
+      quiz: { level: "LEVEL 1 • EASY", answer: "LANTERN", pronunciation: "LAN-tern • فانوس", revealAt: 0.56 },
+      camera: { from: [-2.5, 2.0, 6.2], to: [2.5, 2.2, 5.8], lookAt: [0, 1.2, 0] },
+      build(group, THREE, TK) {
+        const item = TK.gltf.add('lantern', group, { pos: [0, 0, 0], size: 2.8 });
+        return (localT) => { item.rotation.y = localT * 1.6; };
+      }
+    },
+    {
+      duration: 6.8,
+      narration: "Level two! Three, two, one... It is an Armored Battle Helmet!",
+      quiz: { level: "LEVEL 2 • HARD", answer: "BATTLE HELMET", pronunciation: "HEL-mit • خوذة مدرعة", revealAt: 0.56 },
+      camera: { from: [2.5, 1.8, 5.5], to: [-2.5, 2.0, 5.2], lookAt: [0, 1.1, 0] },
+      build(group, THREE, TK) {
+        const item = TK.gltf.add('helmet', group, { pos: [0, 0.2, 0], size: 2.3 });
+        return (localT) => { item.rotation.y = localT * 1.8; };
+      }
+    }
+  ]
+};`
+      }
+    };
+
+    // ========================================================================
+    // 4. UNIFIED RUNTIME (3D GLTFLOADER + ROUGH.JS 2D + WEBCODECS MP4 EXPORT)
+    // ========================================================================
     const codeBox = document.getElementById('codeBox');
     const parseStatus = document.getElementById('parseStatus');
     const tplLang = document.getElementById('tplLang');
@@ -428,413 +582,151 @@ Title: Everyday Tools You See But Cannot Name!
     const shotBadge = document.getElementById('shotBadge');
     const playBtn = document.getElementById('playBtn');
 
-    let currentTpl = new URLSearchParams(location.search).get('t') || 'word-quiz';
-    if (!TEMPLATES[currentTpl]) currentTpl = 'word-quiz';
+    let currentTpl = new URLSearchParams(location.search).get('t') || 'glb-3d';
+    if (!TEMPLATES[currentTpl]) currentTpl = 'glb-3d';
 
-    let parsedBeats = [];
-    let totalDuration = 30;
+    let projectMode = '3d';
+    let timeline = [];
+    let totalDuration = 16;
     let currentTime = 0;
     let isPlaying = false;
     let lastRaf = 0;
     let uploadedAudioBuffer = null;
     let audioCtx = null;
-    let voiceSourceNode = null;
-    let lastTickSecond = -1;
+    let voiceNode = null;
     let suggestIdx = 0;
 
-    let meshRefs = {};
+    function compileSceneCode(rawText) {
+      while (activeGroup.children.length) activeGroup.remove(activeGroup.children[0]);
+      activeMixers.length = 0;
 
-    function build3DStageForTemplate(tplKey) {
-      while (rootGroup.children.length) rootGroup.remove(rootGroup.children[0]);
-      meshRefs = {};
+      const raw = rawText.trim();
+      const fence = raw.match(/```(?:javascript|js)?\s*([\s\S]*?)```/i);
+      const code = (fence ? fence[1] : raw).trim();
 
-      if (tplKey === 'word-quiz') {
-        // 3D Game Show Pedestal + Squeegee + Hex Key + Carabiner
-        const podium = new THREE.Mesh(
-          new THREE.CylinderGeometry(2.8, 3.2, 0.45, 36),
-          new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.25 })
-        );
-        podium.position.y = -1.6;
-        const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(2.9, 0.06, 12, 48),
-          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 1.4 })
-        );
-        ring.rotation.x = Math.PI / 2;
-        ring.position.y = -1.38;
-        rootGroup.add(podium, ring);
+      window.SCENE = null;
+      const runner = new Function('THREE', 'TK', `"use strict"; let SCENE = null; ${code}\n return window.SCENE || SCENE;`);
+      const proj = runner(THREE, TK);
+      const shots = proj?.shots || proj?.scenes;
+      if (!Array.isArray(shots) || !shots.length) throw new Error('Define window.SCENE with a shots array.');
 
-        meshRefs.squeegee = build3DSqueegee();
-        meshRefs.hexKey = build3DHexKey();
-        meshRefs.carabiner = build3DCarabiner();
-        rootGroup.add(meshRefs.squeegee, meshRefs.hexKey, meshRefs.carabiner);
-      } else if (tplKey === 'animated-history') {
-        // Real 3D Pirate Ship Deck + Masts + Rolling 3D Ocean + 2D Flat White-Head Cartoon Characters!
-        const deck = new THREE.Mesh(
-          new THREE.BoxGeometry(9.5, 0.5, 7.5),
-          new THREE.MeshStandardMaterial({ color: 0x6b4226, roughness: 0.75 })
-        );
-        deck.position.y = -0.25;
-        const mast = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.24, 0.3, 8.5, 16),
-          new THREE.MeshStandardMaterial({ color: 0x4a2c11 })
-        );
-        mast.position.set(0, 4.0, -2.2);
-        const ocean = new THREE.Mesh(
-          new THREE.PlaneGeometry(60, 60),
-          new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.2, metalness: 0.4 })
-        );
-        ocean.rotation.x = -Math.PI / 2;
-        ocean.position.y = -1.1;
-        meshRefs.char2D = build2DCartoonSprite(0);
-        rootGroup.add(deck, mast, ocean, meshRefs.char2D);
-      } else if (tplKey === 'ink-legends') {
-        // 3D Canyon Timber Bridge + Blazing Amber Braziers + Comic Ink Samurai
-        const bridge = new THREE.Mesh(
-          new THREE.BoxGeometry(3.2, 0.35, 16),
-          new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 })
-        );
-        const fireMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xf97316, emissiveIntensity: 2.0 });
-        const brazierL = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.3, 12), fireMat);
-        brazierL.position.set(-1.7, 0.8, 1.5);
-        const brazierR = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.3, 12), fireMat);
-        brazierR.position.set(1.7, 0.8, 1.5);
-        meshRefs.warrior = build2DCartoonSprite(1);
-        rootGroup.add(bridge, brazierL, brazierR, meshRefs.warrior);
-        meshRefs.brazierL = brazierL;
-        meshRefs.brazierR = brazierR;
-      } else if (tplKey === 'stickman-history') {
-        // 3D Stone Castle Bedroom + Wooden Box-Bed Cupboard with Opening Doors + Stickman + Scurrying Rat
-        const floor = new THREE.Mesh(new THREE.BoxGeometry(11, 0.3, 9), new THREE.MeshStandardMaterial({ color: 0x475569 }));
-        floor.position.y = -0.15;
-        const cupboard = new THREE.Group();
-        const woodMat = new THREE.MeshStandardMaterial({ color: 0x784421, roughness: 0.7 });
-        cupboard.add(new THREE.Mesh(new THREE.BoxGeometry(3.4, 3.8, 2.2), woodMat));
-        cupboard.position.set(0, 1.9, -1.2);
-        const door = new THREE.Mesh(new THREE.BoxGeometry(1.6, 3.4, 0.14), new THREE.MeshStandardMaterial({ color: 0x9a5b25 }));
-        door.position.set(-0.8, 1.9, 0.1);
-        meshRefs.door = door;
-        meshRefs.stickman = build2DCartoonSprite(2);
-        meshRefs.stickman.position.set(0, 1.9, 0);
-        const rat = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.65, 12), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
-        rat.rotation.z = -Math.PI / 2;
-        rat.position.set(-2.5, 0.22, 2.2);
-        meshRefs.rat = rat;
-        rootGroup.add(floor, cupboard, door, meshRefs.stickman, rat);
-      } else if (tplKey === 'house-timelapse') {
-        // 3D Isometric Architectural Timelapse Lot
-        const grass = new THREE.Mesh(new THREE.BoxGeometry(11, 0.5, 11), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.85 }));
-        grass.position.y = -0.25;
-        const slab = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.35, 4.4), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
-        slab.position.y = 0.18;
-
-        const frameGroup = new THREE.Group();
-        const beamMat = new THREE.MeshStandardMaterial({ color: 0xb45309 });
-        [[-2.5, -1.9], [2.5, -1.9], [-2.5, 1.9], [2.5, 1.9], [0, -1.9], [0, 1.9]].forEach(([bx, bz]) => {
-          const post = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.6, 0.24), beamMat);
-          post.position.set(bx, 1.6, bz);
-          frameGroup.add(post);
-        });
-
-        const walls = new THREE.Mesh(new THREE.BoxGeometry(5.1, 2.5, 3.9), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 }));
-        walls.position.y = 1.6;
-
-        const roof = new THREE.Mesh(new THREE.ConeGeometry(4.2, 2.1, 4), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
-        roof.position.y = 3.9;
-        roof.rotation.y = Math.PI / 4;
-
-        const winMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xfacc15, emissiveIntensity: 1.5 });
-        const windows = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.9, 4.02), winMat);
-        windows.position.y = 1.65;
-
-        const pond = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.08, 24), new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.15 }));
-        pond.position.set(2.4, 0.05, 3.2);
-
-        rootGroup.add(grass, slab, frameGroup, walls, roof, windows, pond);
-        meshRefs = { slab, frameGroup, walls, roof, windows, pond };
-      }
-    }
-
-    function parseScriptText(rawText) {
-      const lines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
-      const extracted = [];
-      lines.forEach(line => {
-        if (/^#|^Title:|^Format:|^\*\*Title|^\|/i.test(line)) return;
-        if (/^\[.*\]/.test(line)) {
-          const afterBracket = line.replace(/^\[.*?\]\s*/, '').trim();
-          if (afterBracket) extracted.push(afterBracket);
-        } else if (!/^\*\*|^Production note|^Editing tip|^For the word/i.test(line) && line.length > 12) {
-          extracted.push(line.replace(/\*\*/g, ''));
-        }
-      });
-
-      if (currentTpl === 'word-quiz') {
-        parsedBeats = [
-          { type: 'hook', text: extracted[0] || 'You use these things almost every day… but do you actually know their names?', dur: 3.5 },
-          { type: 'quiz', level: 'LEVEL 1 • EASY', word: 'SQUEEGEE', tool: 'squeegee', text: 'First one! Three… two… one… It is a Squeegee!', dur: 7.2 },
-          { type: 'quiz', level: 'LEVEL 2 • MEDIUM', word: 'HEX KEY', tool: 'hexKey', text: 'Okay, harder! Three… two… one… It is a Hex Key!', dur: 7.2 },
-          { type: 'quiz', level: 'LEVEL 3 • HARD', word: 'CARABINER', tool: 'carabiner', text: 'Almost nobody gets this one! Three… two… one… It is a Carabiner!', dur: 7.5 },
-          { type: 'outro', text: 'How many did you get right? One, two, or all three? Comment your score!', dur: 4.6 }
-        ];
-      } else {
-        const beatLines = extracted.length >= 3 ? extracted.slice(0, 6) : TEMPLATES[currentTpl].defaultText.split('\n').slice(1);
-        parsedBeats = beatLines.map((txt, idx) => ({
-          type: 'story',
-          index: idx,
-          text: txt.replace(/^\[.*?\]\s*/, ''),
-          dur: 5.0
-        }));
-      }
-
-      const rawSum = parsedBeats.reduce((a, b) => a + b.dur, 0);
+      projectMode = proj.mode || '3d';
+      const rawSum = shots.reduce((a, s) => a + (Number(s.duration) || 5.0), 0);
       totalDuration = uploadedAudioBuffer ? uploadedAudioBuffer.duration : rawSum;
       const scale = totalDuration / rawSum;
+
       let cur = 0;
-      parsedBeats.forEach(b => {
-        b.start = cur;
-        b.dur = b.dur * scale;
-        b.end = cur + b.dur;
-        cur = b.end;
+      timeline = shots.map((shot, idx) => {
+        const dur = (Number(shot.duration) || 5.0) * scale;
+        const start = cur, end = cur + dur;
+        cur = end;
+        const grp = new THREE.Group();
+        grp.visible = false;
+        activeGroup.add(grp);
+        const updateFn = typeof shot.build === 'function' ? shot.build(grp, THREE, TK) : null;
+        return { ...shot, index: idx, start, end, duration: dur, group: grp, updateFn };
       });
       seekBar.max = totalDuration.toFixed(2);
-      build3DStageForTemplate(currentTpl);
     }
 
-    // ========================================================================
-    // 5. DETERMINISTIC 3D + 2D OVERLAY RENDERER
-    // ========================================================================
     function renderAtTime(t) {
+      if (!timeline.length) return;
       const W = previewCanvas.width, H = previewCanvas.height;
-      if (webglCanvas.width !== W || webglCanvas.height !== H) {
-        renderer.setSize(W, H, false);
-        camera.aspect = W / H;
-        camera.updateProjectionMatrix();
-      }
+      const clampedT = TK.clamp(t, 0, Math.max(0, totalDuration - 0.001));
+      const shot = timeline.find(s => clampedT >= s.start && clampedT < s.end) || timeline[timeline.length - 1];
+      const localT = clampedT - shot.start;
+      const p = TK.clamp(localT / shot.duration, 0, 1);
 
-      const clampedT = Math.min(Math.max(0, t), Math.max(0, totalDuration - 0.001));
-      const beat = parsedBeats.find(b => clampedT >= b.start && clampedT < b.end) || parsedBeats[parsedBeats.length - 1];
-      const beatIdx = parsedBeats.indexOf(beat);
-      const localT = clampedT - beat.start;
-      const p = Math.min(1, Math.max(0, localT / beat.dur));
-
-      // 1. Background sky gradient per template
-      const grad = ctx2d.createLinearGradient(0, 0, 0, H);
-      if (currentTpl === 'word-quiz') {
-        grad.addColorStop(0, '#0f172a'); grad.addColorStop(0.5, '#1e1b4b'); grad.addColorStop(1, '#090d16');
-      } else if (currentTpl === 'ink-legends') {
-        grad.addColorStop(0, '#020617'); grad.addColorStop(0.6, '#0f172a'); grad.addColorStop(1, '#9a3412');
-      } else if (currentTpl === 'house-timelapse') {
-        const isNight = (clampedT / totalDuration) > 0.78;
-        grad.addColorStop(0, isNight ? '#0f172a' : '#0284c7');
-        grad.addColorStop(1, isNight ? '#1e1b4b' : '#bae6fd');
+      if (projectMode === 'rough2d') {
+        drawRoughStickmanScene(ctx2d, rc, W, H, shot, localT, p);
       } else {
-        grad.addColorStop(0, '#0c1324'); grad.addColorStop(1, '#1e293b');
-      }
-      ctx2d.fillStyle = grad;
-      ctx2d.fillRect(0, 0, W, H);
-
-      // 2. Update Three.js 3D meshes & camera per template
-      if (currentTpl === 'word-quiz') {
-        camera.position.set(0, 1.2, 8.2 - p * 0.8);
-        camera.lookAt(0, 0.2, 0);
-
-        const showAll = beat.type === 'hook' || beat.type === 'outro';
-        meshRefs.squeegee.visible = showAll || beat.tool === 'squeegee';
-        meshRefs.hexKey.visible = showAll || beat.tool === 'hexKey';
-        meshRefs.carabiner.visible = showAll || beat.tool === 'carabiner';
-
-        if (showAll) {
-          meshRefs.squeegee.position.set(-2.1, 0.2, 0);
-          meshRefs.hexKey.position.set(0, 0.3, 0);
-          meshRefs.carabiner.position.set(2.1, 0.2, 0);
-          [meshRefs.squeegee, meshRefs.hexKey, meshRefs.carabiner].forEach(m => {
-            m.scale.setScalar(0.68);
-            m.rotation.set(0.3, clampedT * 1.6, 0.2);
-          });
-        } else {
-          const activeMesh = meshRefs[beat.tool];
-          activeMesh.position.set(0, 0.35 + Math.sin(localT * 3) * 0.12, 0);
-          activeMesh.scale.setScalar(1.15);
-          activeMesh.rotation.set(0.35, localT * 1.8, Math.sin(localT * 1.5) * 0.25);
-          if (beat.tool === 'carabiner' && activeMesh.userData.animateGate) {
-            activeMesh.userData.animateGate(localT);
-          }
+        if (webglCanvas.width !== W || webglCanvas.height !== H) {
+          renderer.setSize(W, H, false);
+          camera.aspect = W / H;
+          camera.updateProjectionMatrix();
         }
-      } else if (currentTpl === 'animated-history') {
-        // 3D camera orbits the pirate ship deck; Beat 4/5 dives into dark below-deck lighting!
-        const isDarkDeck = beatIdx >= 3;
-        dirLight.intensity = isDarkDeck ? 0.25 : 1.6;
-        camera.position.set(Math.sin(p - 0.5) * 3.5, 2.2, 7.8 - p * 1.2);
-        camera.lookAt(0, 1.6, 0);
-        meshRefs.char2D.position.x = Math.sin(localT * 2.5) * 0.4;
-      } else if (currentTpl === 'ink-legends') {
-        camera.position.set(Math.cos(localT * 0.8) * 3.8, 2.4, 7.2);
-        camera.lookAt(0, 1.8, 0);
-        meshRefs.brazierL.scale.y = 1 + Math.sin(localT * 18) * 0.2;
-        meshRefs.brazierR.scale.y = 1 + Math.cos(localT * 22) * 0.2;
-      } else if (currentTpl === 'stickman-history') {
-        camera.position.set(-2.5 + p * 5, 2.4, 8.2);
-        camera.lookAt(0, 1.8, 0);
-        meshRefs.door.rotation.y = Math.sin(localT * 1.8) * 0.75;
-        meshRefs.rat.position.x = -2.5 + (localT * 1.4) % 5;
-      } else if (currentTpl === 'house-timelapse') {
-        // Locked isometric camera watching the house assemble!
-        camera.position.set(8.5, 7.2, 9.5);
-        camera.lookAt(0, 1.4, 0);
-        const overall = clampedT / totalDuration;
-        meshRefs.slab.visible = overall > 0.1;
-        meshRefs.frameGroup.visible = overall > 0.28;
-        meshRefs.walls.visible = overall > 0.48;
-        meshRefs.roof.visible = overall > 0.65;
-        meshRefs.windows.visible = overall > 0.8;
-        meshRefs.pond.visible = overall > 0.82;
+        const grad = ctx2d.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, '#070b14'); grad.addColorStop(1, '#1e1b4b');
+        ctx2d.fillStyle = grad; ctx2d.fillRect(0, 0, W, H);
+
+        timeline.forEach((s, i) => { s.group.visible = (i === shot.index); });
+        activeMixers.forEach(m => m.mixer.setTime(localT * m.speed));
+        if (typeof shot.updateFn === 'function') shot.updateFn(localT, p, THREE, TK);
+
+        const cam = shot.camera || {};
+        const from = cam.from || [-4, 2.5, 7], to = cam.to || [4, 2.8, 6.5], look = cam.lookAt || [0, 1.2, 0];
+        const cp = TK.easeInOut(p);
+        camera.position.set(TK.lerp(from[0], to[0], cp), TK.lerp(from[1], to[1], cp), TK.lerp(from[2], to[2], cp));
+        camera.lookAt(look[0], look[1], look[2]);
+
+        renderer.render(scene, camera);
+        ctx2d.drawImage(webglCanvas, 0, 0, W, H);
+
+        // Optical Bloom Pass
+        bloomCanvas.width = Math.round(W / 4); bloomCanvas.height = Math.round(H / 4);
+        const bCtx = bloomCanvas.getContext('2d');
+        bCtx.filter = 'blur(6px) brightness(1.35)';
+        bCtx.drawImage(webglCanvas, 0, 0, bloomCanvas.width, bloomCanvas.height);
+        ctx2d.save(); ctx2d.globalCompositeOperation = 'screen'; ctx2d.globalAlpha = 0.3;
+        ctx2d.drawImage(bloomCanvas, 0, 0, W, H); ctx2d.restore();
+
+        if (shot.quiz) drawQuizHUD(ctx2d, W, H, shot.quiz, p);
       }
 
-      renderer.render(scene, camera);
-      ctx2d.drawImage(webglCanvas, 0, 0, W, H);
-
-      // 3. Template-Specific HUD Overlays (Word Quiz 3-2-1 Countdown + Multilingual Phonetics!)
-      if (currentTpl === 'word-quiz') {
-        drawWordQuizHUD(ctx2d, W, H, beat, localT, p);
-      }
-
-      // 4. Edge-Safe Word-by-Word Captions at bottom
-      const words = (beat.text || '').split(/\s+/).filter(Boolean);
+      // Edge-Safe Word-by-Word Captions
+      const words = (shot.narration || '').split(/\s+/).filter(Boolean);
       if (words.length) {
         const activeWord = Math.min(words.length - 1, Math.floor(p * words.length));
         const chunkStart = Math.floor(activeWord / 3) * 3;
         const chunk = words.slice(chunkStart, chunkStart + 3).join(' ').toUpperCase();
-
         ctx2d.save();
         let fontSize = 46;
         ctx2d.font = `900 ${fontSize}px Impact, "Arial Black", system-ui, sans-serif`;
-        const maxW = W * 0.82;
-        const mW = ctx2d.measureText(chunk).width;
+        const maxW = W * 0.82, mW = ctx2d.measureText(chunk).width;
         if (mW > maxW) {
           fontSize = Math.max(24, Math.floor(fontSize * (maxW / mW)));
           ctx2d.font = `900 ${fontSize}px Impact, "Arial Black", system-ui, sans-serif`;
         }
-        ctx2d.textAlign = 'center';
-        ctx2d.lineWidth = Math.round(fontSize * 0.19);
-        ctx2d.strokeStyle = '#000000';
-        ctx2d.strokeText(chunk, W / 2, H * 0.84);
-        ctx2d.fillStyle = '#facc15';
-        ctx2d.fillText(chunk, W / 2, H * 0.84);
+        ctx2d.textAlign = 'center'; ctx2d.lineWidth = Math.round(fontSize * 0.19);
+        ctx2d.strokeStyle = '#000'; ctx2d.strokeText(chunk, W / 2, H * 0.84);
+        ctx2d.fillStyle = '#facc15'; ctx2d.fillText(chunk, W / 2, H * 0.84);
         ctx2d.restore();
       }
 
       seekBar.value = clampedT.toFixed(2);
       timeLabel.textContent = `${clampedT.toFixed(1)}s / ${totalDuration.toFixed(1)}s`;
-      shotBadge.textContent = `Beat ${beatIdx + 1} / ${parsedBeats.length}`;
+      shotBadge.textContent = `Shot ${shot.index + 1} / ${timeline.length}`;
     }
 
-    function drawWordQuizHUD(ctx, W, H, beat, localT, p) {
-      ctx.save();
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      if (beat.type === 'hook') {
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-        ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.roundRect(W * 0.1, H * 0.12, W * 0.8, 110, 24); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 44px system-ui, sans-serif';
-        ctx.fillText('CAN YOU NAME THESE?', W / 2, H * 0.12 + 55);
-      } else if (beat.type === 'quiz') {
-        // Top Level Badge
-        ctx.fillStyle = '#1e293b';
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.roundRect(W * 0.22, H * 0.1, W * 0.56, 74, 999); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#38bdf8';
-        ctx.font = '900 32px system-ui, sans-serif';
-        ctx.fillText(beat.level, W / 2, H * 0.1 + 38);
-
-        // First 58% of beat: Giant 3 - 2 - 1 Countdown Ring!
-        if (p < 0.58) {
-          const timerP = p / 0.58;
-          const countNum = Math.max(1, 3 - Math.floor(timerP * 3));
-          const ringFrac = (timerP * 3) % 1;
-
-          ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-          ctx.lineWidth = 14;
-          ctx.beginPath(); ctx.arc(W / 2, H * 0.26, 70, 0, Math.PI * 2); ctx.stroke();
-
-          ctx.strokeStyle = countNum === 1 ? '#ef4444' : '#facc15';
-          ctx.beginPath();
-          ctx.arc(W / 2, H * 0.26, 70, -Math.PI / 2, -Math.PI / 2 + (1 - ringFrac) * Math.PI * 2);
-          ctx.stroke();
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '900 78px system-ui, sans-serif';
-          ctx.fillText(String(countNum), W / 2, H * 0.26 + 4);
-        } else {
-          // Last 42% of beat: Word Reveal + Selected Language Pronunciation!
-          const lang = tplLang.value || 'English';
-          const dict = PRONUNCIATIONS[beat.word] || {};
-          const pron = dict[lang] || dict.English || '';
-          const enPron = dict.English || '';
-
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
-          ctx.strokeStyle = '#4ade80';
-          ctx.lineWidth = 6;
-          ctx.beginPath(); ctx.roundRect(W * 0.1, H * 0.62, W * 0.8, 165, 26); ctx.fill(); ctx.stroke();
-
-          ctx.fillStyle = '#4ade80';
-          ctx.font = '900 54px system-ui, sans-serif';
-          ctx.fillText(`${beat.word}!`, W / 2, H * 0.62 + 56);
-
-          ctx.fillStyle = '#facc15';
-          ctx.font = '700 32px system-ui, sans-serif';
-          const pronLine = (lang !== 'English' && pron !== enPron) ? `${enPron}  •  ${pron}` : `/${enPron}/`;
-          ctx.fillText(pronLine, W / 2, H * 0.62 + 120);
-        }
-      } else if (beat.type === 'outro') {
-        ctx.fillStyle = '#facc15';
-        ctx.font = '900 44px system-ui, sans-serif';
-        ctx.fillText('SCORE: 1 / 2 / 3 ?', W / 2, H * 0.16);
+    function drawQuizHUD(ctx, W, H, q, p) {
+      const revealAt = q.revealAt || 0.56;
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.roundRect(W * 0.2, H * 0.09, W * 0.6, 70, 999); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#38bdf8'; ctx.font = '900 30px system-ui, sans-serif';
+      ctx.fillText(q.level || 'LEVEL 1', W / 2, H * 0.09 + 36);
+      if (p < revealAt) {
+        const tp = p / revealAt, num = Math.max(1, 3 - Math.floor(tp * 3)), frac = (tp * 3) % 1;
+        ctx.strokeStyle = num === 1 ? '#ef4444' : '#facc15'; ctx.lineWidth = 14;
+        ctx.beginPath(); ctx.arc(W / 2, H * 0.24, 66, -Math.PI / 2, -Math.PI / 2 + (1 - frac) * Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '900 74px system-ui, sans-serif';
+        ctx.fillText(String(num), W / 2, H * 0.24 + 4);
+      } else {
+        ctx.fillStyle = 'rgba(11, 15, 27, 0.93)'; ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.roundRect(W * 0.1, H * 0.62, W * 0.8, 155, 24); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#4ade80'; ctx.font = '900 50px system-ui, sans-serif';
+        ctx.fillText(`${q.answer}!`, W / 2, H * 0.62 + 54);
+        ctx.fillStyle = '#facc15'; ctx.font = '700 30px system-ui, sans-serif';
+        ctx.fillText(q.pronunciation || '', W / 2, H * 0.62 + 114);
       }
       ctx.restore();
-    }
-
-    // Procedural Tick & Bass-Drop Reveal SFX
-    function playQuizBeep(freq = 660, dur = 0.12, type = 'sine') {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      if (freq < 200) osc.frequency.exponentialRampToValueAtTime(38, audioCtx.currentTime + dur);
-      gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-      osc.connect(gain).connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
     }
 
     function tick(now) {
       if (!isPlaying) return;
       currentTime += (now - lastRaf) / 1000;
       lastRaf = now;
-
-      if (currentTime >= totalDuration) {
-        currentTime = totalDuration;
-        renderAtTime(currentTime);
-        stopPlay();
-        return;
-      }
-
-      const secFloor = Math.floor(currentTime * 2);
-      if (secFloor !== lastTickSecond) {
-        lastTickSecond = secFloor;
-        const beat = parsedBeats.find(b => currentTime >= b.start && currentTime < b.end);
-        if (beat && beat.type === 'quiz') {
-          const p = (currentTime - beat.start) / beat.dur;
-          if (p < 0.56) playQuizBeep(780, 0.08, 'triangle');
-          else if (p >= 0.56 && p < 0.64) playQuizBeep(125, 0.45, 'sine'); // Bass drop on word reveal!
-        }
-      }
-
+      if (currentTime >= totalDuration) { currentTime = totalDuration; renderAtTime(currentTime); stopPlay(); return; }
       renderAtTime(currentTime);
       requestAnimationFrame(tick);
     }
@@ -843,22 +735,21 @@ Title: Everyday Tools You See But Cannot Name!
       if (currentTime >= totalDuration - 0.05) currentTime = 0;
       if (!audioCtx) audioCtx = new AudioContext();
       if (audioCtx.state === 'suspended') audioCtx.resume();
-      if (voiceSourceNode) { try { voiceSourceNode.stop(); } catch {} }
+      if (voiceNode) { try { voiceNode.stop(); } catch {} }
       if (uploadedAudioBuffer) {
-        voiceSourceNode = audioCtx.createBufferSource();
-        voiceSourceNode.buffer = uploadedAudioBuffer;
-        voiceSourceNode.connect(audioCtx.destination);
-        voiceSourceNode.start(0, currentTime);
+        voiceNode = audioCtx.createBufferSource();
+        voiceNode.buffer = uploadedAudioBuffer;
+        voiceNode.connect(audioCtx.destination);
+        voiceNode.start(0, currentTime);
       }
-      isPlaying = true;
-      lastRaf = performance.now();
+      isPlaying = true; lastRaf = performance.now();
       playBtn.textContent = '⏸ Pause';
       requestAnimationFrame(tick);
     }
 
     function stopPlay() {
       isPlaying = false;
-      if (voiceSourceNode) { try { voiceSourceNode.stop(); } catch {} voiceSourceNode = null; }
+      if (voiceNode) { try { voiceNode.stop(); } catch {} voiceNode = null; }
       playBtn.textContent = '▶ Play Preview';
     }
 
@@ -867,18 +758,19 @@ Title: Everyday Tools You See But Cannot Name!
       currentTpl = key;
       document.querySelectorAll('.tpl-card').forEach(c => c.classList.toggle('active', c.dataset.tpl === key));
       const tpl = TEMPLATES[key];
-      document.getElementById('activeTplTitle').textContent = `${tpl.name}`;
+      document.getElementById('activeTplTitle').textContent = tpl.name;
       document.getElementById('tplDescHint').textContent = tpl.desc;
       tplTopic.value = tpl.suggestions[0];
-      codeBox.value = tpl.defaultText;
+      codeBox.value = tpl.code;
       currentTime = 0;
-      parseScriptText(codeBox.value);
+      compileSceneCode(codeBox.value);
       renderAtTime(0);
+      parseStatus.className = 'status ok';
+      parseStatus.textContent = `Loaded "${tpl.name}" (${timeline.length} shots).`;
     }
 
-    document.querySelectorAll('.tpl-card').forEach(c => {
-      c.addEventListener('click', () => switchTemplate(c.dataset.tpl));
-    });
+    document.querySelectorAll('.tpl-card').forEach(c => c.addEventListener('click', () => switchTemplate(c.dataset.tpl)));
+    document.getElementById('stylePreset').addEventListener('change', () => renderAtTime(currentTime));
 
     document.getElementById('suggestBtn').addEventListener('click', () => {
       const list = TEMPLATES[currentTpl].suggestions;
@@ -886,108 +778,85 @@ Title: Everyday Tools You See But Cannot Name!
       tplTopic.value = list[suggestIdx];
     });
 
-    document.getElementById('copyTplPromptBtn').addEventListener('click', async (e) => {
+    // Drop custom .GLB 3D file from computer!
+    document.getElementById('glbInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const blobUrl = URL.createObjectURL(file);
+      GLB_CATALOG.custom = blobUrl;
+      codeBox.value = `window.SCENE = {\n  title: "Custom .GLB Model: ${file.name}",\n  shots: [{\n    duration: 6.0,\n    narration: "Previewing your custom uploaded GLB 3D model with studio lighting and skeletal animation.",\n    camera: { from: [-3.5, 2.2, 6.2], to: [3.5, 2.5, 6.0], lookAt: [0, 1.2, 0] },\n    build(group, THREE, TK) {\n      const m = TK.gltf.add('custom', group, { pos: [0, 0, 0], size: 2.8 });\n      group.add(TK.ui.label("${file.name.slice(0, 18)}", [0, 3.6, 0], "#4ade80"));\n      return (localT) => { m.rotation.y = localT * 0.8; };\n    }\n  }]\n};`;
+      compileSceneCode(codeBox.value);
+      renderAtTime(0);
+      parseStatus.textContent = `Loaded custom 3D model "${file.name}"!`;
+    });
+
+    document.getElementById('copyPromptBtn').addEventListener('click', async (e) => {
       const tpl = TEMPLATES[currentTpl];
-      const prompt = `You are a Viral Shorts Director creating a ${tpl.name} video (${document.getElementById('tplLength').value}s) in ${tplLang.value} about: "${tplTopic.value}".\nStyle: ${tpl.desc}\n\nReturn:\n1. VOICEOVER SCRIPT: Clean spoken lines with [Beat 1], [Beat 2] markers.\n2. PRONUNCIATION OR VISUAL BEATS: Clear stage directions so I can paste your entire reply straight into Step 3 of ToonForge Studio.`;
+      const prompt = `You are an Open-Source Video Director (using kaomei/stickman-video-director & kaomei/explainer-video skills) creating a "${tpl.name}" Short in ${tplLang.value} about: "${tplTopic.value}".\n\nReturn:\n1. VOICEOVER SCRIPT: Clean spoken text block.\n2. SCENE CODE: A single \`\`\`javascript block defining window.SCENE following this exact template structure (available built-in .GLB models for TK.gltf.add: 'soldier', 'robot', 'horse', 'fox', 'helmet', 'lantern', 'car'):\n\n\`\`\`javascript\n${tpl.code}\n\`\`\``;
       await navigator.clipboard.writeText(prompt);
       const old = e.target.textContent;
-      e.target.textContent = '✓ Master Prompt Copied!';
+      e.target.textContent = '✓ Skill Prompt Copied!';
       setTimeout(() => (e.target.textContent = old), 1800);
+    });
+
+    document.getElementById('buildBtn').addEventListener('click', () => {
+      try {
+        compileSceneCode(codeBox.value); currentTime = 0; renderAtTime(0);
+        parseStatus.className = 'status ok';
+        parseStatus.textContent = `Built scene (${timeline.length} shots • ${totalDuration.toFixed(1)}s).`;
+      } catch (err) {
+        parseStatus.className = 'status err'; parseStatus.textContent = `Error: ${err.message}`;
+      }
     });
 
     document.getElementById('pasteBtn').addEventListener('click', async () => {
       try {
         const txt = await navigator.clipboard.readText();
-        if (txt) {
-          codeBox.value = txt;
-          parseScriptText(txt);
-          currentTime = 0;
-          renderAtTime(0);
-          parseStatus.className = 'status ok';
-          parseStatus.textContent = `Parsed ${parsedBeats.length} 3D beats from clipboard!`;
-        }
-      } catch {
-        codeBox.focus();
-      }
+        if (txt) { codeBox.value = txt; document.getElementById('buildBtn').click(); }
+      } catch { codeBox.focus(); }
     });
 
-    document.getElementById('buildBtn').addEventListener('click', () => {
-      parseScriptText(codeBox.value);
-      currentTime = 0;
-      renderAtTime(0);
-      parseStatus.className = 'status ok';
-      parseStatus.textContent = `Rebuilt 3D preview (${parsedBeats.length} beats • ${totalDuration.toFixed(1)}s).`;
-    });
-
-    tplLang.addEventListener('change', () => renderAtTime(currentTime));
     playBtn.addEventListener('click', () => (isPlaying ? stopPlay() : startPlay()));
     document.getElementById('restartBtn').addEventListener('click', () => { currentTime = 0; renderAtTime(0); startPlay(); });
+    seekBar.addEventListener('input', () => { stopPlay(); currentTime = Number(seekBar.value); renderAtTime(currentTime); });
 
-    seekBar.addEventListener('input', () => {
-      stopPlay();
-      currentTime = Number(seekBar.value);
-      renderAtTime(currentTime);
-    });
-
-    document.getElementById('tplAudioInput').addEventListener('change', async (e) => {
+    document.getElementById('audioInput').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const arr = await file.arrayBuffer();
       const tmp = new AudioContext();
-      uploadedAudioBuffer = await tmp.decodeAudioData(arr);
+      uploadedAudioBuffer = await tmp.decodeAudioData(await file.arrayBuffer());
       await tmp.close();
       document.getElementById('audioStatus').className = 'status ok';
       document.getElementById('audioStatus').textContent = `Synced to "${file.name}" (${uploadedAudioBuffer.duration.toFixed(1)}s).`;
-      document.getElementById('clearAudioBtn').style.display = 'inline-flex';
-      parseScriptText(codeBox.value);
-      currentTime = 0;
-      renderAtTime(0);
-    });
-
-    document.getElementById('clearAudioBtn').addEventListener('click', () => {
-      uploadedAudioBuffer = null;
-      document.getElementById('clearAudioBtn').style.display = 'none';
-      document.getElementById('audioStatus').textContent = 'Voiceover removed.';
-      parseScriptText(codeBox.value);
-      renderAtTime(0);
+      compileSceneCode(codeBox.value); currentTime = 0; renderAtTime(0);
     });
 
     document.getElementById('exportBtn').addEventListener('click', async (e) => {
       const st = document.getElementById('exportStatus');
       if (typeof VideoEncoder === 'undefined') {
-        st.className = 'status err';
-        st.textContent = 'Open in Chrome, Edge, or Safari 16.4+ over HTTPS to export MP4.';
-        return;
+        st.className = 'status err'; st.textContent = 'Use Chrome, Edge, or Safari 16.4+ over HTTPS to export MP4.'; return;
       }
-      stopPlay();
-      e.target.disabled = true;
+      stopPlay(); e.target.disabled = true;
       const fps = 30, W = 720, H = 1280, frames = Math.ceil(totalDuration * fps);
       const muxer = new Muxer({ target: new ArrayBufferTarget(), video: { codec: 'avc', width: W, height: H }, fastStart: 'in-memory' });
       const enc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: console.error });
-      enc.configure({ codec: 'avc1.4d002a', width: W, height: H, bitrate: 4_000_000, framerate: fps });
+      enc.configure({ codec: 'avc1.4d002a', width: W, height: H, bitrate: 4_200_000, framerate: fps });
 
       for (let f = 0; f < frames; f++) {
         renderAtTime(f / fps);
         const vf = new VideoFrame(previewCanvas, { timestamp: Math.round((f / fps) * 1e6), duration: Math.round((1 / fps) * 1e6) });
         enc.encode(vf, { keyFrame: f % 60 === 0 });
         vf.close();
-        if (f % 8 === 0) {
-          st.textContent = `Rendering 3D frame ${f + 1} / ${frames}...`;
-          await new Promise(r => setTimeout(r, 0));
-        }
+        if (f % 8 === 0) { st.textContent = `Encoding frame ${f + 1}/${frames}...`; await new Promise(r => setTimeout(r, 0)); }
       }
       await enc.flush(); enc.close(); muxer.finalize();
       const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${currentTpl}-short.mp4`;
-      a.click();
-      e.target.disabled = false;
-      st.className = 'status ok';
-      st.textContent = `Exported ${(blob.size / (1024 * 1024)).toFixed(2)} MB MP4!`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${currentTpl}.mp4`; a.click();
+      e.target.disabled = false; st.className = 'status ok'; st.textContent = 'Exported MP4!';
     });
 
     switchTemplate(currentTpl);
   </script>
 </body>
 </html>
+<!-- END OF TEMPLATES.HTML -->

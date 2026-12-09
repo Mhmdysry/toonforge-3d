@@ -2,9 +2,33 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { Muxer, ArrayBufferTarget } from 'https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.mjs';
 
 // ============================================================================
-// 1. PROCEDURAL PBR TEXTURES & TOONKIT (TK) PRO 3D ENGINE
+// 1. PROCEDURAL PBR TEXTURES, REFLECTION ENV-MAP & TOONKIT (TK) PRO 3D ENGINE
 // ============================================================================
 const textureCache = new Map();
+let studioEnvMap = null;
+
+function getStudioEnvMap() {
+  if (studioEnvMap) return studioEnvMap;
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 256;
+  const ctx = c.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, '#38bdf8');
+  grad.addColorStop(0.45, '#f8fafc');
+  grad.addColorStop(0.5, '#1e293b');
+  grad.addColorStop(1, '#090d16');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 512, 256);
+  // Warm studio softboxes for metallic & glass specular highlights
+  ctx.fillStyle = '#fef08a';
+  ctx.fillRect(80, 35, 110, 55);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(320, 45, 120, 60);
+  const tex = new THREE.CanvasTexture(c);
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  studioEnvMap = tex;
+  return tex;
+}
 
 function getProceduralTexture(kind, baseHex = '#d6b87c') {
   const key = `${kind}:${baseHex}`;
@@ -17,13 +41,13 @@ function getProceduralTexture(kind, baseHex = '#d6b87c') {
   ctx.fillRect(0, 0, 512, 512);
 
   if (kind === 'stone') {
-    for (let i = 0; i < 3800; i++) {
+    for (let i = 0; i < 4000; i++) {
       const x = ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 * 512;
       const y = ((Math.sin(i * 78.233) * 43758.5453) % 1 + 1) % 1 * 512;
       ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.09)' : 'rgba(255,255,255,0.08)';
       ctx.fillRect(x, y, 4, 4);
     }
-    ctx.strokeStyle = 'rgba(0,0,0,0.32)';
+    ctx.strokeStyle = 'rgba(0,0,0,0.34)';
     ctx.lineWidth = 4;
     for (let r = 0; r < 8; r++) {
       const y = r * 64;
@@ -33,9 +57,9 @@ function getProceduralTexture(kind, baseHex = '#d6b87c') {
       }
     }
   } else if (kind === 'wood') {
-    for (let i = 0; i < 150; i++) {
+    for (let i = 0; i < 160; i++) {
       ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.05)';
-      ctx.fillRect(0, (i / 150) * 512, 512, 3);
+      ctx.fillRect(0, (i / 160) * 512, 512, 3);
     }
     ctx.strokeStyle = 'rgba(0,0,0,0.38)';
     ctx.lineWidth = 3;
@@ -45,13 +69,13 @@ function getProceduralTexture(kind, baseHex = '#d6b87c') {
   } else if (kind === 'grid') {
     ctx.fillStyle = '#0d1322';
     ctx.fillRect(0, 0, 512, 512);
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.15)';
     ctx.lineWidth = 1;
     for (let i = 0; i <= 512; i += 32) {
       ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
     }
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)';
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
     ctx.lineWidth = 2.5;
     ctx.strokeRect(0, 0, 512, 512);
   }
@@ -82,25 +106,25 @@ const TK = {
   mat: {
     stone(color = '#d9b372') {
       const tex = getProceduralTexture('stone', color);
-      return new THREE.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: 0.04, roughness: 0.78, metalness: 0.05 });
+      return new THREE.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: 0.045, roughness: 0.76, metalness: 0.06, envMap: getStudioEnvMap(), envMapIntensity: 0.35 });
     },
     wood(color = '#8b5a2b') {
       const tex = getProceduralTexture('wood', color);
-      return new THREE.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: 0.03, roughness: 0.72, metalness: 0.05 });
+      return new THREE.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: 0.035, roughness: 0.68, metalness: 0.06, envMap: getStudioEnvMap(), envMapIntensity: 0.4 });
     },
-    metal(color = '#94a3b8', roughness = 0.28) {
-      return new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.82 });
+    metal(color = '#94a3b8', roughness = 0.22) {
+      return new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.88, envMap: getStudioEnvMap(), envMapIntensity: 1.2 });
     },
     gold(color = '#facc15') {
-      return new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.15, roughness: 0.18, metalness: 0.92 });
+      return new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.16, roughness: 0.15, metalness: 0.95, envMap: getStudioEnvMap(), envMapIntensity: 1.4 });
     },
-    solid(color = '#e2e8f0', roughness = 0.45) {
-      return new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.1 });
+    solid(color = '#e2e8f0', roughness = 0.42) {
+      return new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.12, envMap: getStudioEnvMap(), envMapIntensity: 0.5 });
     },
     glass(color = '#38bdf8', opacity = 0.24) {
-      return new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity, roughness: 0.1, metalness: 0.1, depthWrite: false, side: THREE.DoubleSide });
+      return new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity, roughness: 0.08, metalness: 0.15, envMap: getStudioEnvMap(), envMapIntensity: 1.3, depthWrite: false, side: THREE.DoubleSide });
     },
-    glow(color = '#f97316', intensity = 1.2) {
+    glow(color = '#f97316', intensity = 1.3) {
       return new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: intensity, roughness: 0.2 });
     }
   },
@@ -130,6 +154,34 @@ const TK = {
       if (pos) m.position.copy(TK.v3(pos));
       return TK.mesh.shadow(m);
     },
+    plinth(w = 9, d = 9, color = '#1e293b') {
+      const g = new THREE.Group();
+      g.add(TK.mesh.box(w, 0.35, d, TK.mat.solid(color, 0.6), [0, -0.18, 0]));
+      g.add(TK.mesh.box(w + 0.3, 0.12, d + 0.3, TK.mat.metal('#334155', 0.4), [0, -0.32, 0]));
+      return g;
+    },
+    stairs(w = 2.4, h = 2.8, d = 4.0, steps = 8, mat, pos) {
+      const g = new THREE.Group(), m = mat || TK.mat.stone();
+      const stepH = h / steps, stepD = d / steps;
+      for (let i = 0; i < steps; i++) {
+        const curH = (i + 1) * stepH;
+        g.add(TK.mesh.box(w, curH, stepD * 1.02, m, [0, curH / 2, (i - (steps - 1) / 2) * stepD]));
+      }
+      if (pos) g.position.copy(TK.v3(pos));
+      return g;
+    },
+    wheel(r = 0.6, thick = 0.22, spokes = 8, mat, pos) {
+      const g = new THREE.Group(), m = mat || TK.mat.wood('#4a2c11');
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(r, thick * 0.45, 12, 24), m);
+      g.add(TK.mesh.shadow(rim));
+      g.add(TK.mesh.cyl(r * 0.24, r * 0.24, thick * 1.1, TK.mat.metal('#475569'), [0, 0, 0], 14).rotateX(Math.PI / 2));
+      for (let i = 0; i < spokes; i++) {
+        const a = (i / spokes) * Math.PI;
+        g.add(TK.mesh.box(r * 1.9, thick * 0.32, thick * 0.4, m, [0, 0, 0]).rotateZ(a));
+      }
+      if (pos) g.position.copy(TK.v3(pos));
+      return g;
+    },
     arch(w = 3.2, h = 4.0, d = 1.0, mat, pos) {
       const g = new THREE.Group(), m = mat || TK.mat.stone(), pw = w * 0.24;
       g.add(TK.mesh.box(pw, h * 0.65, d, m, [-w / 2 + pw / 2, h * 0.325, 0]));
@@ -137,6 +189,26 @@ const TK = {
       const ring = new THREE.Mesh(new THREE.TorusGeometry((w - pw) / 2, pw * 0.55, 12, 24, Math.PI), m);
       ring.position.y = h * 0.65;
       g.add(TK.mesh.shadow(ring));
+      if (pos) g.position.copy(TK.v3(pos));
+      return g;
+    },
+    bridge(len = 10, w = 2.2, h = 3.6, arches = 3, mat, pos) {
+      const g = new THREE.Group(), m = mat || TK.mat.stone('#cbd5e1'), segW = len / arches;
+      for (let i = 0; i < arches; i++) {
+        g.add(TK.mesh.arch(segW, h * 0.85, w, m, [(i - (arches - 1) / 2) * segW, 0, 0]));
+      }
+      g.add(TK.mesh.box(len + 0.4, h * 0.16, w + 0.2, m, [0, h * 0.92, 0]));
+      if (pos) g.position.copy(TK.v3(pos));
+      return g;
+    },
+    fortress(w = 10, d = 8, h = 4.2, mat, pos) {
+      const g = new THREE.Group(), m = mat || TK.mat.stone('#9ca3af');
+      g.add(TK.mesh.box(w, h, 0.9, m, [0, h / 2, -d / 2]));
+      g.add(TK.mesh.box(0.9, h, d, m, [-w / 2, h / 2, 0]));
+      g.add(TK.mesh.box(0.9, h, d, m, [w / 2, h / 2, 0]));
+      [[-w / 2, -d / 2], [w / 2, -d / 2], [-w / 2, d / 2], [w / 2, d / 2]].forEach(([tx, tz]) => {
+        g.add(TK.mesh.cyl(1.15, 1.3, h * 1.35, m, [tx, h * 0.67, tz], 16));
+      });
       if (pos) g.position.copy(TK.v3(pos));
       return g;
     },
@@ -269,6 +341,86 @@ const TK = {
       return g;
     },
 
+    trojanHorse(opts = {}) {
+      const g = new THREE.Group();
+      const woodMain = TK.mat.wood('#8b5a2b'), woodDark = TK.mat.wood('#5c3a1b');
+      const bodyMat = opts.xray ? TK.mat.glass('#f59e0b', 0.24) : woodMain;
+      g.add(TK.mesh.box(4.6, 0.32, 2.6, woodDark, [0, 0.58, 0]));
+      [[-1.6, -1.32], [1.6, -1.32], [-1.6, 1.32], [1.6, 1.32]].forEach(([wx, wz]) => {
+        g.add(TK.mesh.wheel(0.56, 0.22, 8, woodDark, [wx, 0.58, wz]));
+      });
+      [[-1.25, -0.82], [1.25, -0.82], [-1.25, 0.82], [1.25, 0.82]].forEach(([lx, lz]) => {
+        g.add(TK.mesh.box(0.52, 2.2, 0.52, woodDark, [lx, 1.72, lz]));
+      });
+      const belly = new THREE.Mesh(new THREE.CylinderGeometry(1.38, 1.38, 3.9, 20), bodyMat);
+      belly.rotation.z = Math.PI / 2; belly.position.set(0, 3.35, 0);
+      g.add(belly);
+      for (let x = -1.7; x <= 1.7; x += 0.68) {
+        const rib = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.06, 10, 28), woodDark);
+        rib.rotation.y = Math.PI / 2; rib.position.set(x, 3.35, 0);
+        g.add(rib);
+      }
+      const neck = TK.mesh.box(0.95, 2.2, 0.85, bodyMat, [1.65, 4.6, 0]); neck.rotation.z = -0.35;
+      const head = TK.mesh.box(1.45, 0.82, 0.82, bodyMat, [2.32, 5.55, 0]); head.rotation.z = -0.25;
+      const earL = TK.mesh.cone(0.16, 0.45, woodDark, [1.95, 6.1, -0.28], 6);
+      const earR = TK.mesh.cone(0.16, 0.45, woodDark, [1.95, 6.1, 0.28], 6);
+      const tail = TK.mesh.box(0.35, 1.8, 0.45, woodDark, [-2.1, 2.7, 0]); tail.rotation.z = 0.35;
+      g.add(neck, head, earL, earR, tail);
+      if (opts.xray) {
+        g.add(TK.mesh.box(3.6, 0.14, 2.0, woodDark, [0, 2.42, 0]));
+        for (let i = 0; i < 10; i++) {
+          const s = TK.mesh.human('#dc2626', 0.6, true);
+          s.position.set(-1.3 + Math.floor(i / 2) * 0.65, 2.48, i % 2 === 0 ? -0.42 : 0.42);
+          g.add(s);
+        }
+        g.add(TK.mesh.box(1.1, 0.12, 1.1, TK.mat.glow('#ef4444', 1.3), [0, 2.34, 0]));
+      }
+      return g;
+    },
+
+    trebuchet() {
+      const g = new THREE.Group();
+      const timber = TK.mat.wood('#7c4a21'), iron = TK.mat.metal('#475569', 0.3);
+      g.add(TK.mesh.box(5.2, 0.35, 3.0, timber, [0, 0.2, 0]));
+      [-1.05, 1.05].forEach(z => {
+        g.add(TK.mesh.box(0.34, 4.3, 0.34, timber, [0, 2.25, z]));
+        g.add(TK.mesh.box(0.28, 4.5, 0.28, timber, [-1.15, 2.2, z]).rotateZ(-0.46));
+        g.add(TK.mesh.box(0.28, 4.5, 0.28, timber, [1.15, 2.2, z]).rotateZ(0.46));
+      });
+      g.add(TK.mesh.cyl(0.18, 0.18, 2.6, iron, [0, 4.1, 0], 16).rotateX(Math.PI / 2));
+      const armPivot = new THREE.Group();
+      armPivot.position.set(0, 4.1, 0);
+      g.add(armPivot);
+      armPivot.add(TK.mesh.box(6.8, 0.32, 0.32, timber, [-1.5, 0, 0]));
+      const bucket = new THREE.Group();
+      bucket.position.set(1.7, 0, 0);
+      bucket.add(TK.mesh.box(1.25, 1.5, 1.25, timber, [0, -1.15, 0]));
+      bucket.add(TK.mesh.box(1.3, 0.16, 1.3, iron, [0, -0.5, 0]));
+      armPivot.add(bucket);
+      armPivot.add(TK.mesh.sphere(0.44, TK.mat.glow('#f97316', 1.4), [-4.8, -0.4, 0], 16));
+      g.userData.animateSwing = (p) => {
+        const swing = TK.easeInOut((p - 0.28) / 0.45);
+        const angle = TK.lerp(-0.52, 0.95, swing);
+        armPivot.rotation.z = -angle;
+        bucket.rotation.z = angle;
+      };
+      return g;
+    },
+
+    obelisk(opts = {}) {
+      const g = new THREE.Group();
+      const pivot = new THREE.Group();
+      g.add(pivot);
+      const stone = TK.mat.stone(opts.color || '#d97706');
+      pivot.add(TK.mesh.cyl(0.28, 0.52, 5.2, stone, [0, 2.6, 0], 4).rotateY(Math.PI / 4));
+      pivot.add(TK.mesh.cone(0.4, 0.65, TK.mat.gold('#facc15'), [0, 5.5, 0], 4).rotateY(Math.PI / 4));
+      g.add(TK.mesh.box(1.6, 0.5, 1.6, TK.mat.stone('#94a3b8'), [0, 0.25, 0]));
+      g.userData.animateRaise = (p) => {
+        pivot.rotation.z = TK.lerp(1.25, 0, TK.easeInOut(p));
+      };
+      return g;
+    },
+
     ship(opts = {}) {
       const g = new THREE.Group(), len = opts.length || 7.2;
       const wood = TK.mat.wood(opts.color || '#6b4226');
@@ -359,6 +511,52 @@ const TK = {
       g.userData.update = (t) => {
         outer.scale.y = 1 + Math.sin(t * 18) * 0.16;
         inner.scale.y = 1 + Math.cos(t * 23) * 0.2;
+      };
+      return g;
+    },
+    smoke(pos = [0, 0, 0], scale = 1, color = '#94a3b8') {
+      const g = new THREE.Group(), puffs = [];
+      const mat = TK.mat.glass(color, 0.35);
+      for (let i = 0; i < 6; i++) {
+        const p = new THREE.Mesh(new THREE.SphereGeometry(0.32 * scale, 14, 14), mat);
+        g.add(p);
+        puffs.push({ mesh: p, offset: i / 6 });
+      }
+      g.position.copy(TK.v3(pos));
+      g.userData.update = (t) => {
+        puffs.forEach((pf, i) => {
+          const cycle = (t * 0.55 + pf.offset) % 1;
+          pf.mesh.position.set(Math.sin(t * 2 + i) * 0.25 * scale, cycle * 2.6 * scale, Math.cos(t * 2 + i) * 0.25 * scale);
+          pf.mesh.scale.setScalar((0.5 + cycle * 1.1) * (1 - cycle * 0.4));
+        });
+      };
+      return g;
+    },
+    beam(from, to, color = '#38bdf8', r = 0.08) {
+      const p1 = TK.v3(from), p2 = TK.v3(to), dir = p2.clone().sub(p1);
+      const len = dir.length() || 1, mid = p1.clone().add(p2).multiplyScalar(0.5);
+      const g = new THREE.Group();
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.45, r * 0.45, len, 12), TK.mat.glow('#ffffff', 2.0));
+      const halo = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.4, r * 1.4, len, 14), TK.mat.glass(color, 0.42));
+      g.add(core, halo);
+      g.position.copy(mid);
+      g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+      return g;
+    },
+    waterRipples(pos = [0, 0.1, 0], maxR = 3.5, color = '#38bdf8') {
+      const g = new THREE.Group(), rings = [];
+      for (let i = 0; i < 4; i++) {
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.85, 1.0, 32), TK.mat.glass(color, 0.45));
+        ring.rotation.x = -Math.PI / 2;
+        g.add(ring);
+        rings.push({ mesh: ring, offset: i / 4 });
+      }
+      g.position.copy(TK.v3(pos));
+      g.userData.update = (t) => {
+        rings.forEach(r => {
+          const c = (t * 0.45 + r.offset) % 1;
+          r.mesh.scale.setScalar(0.2 + c * maxR);
+        });
       };
       return g;
     },
@@ -467,7 +665,7 @@ const TK = {
 };
 
 // ============================================================================
-// 2. UPGRADED MASTER PROMPT (BRAIN-FLOW STORYTELLING + REGION/LANG/DURATION)
+// 2. MASTER PROMPT (DEEP 6-TO-9 SHOT STORYTELLING + COPY-READY SCRIPT BLOCK)
 // ============================================================================
 function buildMasterPrompt(topic, lang, region, durationPref) {
   const cleanTopic = (topic || '').trim();
@@ -482,7 +680,7 @@ function buildMasterPrompt(topic, lang, region, durationPref) {
 - Regional Context: ${chosenRegion}
 - Target Duration: ${chosenDur}
 
-ACTION: Start with a 2-line Producer's Note recommending the ideal duration and shot count for "${cleanTopic}" (and why that pacing lets the story breathe). If Language is set to "Ask me in chat", ask me to confirm my preferred language and duration first; otherwise generate the full VOICEOVER SCRIPT and 3D SCENE CODE right now.`
+ACTION: Start with a 2-line Producer's Note recommending the ideal duration and shot count (6 to 9 shots) for "${cleanTopic}". If Language is set to "Ask me in chat", ask me to confirm my preferred language and duration first; otherwise generate the full copy-ready VOICEOVER SCRIPT block and the 3D SCENE CODE block right now.`
     : `USER PREFERENCES SO FAR:
 - Language: ${chosenLang}
 - Regional Context: ${chosenRegion}
@@ -491,117 +689,119 @@ ACTION: Start with a 2-line Producer's Note recommending the ideal duration and 
 ACTION (INTERACTIVE ONBOARDING):
 Since I haven't typed my topic yet, greet me in 2 short lines and:
 1. Suggest 6 irresistible, high-retention 3D explainer topics tailored to my Region (${chosenRegion}) and what you know about my interests—mixing regional history/engineering marvels (e.g., for Egypt & MENA: Great Pyramid's Hidden Chambers, Raising Ancient Obelisks, Suez Canal Mega-Ships, Saladin's Citadel Siege Defenses, Aswan High Dam) with legendary global machines/wonders (Trojan Horse, Viking Longship, Medieval Trebuchet, Saturn V).
-2. Next to each suggested topic, state your **Recommended Duration** (e.g., 35s, 45s, 60s) and the 1-line "Curiosity Hook" that makes it go viral.
+2. Next to each suggested topic, state your **Recommended Duration & Shot Count** (e.g., "42s • 8 Shots") and the 1-line "Curiosity Hook" that makes it go viral.
 3. Ask me to reply with: (a) My chosen topic, (b) My desired language, and (c) My preferred duration.`;
 
   return `You are the Lead Creative Producer & 3D Technical Director for a viral 3D Explainer Shorts studio (style of Zack D. Films / fern / Toon Studio 3D).
 
 ====================================================================
-PART 1: VIRAL "BRAIN-FLOW" STORYTELLING & PACING RULES (CRITICAL)
+PART 1: DEEP, DETAILED "BRAIN-FLOW" STORYTELLING (LONGER STORY, CRISP PACE)
 ====================================================================
-Never write dry, rushed Wikipedia summaries. Every script MUST follow a natural, addictive "Brain-Flow" arc where each sentence answers the question raised by the previous sentence:
-- ACT 1 (Shot 1 — The Paradox Hook): Start with a mind-bending visual contrast, mystery, or physical impossibility ("How do you move a block heavier than ten cars without a single wheel?").
-- ACT 2 (Shots 2–3 — The Step-by-Step Mechanism): Show the physical cause-and-effect in motion (levers, water, counterweights, oars, gears). Use "because", "so", and "which meant" to link thoughts smoothly.
-- ACT 3 (Shot 4 — The X-Ray Cutaway Reveal): Peel back the outer walls (\`TK.mat.glass\`) to reveal the secret hidden inside the structure.
-- ACT 4 (Final Shot — The Mind-Blowing Payoff): End with a dramatic scale comparison or impact that makes the viewer replay the video.
-
-PACING RULES (NO RUSHING!):
-- Each shot MUST last **5.0 to 6.5 seconds** so the viewer's brain can absorb the 3D scene and camera movement.
-- Speaking rate: **~2.1 words per second** (10 to 13 natural, conversational words per 5.5-second shot).
-- Write the voiceover script, \`narration\` fields, and 3D callout labels in the user's chosen language.
+Never write short, rushed 3-shot summaries. Deliver a **deep, detailed 6 to 9 shot story (32 to 50 seconds total, 90 to 145 words)** where each shot lasts **4.2 to 5.0 seconds** of crisp visual action and every sentence flows naturally from the previous one:
+- SHOT 1 (The Paradox Hook): Pose a mind-bending engineering mystery or scale contrast.
+- SHOT 2 (The Raw Material & Weight): Zoom in on the weight/size of a single component next to humans or modern objects.
+- SHOT 3 (The Hidden Physics Trick): Show the clever physical mechanism (wet sand cutting friction, 5:1 leverage, water buoyancy, gears) with 3D force arrows.
+- SHOT 4 (Assembly / Motion in Action): Show how the structure rises up ramps or how the machine operates.
+- SHOT 5 (The X-Ray Cutaway Reveal): Turn outer walls into translucent glass (\`TK.mat.glass\`) to reveal hidden internal chambers, stress vaults, or warriors inside.
+- SHOT 6 (The Climax Turning Point): The high-impact moment (boulder shattering a castle wall, laser alignment to True North, trapdoor opening at midnight).
+- SHOT 7+ (The Legacy & Scale Payoff): Side-by-side comparison against modern landmarks.
 
 ====================================================================
-PART 2: COMPACT, HIGH-DETAIL 3D CODE ARCHITECTURE (FREE-PLAN FRIENDLY)
+PART 2: TWO COPY-READY OUTPUT BLOCKS
 ====================================================================
-To keep code compact (65–95 lines total) while looking like a high-end 3D studio render, use our built-in ToonKit (\`TK\`) prefabs, procedural PBR materials, and 3D overlays inside a single \`\`\`javascript code block assigning \`window.SCENE = { ... }\`:
+When generating the video, output TWO blocks:
+1. VOICEOVER SCRIPT: Inside a clean \`\`\`text code block containing ONLY the spoken sentences as a continuous, ready-to-read script (NO "[Shot 1]" labels or stage directions inside the text block so I can paste it straight into ElevenLabs or read it aloud).
+2. 3D SCENE CODE: Inside a single \`\`\`javascript code block assigning \`window.SCENE = { title: "...", shots: [...] }\` using \`THREE\` and \`TK\`:
 
 \`\`\`javascript
 window.SCENE = {
   title: "Short Title",
   shots: [
     {
-      duration: 5.5,
-      narration: "Natural, exciting spoken sentence for this shot (10-13 words)",
+      duration: 4.8,
+      narration: "Exact spoken sentence for this shot (11-15 words)",
       sfx: "stone", // "whoosh" | "thud" | "boom" | "stone" | "wood" | "fire" | "splash" | "ding" | "chime"
       env: "desert", // "desert" | "ocean" | "grassland" | "grid" | "night_castle" | "space"
-      camera: {
-        from: [-9, 5.5, 14],
-        to: [4, 6.8, 12],
-        lookAt: [0, 2.5, 0],
-        fov: 42,
-        shakeAt: 0.85 // optional 0..1 impact shake
-      },
+      camera: { from: [-9, 5.5, 14], to: [4, 6.8, 12], lookAt: [0, 2.5, 0], fov: 42, shakeAt: 0.85 },
       build(group, THREE, TK) {
-        // Add prefabs + custom THREE/TK meshes to \`group\`
-        return (localT, p) => {
-          // Smooth animations using localT (seconds) and p (0..1 progress)
-        };
+        return (localT, p) => {};
       }
     }
   ]
 };
 \`\`\`
 
-BUILT-IN TOONKIT (\`TK\`) LIBRARY (USE THESE TO SAVE CODE & MAXIMIZE VISUAL QUALITY):
-1. One-Line High-Detail Prefabs (\`TK.prefab\`):
-   - \`const pyr = TK.prefab.pyramid({ layers: 11, color: '#dfb873' }); group.add(pyr);\` -> call \`pyr.userData.animateStack(p)\` in update!
-   - \`const ship = TK.prefab.ship({ length: 7.2, sailColor: '#dc2626' }); group.add(ship);\` -> call \`ship.userData.animateRow(localT)\` in update!
-   - \`const wall = TK.prefab.castleWall({ rows: 8, cols: 8, x: 1.5 }); group.add(wall);\` -> call \`wall.userData.animateImpact(p, 0.35)\` in update!
-   - \`const rocket = TK.prefab.rocket({ color: '#f8fafc' }); group.add(rocket);\` -> call \`rocket.userData.animateLaunch(localT, p)\` in update!
-2. Compound Architectural & Mechanical Meshes (\`TK.mesh\`):
-   - \`TK.mesh.box(w,h,d,mat,[x,y,z])\`, \`TK.mesh.cyl(rT,rB,h,mat,[x,y,z],segs)\`, \`TK.mesh.cone(r,h,mat,[x,y,z],segs)\`, \`TK.mesh.sphere(r,mat,[x,y,z],segs)\`
-   - \`TK.mesh.arch(w,h,d,mat,[x,y,z])\`, \`TK.mesh.dome(r,mat,[x,y,z],cutHalf)\`, \`TK.mesh.column(r,h,mat,[x,y,z])\`, \`TK.mesh.gear(r,teeth,thick,mat,[x,y,z])\`, \`TK.mesh.boatHull(len,w,h,mat,[x,y,z])\`
-   - \`TK.mesh.human(hex,scale,hasShield)\` (call \`h.userData.walk(localT)\`), \`TK.mesh.palmTree(scale)\`
-3. Effects & Crowds (\`TK.fx\`):
-   - \`const fire = TK.fx.fire([x,y,z], scale);\` -> call \`fire.userData.update(localT)\`
-   - \`const crowd = TK.fx.crowd(count, radius, hexColor, scale, hasShield);\` -> call \`crowd.userData.walk(localT)\`
-4. Procedural PBR & X-Ray Materials (\`TK.mat\`):
-   - \`TK.mat.stone(hex)\`, \`TK.mat.wood(hex)\`, \`TK.mat.metal(hex, rough)\`, \`TK.mat.gold(hex)\`, \`TK.mat.solid(hex, rough)\`, \`TK.mat.glass(hex, opacity)\` (X-Ray cutaway!), \`TK.mat.glow(hex, intensity)\`
-5. 3D Explainer Overlays (\`TK.ui\`):
-   - \`TK.ui.label(shortTitle, [x,y,z], hexColor, shortSubtext, stemHeight)\` (Keep label text under 22 characters!)
-   - \`TK.ui.dimensionLine([x1,y1,z1], [x2,y2,z2], "146.6 METERS", hexColor)\`
-   - \`TK.ui.arrow3D([x1,y1,z1], [x2,y2,z2], hexColor)\`
-6. Math Helpers: \`TK.v3(x,y,z)\`, \`TK.clamp(v,min,max)\`, \`TK.lerp(a,b,t)\`, \`TK.easeOut(t)\`, \`TK.easeInOut(t)\`, \`TK.elastic(t)\`
+BUILT-IN TOONKIT (\`TK\`) HIGH-DETAIL PREFABS & HELPERS (USE THESE TO KEEP CODE COMPACT):
+- Prefabs (\`TK.prefab\`):
+  - \`const pyr = TK.prefab.pyramid({ layers: 11, color: '#dfb873' });\` -> \`pyr.userData.animateStack(p)\`
+  - \`const horse = TK.prefab.trojanHorse({ xray: false });\` (Set \`xray: true\` for X-ray cutaway with 10 soldiers inside!)
+  - \`const treb = TK.prefab.trebuchet();\` -> \`treb.userData.animateSwing(p)\`
+  - \`const obelisk = TK.prefab.obelisk({ color: '#d97706' });\` -> \`obelisk.userData.animateRaise(p)\`
+  - \`const ship = TK.prefab.ship({ length: 7.4, sailColor: '#dc2626' });\` -> \`ship.userData.animateRow(localT)\`
+  - \`const wall = TK.prefab.castleWall({ rows: 8, cols: 8, x: 1.5 });\` -> \`wall.userData.animateImpact(p, 0.35)\`
+  - \`const rocket = TK.prefab.rocket({ color: '#f8fafc' });\` -> \`rocket.userData.animateLaunch(localT, p)\`
+- Compound Meshes (\`TK.mesh\`):
+  - \`box(w,h,d,mat,[x,y,z])\`, \`cyl(rT,rB,h,mat,[x,y,z],segs)\`, \`cone(r,h,mat,[x,y,z],segs)\`, \`sphere(r,mat,[x,y,z],segs)\`
+  - \`fortress(w,d,h,mat,[x,y,z])\`, \`bridge(len,w,h,arches,mat,[x,y,z])\`, \`stairs(w,h,d,steps,mat,[x,y,z])\`, \`wheel(r,thick,spokes,mat,[x,y,z])\`, \`arch(w,h,d,mat,[x,y,z])\`, \`dome(r,mat,[x,y,z],cutHalf)\`, \`column(r,h,mat,[x,y,z])\`, \`gear(r,teeth,thick,mat,[x,y,z])\`, \`boatHull(len,w,h,mat,[x,y,z])\`, \`plinth(w,d,hex)\`
+  - \`human(hex,scale,hasShield)\` (\`h.userData.walk(localT)\`), \`palmTree(scale)\`
+- Effects (\`TK.fx\`): \`fire([x,y,z], scale)\`, \`smoke([x,y,z], scale, hex)\`, \`beam([x1,y1,z1], [x2,y2,z2], hex, r)\`, \`waterRipples([x,y,z], maxR, hex)\`, \`crowd(count, radius, hex, scale, hasShield)\`
+- Materials (\`TK.mat\`): \`stone(hex)\`, \`wood(hex)\`, \`metal(hex, rough)\`, \`gold(hex)\`, \`solid(hex, rough)\`, \`glass(hex, opacity)\`, \`glow(hex, intensity)\`
+- Overlays (\`TK.ui\`): \`label(title, [x,y,z], hex, subtext, stemH)\`, \`dimensionLine(p1, p2, text, hex)\`, \`arrow3D(p1, p2, hex)\`
 
-9:16 VERTICAL FRAMING RULES:
-- Keep main objects centered within \`x: [-3.2, 3.2]\`, \`y: [0, 5.8]\`, \`z: [-3, 3]\` and camera distance \`z: 11 to 15\` so nothing gets clipped on narrow vertical phone screens.
-- Separate multiple \`TK.ui.label\` badges by at least \`1.8\` units vertically so they never overlap.
+9:16 VERTICAL FRAMING: Keep objects within \`x: [-3.2, 3.2]\`, \`y: [0, 5.8]\`, and camera \`z: 11 to 15\`.
 
 ${onboardingOrDirect}`;
 }
 
 // ============================================================================
-// 3. FOUR CINEMATIC 3D SHOWCASES (NATURAL PACING + COMPACT PREFAB CODE)
+// 3. DEEP MULTI-SHOT 3D SHOWCASES (6 TO 7 SHOTS EACH)
 // ============================================================================
 const SHOWCASE_SCRIPTS = {
   pyramid: `window.SCENE = {
   title: "How the Great Pyramid Was Built",
   shots: [
     {
-      duration: 5.6,
-      narration: "How did ancient Egypt stack two million giant stones without a single modern crane?",
+      duration: 4.8,
+      narration: "How did ancient Egypt stack two point three million giant stones without a single modern crane?",
       sfx: "stone",
       env: "desert",
-      camera: { from: [-11, 6.2, 15], to: [4, 8.0, 12.5], lookAt: [0, 2.7, 0], fov: 42, shakeAt: 0.84 },
+      camera: { from: [-11, 6.2, 15], to: [4, 7.8, 12.5], lookAt: [0, 2.7, 0], fov: 42, shakeAt: 0.84 },
       build(group, THREE, TK) {
         const pyr = TK.prefab.pyramid({ layers: 11, color: '#dfb873' });
         const crowd = TK.fx.crowd(20, 5.5, '#f59e0b', 0.28);
         group.add(pyr, crowd);
         group.add(TK.mesh.palmTree(0.9).translateX(-6.2).translateZ(3.5));
-        group.add(TK.mesh.palmTree(0.75).translateX(6.0).translateZ(-4.0));
         group.add(TK.ui.dimensionLine([4.5, 0.1, 4.5], [4.5, 5.5, 4.5], "146.6 METERS", "#facc15"));
-        const badge = TK.ui.label("2,300,000 BLOCKS", [-2.2, 5.8, 0], "#38bdf8", "6.5 MILLION TONS", 1.4);
-        group.add(badge);
+        group.add(TK.ui.label("2,300,000 BLOCKS", [-2.2, 5.8, 0], "#38bdf8", "6.5 MILLION TONS", 1.4));
+        return (localT, p) => { pyr.userData.animateStack(p); crowd.userData.walk(localT); };
+      }
+    },
+    {
+      duration: 4.6,
+      narration: "Every single core block weighed as much as two family cars and had to be pried from solid bedrock.",
+      sfx: "thud",
+      env: "desert",
+      camera: { from: [-5, 3.5, 9.5], to: [3.5, 4.0, 8.5], lookAt: [0, 1.5, 0], fov: 40 },
+      build(group, THREE, TK) {
+        group.add(TK.mesh.plinth(8, 6, '#785a32'));
+        const block = TK.mesh.box(2.6, 1.6, 1.6, TK.mat.stone('#e5c07b'), [0, 1.1, 0]);
+        const lever = TK.mesh.cyl(0.08, 0.1, 4.2, TK.mat.wood('#5c3317'), [-1.8, 0.7, 0], 10);
+        lever.rotation.z = 1.25;
+        group.add(block, lever);
+        group.add(TK.mesh.human('#f59e0b', 0.78).translateX(-2.8));
+        group.add(TK.mesh.human('#38bdf8', 0.78).translateX(2.4));
+        group.add(TK.ui.label("2,500 KG PER STONE", [0, 3.6, 0], "#facc15", "CARVED WITH COPPER TOOLS", 1.1));
         return (localT, p) => {
-          pyr.userData.animateStack(p);
-          crowd.userData.walk(localT);
-          badge.position.y = 5.8 + Math.sin(localT * 2.5) * 0.15;
+          const lift = Math.sin(p * Math.PI) * 0.25;
+          block.position.y = 0.85 + lift;
+          block.rotation.z = -lift * 0.35;
+          lever.rotation.z = 1.25 + lift * 0.5;
         };
       }
     },
     {
-      duration: 5.5,
-      narration: "The secret was pouring water on desert sand right in front of wooden sledges, cutting friction in half.",
+      duration: 4.8,
+      narration: "To move them across the desert workers poured water onto the sand right in front of wooden sledges, cutting friction in half.",
       sfx: "whoosh",
       env: "desert",
       camera: { from: [-4.5, 2.8, 9.0], to: [3.5, 3.2, 8.0], lookAt: [0, 1.5, 0], fov: 40 },
@@ -622,7 +822,7 @@ const SHOWCASE_SCRIPTS = {
           workers.push(w);
         }
         rig.add(TK.ui.arrow3D([-2.1, 1.5, 0], [-0.4, 1.5, 0], "#22c55e"));
-        group.add(TK.ui.label("WET SAND = -50% FRICTION", [0, 3.7, 0], "#38bdf8", "2.5 TON QUARRY BLOCK"));
+        group.add(TK.ui.label("WET SAND = -50% FRICTION", [0, 3.7, 0], "#38bdf8", "WOODEN SLEDGE HAULING"));
         return (localT, p) => {
           rig.position.x = TK.lerp(-2.2, 1.1, p);
           workers.forEach((w, i) => w.userData.walk(localT + i * 0.3, 7));
@@ -630,8 +830,25 @@ const SHOWCASE_SCRIPTS = {
       }
     },
     {
-      duration: 5.8,
-      narration: "Peeling back the outer stone reveals the soaring Grand Gallery leading straight into the granite King's Chamber.",
+      duration: 4.6,
+      narration: "Giant earthen and stone ramps spiraled up the outer walls so crews could haul blocks to the very top.",
+      sfx: "stone",
+      env: "desert",
+      camera: { from: [-7, 4.8, 12], to: [4, 5.8, 11], lookAt: [0, 2.2, 0], fov: 42 },
+      build(group, THREE, TK) {
+        group.add(TK.mesh.stairs(2.2, 3.8, 6.5, 10, TK.mat.stone('#c29b61'), [0, 0, 0]).rotateY(Math.PI / 2));
+        const stone = TK.mesh.box(1.1, 0.75, 0.9, TK.mat.stone('#facc15'), [-2.5, 0.8, 0]);
+        group.add(stone);
+        group.add(TK.ui.arrow3D([-2.5, 1.4, 1.2], [2.4, 4.2, 1.2], "#facc15"));
+        group.add(TK.ui.label("INCLINED RAMP SYSTEM", [0, 5.2, 0], "#facc15", "7 DEGREE SLOPE GRADE"));
+        return (localT, p) => {
+          stone.position.set(TK.lerp(-2.6, 2.4, p), TK.lerp(0.6, 4.1, p), 0);
+        };
+      }
+    },
+    {
+      duration: 5.0,
+      narration: "Peeling back the outer limestone reveals the soaring Grand Gallery leading straight into the granite King's Chamber.",
       sfx: "chime",
       env: "grid",
       camera: { from: [7.0, 4.5, 11.0], to: [-3.5, 5.2, 10.0], lookAt: [0, 2.5, 0], fov: 40 },
@@ -647,15 +864,33 @@ const SHOWCASE_SCRIPTS = {
         gallery.rotation.set(-0.46, Math.PI / 2, 0);
         const kingsChamber = TK.mesh.box(1.2, 0.75, 0.8, TK.mat.glow('#ef4444', 1.3), [0.8, 2.9, 0.2]);
         group.add(gallery, kingsChamber);
-        group.add(TK.ui.label("KING'S CHAMBER", [1.1, 5.1, 0.2], "#ef4444", "GRANITE STRESS VAULT", 1.3));
-        group.add(TK.ui.label("GRAND GALLERY", [-1.9, 3.6, 0.5], "#facc15", "8.6M CORBELLED HALL", 0.9));
+        group.add(TK.ui.label("KING'S CHAMBER", [1.1, 5.1, 0.2], "#ef4444", "5 GRANITE STRESS VAULTS", 1.3));
+        group.add(TK.ui.label("GRAND GALLERY", [-1.9, 3.5, 0.5], "#facc15", "8.6M CORBELLED HALL", 0.9));
         return (localT) => { kingsChamber.scale.setScalar(1 + Math.sin(localT * 4) * 0.05); };
       }
     },
     {
-      duration: 5.4,
-      narration: "That precision kept Giza the tallest structure on Earth for nearly four thousand years.",
+      duration: 4.6,
+      narration: "Even without compasses astronomers aligned the pyramid within five hundredths of a degree of True North.",
       sfx: "ding",
+      env: "night_castle",
+      camera: { from: [-6, 6.5, 12], to: [5, 7.2, 11], lookAt: [0, 2.8, 0], fov: 42 },
+      build(group, THREE, TK) {
+        const pyr = TK.mesh.cone(3.6, 4.2, TK.mat.stone('#b4925a'), [0, 2.1, 0], 4);
+        pyr.rotation.y = Math.PI / 4;
+        const compass = new THREE.Mesh(new THREE.RingGeometry(4.2, 4.5, 48), TK.mat.glow('#38bdf8', 1.2));
+        compass.rotation.x = -Math.PI / 2; compass.position.y = 0.05;
+        const beam = TK.fx.beam([0, 3.2, 0], [0, 7.5, -5.5], '#38bdf8', 0.1);
+        const northStar = TK.mesh.sphere(0.38, TK.mat.glow('#fde047', 2.0), [0, 7.5, -5.5], 16);
+        group.add(pyr, compass, beam, northStar);
+        group.add(TK.ui.label("0.05° OF TRUE NORTH", [0, 5.6, 0], "#38bdf8", "POLARIS STAR ALIGNMENT"));
+        return (localT) => { northStar.scale.setScalar(1 + Math.sin(localT * 6) * 0.15); };
+      }
+    },
+    {
+      duration: 4.8,
+      narration: "That mathematical perfection kept Giza the tallest structure on Earth for thirty eight hundred years.",
+      sfx: "chime",
       env: "grid",
       camera: { from: [-3.5, 4.5, 13.5], to: [3.5, 5.5, 12.5], lookAt: [0, 2.6, 0], fov: 42 },
       build(group, THREE, TK) {
@@ -683,64 +918,47 @@ const SHOWCASE_SCRIPTS = {
   title: "Inside the Trojan Horse",
   shots: [
     {
-      duration: 5.5,
+      duration: 4.8,
       narration: "Why did Troy pull a giant wooden horse straight inside their own impenetrable stone fortress?",
       sfx: "wood",
       env: "desert",
       camera: { from: [-8, 4.5, 13.5], to: [4, 5.8, 11.5], lookAt: [0, 3.0, 0], fov: 40 },
       build(group, THREE, TK) {
-        const wallMat = TK.mat.stone('#9ca3af');
-        group.add(TK.mesh.box(20, 5.5, 1.8, wallMat, [0, 2.75, -6.5]));
-        group.add(TK.mesh.arch(3.8, 4.2, 2.1, wallMat, [0, 0, -6.4]));
-        const horse = new THREE.Group();
+        group.add(TK.mesh.fortress(14, 8, 4.8, TK.mat.stone('#9ca3af'), [0, 0, -7]));
+        const horse = TK.prefab.trojanHorse({ xray: false });
         group.add(horse);
-        const woodMain = TK.mat.wood('#8b5a2b'), woodDark = TK.mat.wood('#5c3a1b');
-        horse.add(TK.mesh.box(4.4, 0.32, 2.5, woodDark, [0, 0.55, 0]));
-        [[-1.6, -1.3], [1.6, -1.3], [-1.6, 1.3], [1.6, 1.3]].forEach(([wx, wz]) => {
-          horse.add(TK.mesh.cyl(0.55, 0.55, 0.24, woodDark, [wx, 0.55, wz], 20).rotateX(Math.PI / 2));
-        });
-        [[-1.2, -0.8], [1.2, -0.8], [-1.2, 0.8], [1.2, 0.8]].forEach(([lx, lz]) => {
-          horse.add(TK.mesh.box(0.5, 2.2, 0.5, woodMain, [lx, 1.7, lz]));
-        });
-        horse.add(TK.mesh.cyl(1.32, 1.32, 3.7, woodMain, [0, 3.3, 0], 16).rotateZ(Math.PI / 2));
-        const neck = TK.mesh.box(0.9, 2.1, 0.82, woodMain, [1.6, 4.55, 0]); neck.rotation.z = -0.35;
-        const head = TK.mesh.box(1.4, 0.8, 0.8, woodMain, [2.25, 5.5, 0]); head.rotation.z = -0.25;
-        horse.add(neck, head);
         group.add(TK.mesh.human('#ef4444', 0.65, true).translateX(2.9).translateZ(1.8));
         group.add(TK.ui.dimensionLine([-3.2, 0.1, 2.0], [-3.2, 5.9, 2.0], "10.5M TALL", "#facc15"));
         return (localT, p) => { horse.position.x = TK.lerp(-1.1, 0.4, p); };
       }
     },
     {
-      duration: 5.8,
-      narration: "Because the Greeks pretended to sail home, hiding thirty elite warriors inside the hollow timber ribs.",
+      duration: 5.0,
+      narration: "Because the Greeks pretended to abandon the war, hiding thirty elite warriors inside the hollow timber ribs.",
       sfx: "chime",
       env: "grid",
       camera: { from: [-1, 4.2, 10.0], to: [4.0, 4.6, 8.8], lookAt: [0, 3.2, 0], fov: 38 },
       build(group, THREE, TK) {
-        const woodDark = TK.mat.wood('#5c3a1b'), xrayMat = TK.mat.glass('#f59e0b', 0.24);
-        group.add(TK.mesh.box(4.8, 0.35, 2.7, woodDark, [0, 0.55, 0]));
-        [[-1.3, -0.8], [1.3, -0.8], [-1.3, 0.8], [1.3, 0.8]].forEach(([lx, lz]) => {
-          group.add(TK.mesh.box(0.52, 2.2, 0.52, woodDark, [lx, 1.7, lz]));
-        });
-        const glassBelly = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.42, 4.0, 20), xrayMat);
-        glassBelly.rotation.z = Math.PI / 2; glassBelly.position.set(0, 3.35, 0);
-        group.add(glassBelly);
-        for (let x = -1.8; x <= 1.8; x += 0.6) {
-          const rib = new THREE.Mesh(new THREE.TorusGeometry(1.43, 0.06, 10, 28), woodDark);
-          rib.rotation.y = Math.PI / 2; rib.position.set(x, 3.35, 0);
-          group.add(rib);
-        }
-        group.add(TK.mesh.box(3.7, 0.14, 2.0, woodDark, [0, 2.4, 0]));
-        for (let i = 0; i < 10; i++) {
-          const s = TK.mesh.human('#dc2626', 0.6, true);
-          s.position.set(-1.3 + Math.floor(i / 2) * 0.65, 2.48, i % 2 === 0 ? -0.42 : 0.42);
-          group.add(s);
-        }
-        const hatch = TK.mesh.box(1.1, 0.12, 1.1, TK.mat.glow('#ef4444', 1.2), [0, 2.32, 0]);
-        group.add(hatch);
-        group.add(TK.ui.label("30 GREEK WARRIORS", [0, 5.5, 0], "#ef4444", "HIDDEN IN HOLLOW BELLY", 1.0));
-        return (localT) => { hatch.scale.setScalar(1 + Math.sin(localT * 5) * 0.06); };
+        const horse = TK.prefab.trojanHorse({ xray: true });
+        group.add(horse);
+        group.add(TK.ui.label("30 GREEK WARRIORS", [0, 5.6, 0], "#ef4444", "HIDDEN IN HOLLOW BELLY", 1.0));
+        return () => {};
+      }
+    },
+    {
+      duration: 4.8,
+      narration: "At midnight the secret belly hatch swung open and the commando unit dropped down to unlock Troy's main gates.",
+      sfx: "fire",
+      env: "night_castle",
+      camera: { from: [-5, 3.2, 10.5], to: [4, 4.5, 9.5], lookAt: [0, 2.5, 0], fov: 40 },
+      build(group, THREE, TK) {
+        const horse = TK.prefab.trojanHorse({ xray: false });
+        const rope = TK.mesh.cyl(0.04, 0.04, 2.4, TK.mat.gold(), [0, 1.2, 0]);
+        const fire1 = TK.fx.fire([-3.2, 0, 2], 1.1), fire2 = TK.fx.fire([3.2, 0, 2], 1.1);
+        const crowd = TK.fx.crowd(10, 3.2, '#ef4444', 0.6, true);
+        group.add(horse, rope, fire1, fire2, crowd);
+        group.add(TK.ui.label("MIDNIGHT AMBUSH", [0, 5.8, 0], "#f97316", "GATES UNLOCKED FROM INSIDE"));
+        return (localT) => { fire1.userData.update(localT); fire2.userData.update(localT); crowd.userData.walk(localT); };
       }
     }
   ]
@@ -750,41 +968,21 @@ const SHOWCASE_SCRIPTS = {
   title: "How a Trebuchet Destroys Castle Walls",
   shots: [
     {
-      duration: 5.5,
+      duration: 4.8,
       narration: "How did medieval engineers smash two-meter thick castle walls using nothing but gravity?",
       sfx: "wood",
       env: "grassland",
       camera: { from: [-7.5, 4.2, 12], to: [4.5, 5.5, 10.5], lookAt: [0, 2.8, 0], fov: 40 },
       build(group, THREE, TK) {
-        const timber = TK.mat.wood('#7c4a21'), iron = TK.mat.metal('#475569', 0.35);
-        group.add(TK.mesh.box(5.2, 0.35, 3.0, timber, [0, 0.2, 0]));
-        [-1.05, 1.05].forEach(z => {
-          group.add(TK.mesh.box(0.34, 4.3, 0.34, timber, [0, 2.25, z]));
-          group.add(TK.mesh.box(0.28, 4.5, 0.28, timber, [-1.15, 2.2, z]).rotateZ(-0.46));
-          group.add(TK.mesh.box(0.28, 4.5, 0.28, timber, [1.15, 2.2, z]).rotateZ(0.46));
-        });
-        group.add(TK.mesh.cyl(0.18, 0.18, 2.6, iron, [0, 4.1, 0], 16).rotateX(Math.PI / 2));
-        const armPivot = new THREE.Group();
-        armPivot.position.set(0, 4.1, 0);
-        group.add(armPivot);
-        armPivot.add(TK.mesh.box(6.8, 0.32, 0.32, timber, [-1.5, 0, 0]));
-        const bucket = new THREE.Group();
-        bucket.position.set(1.7, 0, 0);
-        bucket.add(TK.mesh.box(1.25, 1.5, 1.25, timber, [0, -1.15, 0]));
-        armPivot.add(bucket);
-        armPivot.add(TK.mesh.sphere(0.44, TK.mat.glow('#f97316', 1.4), [-4.8, -0.4, 0], 16));
+        const treb = TK.prefab.trebuchet();
+        group.add(treb);
         group.add(TK.mesh.human('#38bdf8', 0.7).translateX(2.9).translateZ(1.4));
         group.add(TK.ui.label("6,000 KG COUNTERWEIGHT", [1.5, 5.7, 0], "#facc15", "5:1 LEVERAGE RATIO", 1.0));
-        return (localT, p) => {
-          const swing = TK.easeInOut((p - 0.32) / 0.45);
-          const angle = TK.lerp(-0.52, 0.95, swing);
-          armPivot.rotation.z = -angle;
-          bucket.rotation.z = angle;
-        };
+        return (localT, p) => { treb.userData.animateSwing(p); };
       }
     },
     {
-      duration: 5.6,
+      duration: 5.0,
       narration: "When the six-ton counterweight dropped, the long sling whipped ninety-kilogram boulders at two hundred kilometers per hour.",
       sfx: "boom",
       env: "grassland",
@@ -792,10 +990,13 @@ const SHOWCASE_SCRIPTS = {
       build(group, THREE, TK) {
         const wall = TK.prefab.castleWall({ rows: 8, cols: 8, x: 1.5 });
         const boulder = TK.mesh.sphere(0.56, TK.mat.glow('#f97316', 1.6), [-8, 4, 0], 20);
-        group.add(wall, boulder);
+        const smoke = TK.fx.smoke([1.5, 1.5, 0], 1.5);
+        group.add(wall, boulder, smoke);
         group.add(TK.ui.label("200 KM/H IMPACT", [0.8, 5.5, 0], "#ef4444", "90 KG STONE BOULDER"));
         return (localT, p) => {
           wall.userData.animateImpact(p, 0.35);
+          smoke.visible = p > 0.35;
+          if (p > 0.35) smoke.userData.update(localT);
           if (p < 0.35) {
             const fp = p / 0.35;
             boulder.position.set(TK.lerp(-9.0, 1.1, fp), TK.lerp(4.6, 2.3, fp) + Math.sin(fp * Math.PI) * 1.3, 0);
@@ -813,17 +1014,18 @@ const SHOWCASE_SCRIPTS = {
   title: "How Viking Longships Crossed Oceans",
   shots: [
     {
-      duration: 5.6,
+      duration: 5.0,
       narration: "How did Viking longships cross brutal Atlantic storms and still sail right up shallow rivers?",
       sfx: "whoosh",
       env: "ocean",
       camera: { from: [-7, 4.2, 11.5], to: [5, 5.2, 10.0], lookAt: [0, 1.8, 0], fov: 40 },
       build(group, THREE, TK) {
         const ship = TK.prefab.ship({ length: 7.4, sailColor: '#dc2626' });
-        group.add(ship);
+        const ripples = TK.fx.waterRipples([0, 0.15, 0], 4.5, '#38bdf8');
+        group.add(ship, ripples);
         group.add(TK.ui.dimensionLine([-3.5, 0.4, 2.3], [3.5, 0.4, 2.3], "30M OAK HULL", "#facc15"));
         group.add(TK.ui.label("1 METER SHALLOW DRAFT", [0, 6.0, 0], "#38bdf8", "OCEAN + RIVER READY"));
-        return (localT) => { ship.userData.animateRow(localT); };
+        return (localT) => { ship.userData.animateRow(localT); ripples.userData.update(localT); };
       }
     }
   ]

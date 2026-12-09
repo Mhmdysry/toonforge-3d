@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viral Video Templates — ToonForge AI Studio</title>
+  <meta name="description" content="Create Animated History, Ink Legends, Stickman History, Word Quiz, and House Build Timelapse Shorts in 22 languages." />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .tpl-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; cursor: pointer; transition: all 0.18s; position: relative; }
+    .tpl-card:hover, .tpl-card.active { border-color: var(--accent); background: #192036; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
+    .tpl-badge { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .tpl-card h3 { margin: 6px 0 6px; font-size: 16px; }
+    .tpl-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .meta-pills span { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #0c101b; border: 1px solid var(--border); color: #cbd5e1; }
+    .scene-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; max-height: 290px; overflow-y: auto; padding-right: 4px; }
+    .scene-row { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; background: #0b0e18; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    .scene-row input { width: 100%; background: transparent; border: none; color: var(--text); font-size: 13px; outline: none; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-icon">3D</span>
+        <span>Toon<strong>Forge</strong></span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html#studio">Toon Studio 3D (Free)</a>
+        <a href="./templates.html" style="color:#facc15;font-weight:600;">Templates</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./pricing.html#affiliates">Affiliates</a>
+      </div>
+      <a href="./pricing.html" class="btn btn-primary btn-sm">Creator Plans</a>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding: 38px 0 22px;">
+    <div class="container hero-inner">
+      <div class="pill">All Viral Formats • 22 Languages • Live Browser Render</div>
+      <h1>Pick a <span class="gradient-text">Trending Template</span></h1>
+      <p class="hero-sub">
+        Select a viral faceless format below. Customize your topic, language, and script, preview live, and export a 1080p MP4 directly in your browser.
+      </p>
+    </div>
+  </header>
+
+  <section class="container">
+    <!-- TEMPLATE SELECTOR CARDS -->
+    <div class="tpl-grid" id="tplGrid">
+      <div class="tpl-card active" data-tpl="animated-history">
+        <div class="tpl-badge">Trending • 9:16</div>
+        <h3>Animated History</h3>
+        <p>Flat 2D cartoon characters (round white heads &amp; thin dark stick limbs) inside a richly detailed 3D world with a deadpan twist.</p>
+        <div class="meta-pills"><span>2D in 3D World</span><span>~4s cuts</span></div>
+      </div>
+
+      <div class="tpl-card" data-tpl="ink-legends">
+        <div class="tpl-badge">Zelva Style • 9:16</div>
+        <h3>Ink Legends</h3>
+        <p>Hand-drawn comic ink characters lit in deep midnight blues and burning ambers with fast cinematic camera moves.</p>
+        <div class="meta-pills"><span>Blue &amp; Amber</span><span>Fast Cuts</span></div>
+      </div>
+
+      <div class="tpl-card" data-tpl="stickman-history">
+        <div class="tpl-badge">Popular • 9:16</div>
+        <h3>Stickman History</h3>
+        <p>Goofy stick-figure caveman, knight, or villager showing how people really slept, cooked, or survived thousands of years ago.</p>
+        <div class="meta-pills"><span>Comedy + Facts</span><span>Stick Rig</span></div>
+      </div>
+
+      <div class="tpl-card" data-tpl="word-quiz">
+        <div class="tpl-badge">22 Languages • 9:16</div>
+        <h3>Word Quiz</h3>
+        <p>A picture appears, a 3-2-1 countdown ticks, then the word pops up with phonetic pronunciation and audio chimes.</p>
+        <div class="meta-pills"><span>3-2-1 Timer</span><span>Phonetics</span></div>
+      </div>
+
+      <div class="tpl-card" data-tpl="house-timelapse">
+        <div class="tpl-badge">Locked Camera • 9:16</div>
+        <h3>House Build Timelapse</h3>
+        <p>Wide locked-camera 3D timelapse clearing an old ruin and building foundation, timber frame, roof, porch, pond, and warm lights.</p>
+        <div class="meta-pills"><span>3D Timelapse</span><span>ASMR SFX</span></div>
+      </div>
+    </div>
+
+    <!-- 3-STEP TEMPLATE BUILDER + LIVE PREVIEW -->
+    <main class="studio-layout" style="padding-left:0;padding-right:0;">
+      <div class="studio-left">
+        <!-- STEP 1 -->
+        <section class="card">
+          <div class="card-head">
+            <h2><span class="step-badge">1</span> <span id="step1PromptLabel">Which story or strange historical fact?</span></h2>
+            <button id="suggestBtn" class="btn btn-ghost btn-sm">✨ Suggest titles with AI</button>
+          </div>
+          <p class="hint" id="tplDescHint">
+            Flat 2D cartoon characters with round white heads and stick arms living inside a 3D environment, with a deadpan voiceover that reveals the real reason at the end.
+          </p>
+          <div class="topic-row" style="margin-bottom:0;">
+            <input id="tplTopic" type="text" value="Why Pirates Actually Wore Eyepatches (Not Because of Missing Eyes)" />
+            <button id="genScriptBtn" class="btn btn-primary">Write Script &amp; Scenes</button>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="card">
+          <div class="card-head">
+            <h2><span class="step-badge">2</span> Voice &amp; Video Settings</h2>
+            <span class="tag">22 Languages • ElevenLabs &amp; Browser TTS</span>
+          </div>
+          <div class="settings-grid" style="margin-bottom:0;">
+            <label class="control">
+              <span>Video Language</span>
+              <select id="tplLang">
+                <option value="English" selected>English</option>
+                <option value="Arabic · العربية">Arabic · العربية</option>
+                <option value="Spanish · Español">Spanish · Español</option>
+                <option value="Hindi · हिन्दी">Hindi · हिन्दी</option>
+                <option value="Portuguese · Português">Portuguese · Português</option>
+                <option value="French · Français">French · Français</option>
+                <option value="Indonesian · Bahasa Indonesia">Indonesian</option>
+                <option value="German · Deutsch">German · Deutsch</option>
+                <option value="Russian · Русский">Russian · Русский</option>
+                <option value="Japanese · 日本語">Japanese · 日本語</option>
+                <option value="Chinese · 中文">Chinese · 中文</option>
+                <option value="Turkish · Türkçe">Turkish · Türkçe</option>
+                <option value="Korean · 한국어">Korean · 한국어</option>
+                <option value="Italian · Italiano">Italian · Italiano</option>
+                <option value="Filipino">Filipino</option>
+                <option value="Polish · Polski">Polish · Polski</option>
+                <option value="Dutch · Nederlands">Dutch · Nederlands</option>
+                <option value="Ukrainian · Українська">Ukrainian</option>
+                <option value="Malay · Bahasa Melayu">Malay</option>
+                <option value="Tamil · தமிழ்">Tamil · தமிழ்</option>
+                <option value="Swedish · Svenska">Swedish</option>
+                <option value="Romanian · Română">Romanian</option>
+              </select>
+            </label>
+
+            <label class="control">
+              <span>Narrator Voice</span>
+              <select id="tplVoice">
+                <option value="Josh">Josh · Deep Young American</option>
+                <option value="Adam">Adam · Deadpan Storyteller</option>
+                <option value="Layla">Layla · Warm Arabic Narrator</option>
+                <option value="Marcus">Marcus · Dark Cinematic</option>
+              </select>
+            </label>
+
+            <label class="control">
+              <span>Captions</span>
+              <select id="tplCapStyle">
+                <option value="yellow" selected>YellowPop · Large · Bottom</option>
+                <option value="white">BoldWhite · Medium · Bottom</option>
+                <option value="pill">BoxedPill · Medium · Center</option>
+              </select>
+            </label>
+
+            <label class="control">
+              <span>Length</span>
+              <select id="tplLength">
+                <option value="20">About 20 seconds</option>
+                <option value="30" selected>About 30 seconds</option>
+                <option value="40">About 40 seconds</option>
+                <option value="60">About 60 seconds</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="card">
+          <div class="card-head">
+            <h2><span class="step-badge">3</span> Review &amp; Edit the Script</h2>
+            <button id="copyTplPromptBtn" class="btn btn-ghost btn-sm">Copy Claude Prompt</button>
+          </div>
+          <p class="hint">
+            Edit any line below—the live 9:16 preview and word-by-word captions update automatically. You can also upload a voiceover file to sync exact timing.
+          </p>
+          <div id="sceneList" class="scene-list"></div>
+
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              Upload Voiceover (Optional)
+              <input id="tplAudioInput" type="file" accept="audio/*" hidden />
+            </label>
+            <button id="exportTplBtn" class="btn btn-accent" style="flex:1;">Export 1080p MP4 Video</button>
+          </div>
+          <div id="tplStatus" class="status">Ready to preview &amp; export.</div>
+        </section>
+      </div>
+
+      <!-- LIVE CANVAS PLAYER -->
+      <aside class="studio-right">
+        <div class="card preview-card">
+          <div class="preview-header">
+            <span class="live-dot"></span>
+            <strong id="activeTplTitle">Animated History Preview</strong>
+            <span id="tplShotBadge" class="scene-badge">Beat 1 / 5</span>
+          </div>
+          <div class="stage-frame ratio-9-16">
+            <canvas id="tplCanvas" width="720" height="1280"></canvas>
+          </div>
+          <div class="timeline-box">
+            <input id="tplSeek" type="range" min="0" max="25" step="0.01" value="0" />
+            <div class="time-meta">
+              <span id="tplTimeLabel">0.0s / 25.0s</span>
+              <span>9:16 • 30 fps</span>
+            </div>
+          </div>
+          <div class="player-controls">
+            <button id="tplPlayBtn" class="btn btn-primary" style="flex:1;">▶ Play Preview</button>
+            <button id="tplRestartBtn" class="btn btn-ghost">↺ Restart</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <script type="module">
+    import { Muxer, ArrayBufferTarget } from 'https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.mjs';
+
+    const TEMPLATES = {
+      'animated-history': {
+        name: 'Animated History',
+        desc: 'Flat 2D cartoon characters (round white heads & thin dark stick arms) inside a richly detailed 3D world with a deadpan storyteller twist.',
+        suggestions: [
+          'Why Pirates Actually Wore Eyepatches (Not Because of Missing Eyes)',
+          'Why Wild West Saloons Had Swinging Doors Halfway Up',
+          'Why Victorian Doctors Carried Walking Sticks Filled With Perfume',
+          'How Roman Gladiators Actually Ate a Vegetarian Bean Diet'
+        ],
+        beats: [
+          'Everyone thinks pirates wore eyepatches because they lost an eye in battle.',
+          'In reality fighting on a wooden ship meant jumping from blinding sunlight into pitch-black decks below.',
+          'Human eyes take twenty minutes to adapt to total darkness, which is way too slow during a sword fight.',
+          'So pirates kept one eye covered in darkness all day long.',
+          'The moment they jumped below deck they flipped the patch and could see in the dark instantly.'
+        ]
+      },
+      'ink-legends': {
+        name: 'Ink Legends',
+        desc: 'Flat hand-drawn comic characters with expressive ink lines lit in deep midnight blues and burning ambers with fast camera moves.',
+        suggestions: [
+          'The Lone Samurai Who Held a Bridge Against 500 Warriors',
+          'How One Greek Runner Ran 26 Miles and Started the Marathon',
+          'The Night 300 Spartans Built a Wall of Bronze Shields',
+          'The Forgotten Inventor Who Built a Steam Engine in Ancient Alexandria'
+        ],
+        beats: [
+          'Under a sky of burning embers one warrior stood alone on a narrow timber bridge.',
+          'Five hundred soldiers charged across the planks expecting an easy victory.',
+          'Because the bridge was only two meters wide their numbers became useless.',
+          'Every strike echoed through the canyon as torches lit the midnight fog.',
+          'By dawn the army retreated, defeated by geometry and a single blade.'
+        ]
+      },
+      'stickman-history': {
+        name: 'Stickman History',
+        desc: 'A goofy stick-figure caveman, knight, or villager showing how people really slept, cooked, or survived thousands of years ago.',
+        suggestions: [
+          'Why Medieval People Slept Sitting Almost Straight Up in Tiny Cupboards',
+          'How People Brushed Their Teeth Before Toothpaste Existed',
+          'Why Medieval Hours Changed Length Every Single Season',
+          'What Being a Castle Guard in Winter Actually Felt Like'
+        ],
+        beats: [
+          'If you visited a medieval bedroom you would think everyone slept inside kitchen cabinets.',
+          'People actually slept sitting halfway upright inside short wooden boxes with doors.',
+          'First, it trapped body heat when stone castles froze solid in winter.',
+          'Second, superstition made them believe lying flat made you look dead.',
+          'Plus you could lock the cupboard door so rats could not steal your midnight cheese.'
+        ]
+      },
+      'word-quiz': {
+        name: 'Word Quiz',
+        desc: 'A picture appears, a 3-2-1 countdown ticks, then the word pops up with phonetic pronunciation in 22 languages.',
+        suggestions: [
+          'Can You Name These 3 Rare English Objects Before the Timer Ends?',
+          'Level 1 to Level 3 Everyday Tools You See But Cannot Name',
+          'Ancient Egyptian Symbols: Guess the Word in 3 Seconds',
+          'B2 to C2 English Vocabulary Challenge'
+        ],
+        beats: [
+          'HOURGLASS • /ˈaʊər.ɡlæs/ • Measured time using falling sand',
+          'ASTROLABE • /ˈæs.trə.leɪb/ • Ancient brass star navigator',
+          'TREBUCHET • /ˈtreb.jʊ.ʃeɪ/ • Gravity counterweight siege engine',
+          'OBELISK • /ˈɒb.əl.ɪsk/ • Monolithic четырех-sided stone monument',
+          'AQUEDUCT • /ˈæk.wɪ.dʌkt/ • Stone arch water channel'
+        ]
+      },
+      'house-timelapse': {
+        name: 'House Build Timelapse',
+        desc: 'Wide locked-camera timelapse clearing an old ruin and building foundation, timber frame, roof, porch, garden, and warm lights.',
+        suggestions: [
+          'From Abandoned Stone Ruin to Cozy Mountain Cabin in 30 Seconds',
+          'Building a Glass & Timber Lakehouse Step by Step',
+          'Desert Oasis Villa Timelapse: Foundation to Pool & Lanterns',
+          'Restoring a 200-Year-Old Farmhouse From Scratch'
+        ],
+        beats: [
+          'Stage 1: Clearing the overgrown ruin and leveling the rocky soil.',
+          'Stage 2: Pouring the reinforced stone foundation and base slab.',
+          'Stage 3: Raising the heavy oak timber frame and wall beams.',
+          'Stage 4: Laying the pitched slate roof and wrap-around wooden porch.',
+          'Stage 5: Planting the garden pond and switching on warm evening lights.'
+        ]
+      }
+    };
+
+    const canvas = document.getElementById('tplCanvas');
+    const ctx = canvas.getContext('2d');
+    const sceneList = document.getElementById('sceneList');
+    const tplTopic = document.getElementById('tplTopic');
+    const tplStatus = document.getElementById('tplStatus');
+    const tplSeek = document.getElementById('tplSeek');
+    const tplTimeLabel = document.getElementById('tplTimeLabel');
+    const tplShotBadge = document.getElementById('tplShotBadge');
+    const tplPlayBtn = document.getElementById('tplPlayBtn');
+
+    let currentTplKey = new URLSearchParams(location.search).get('t') || 'animated-history';
+    if (!TEMPLATES[currentTplKey]) currentTplKey = 'animated-history';
+
+    let beats = [...TEMPLATES[currentTplKey].beats];
+    let beatDur = 4.6;
+    let totalDur = beats.length * beatDur;
+    let currentTime = 0;
+    let isPlaying = false;
+    let lastRaf = 0;
+    let uploadedAudio = null;
+    let suggestIdx = 0;
+
+    function rebuildBeatInputs() {
+      sceneList.innerHTML = '';
+      beats.forEach((text, i) => {
+        const row = document.createElement('div');
+        row.className = 'scene-row';
+        row.innerHTML = `<span class="step-badge" style="width:24px;height:24px;">${i + 1}</span><input type="text" value="${text.replace(/"/g, '&quot;')}" />`;
+        row.querySelector('input').addEventListener('input', (e) => {
+          beats[i] = e.target.value;
+          renderFrame(currentTime);
+        });
+        sceneList.appendChild(row);
+      });
+      totalDur = uploadedAudio ? uploadedAudio.duration : beats.length * beatDur;
+      tplSeek.max = totalDur.toFixed(2);
+    }
+
+    function selectTemplate(key) {
+      currentTplKey = key;
+      document.querySelectorAll('.tpl-card').forEach(c => c.classList.toggle('active', c.dataset.tpl === key));
+      const tpl = TEMPLATES[key];
+      document.getElementById('activeTplTitle').textContent = `${tpl.name} Preview`;
+      document.getElementById('tplDescHint').textContent = tpl.desc;
+      tplTopic.value = tpl.suggestions[0];
+      beats = [...tpl.beats];
+      currentTime = 0;
+      rebuildBeatInputs();
+      renderFrame(0);
+    }
+
+    // ========================================================================
+    // PROCEDURAL MULTI-TEMPLATE 2.5D / STICKMAN / QUIZ / TIMELAPSE RENDERER
+    // ========================================================================
+    function draw2DCharacterIn3DWorld(ctx, W, H, localT, p, beatIdx, isInk) {
+      // 1. 3D perspective environment background (deep blue & burning amber for Ink Legends, warm Western/Pirate deck for Animated History)
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      if (isInk) {
+        grad.addColorStop(0, '#040814');
+        grad.addColorStop(0.55, '#0f172a');
+        grad.addColorStop(1, '#7c2d12');
+      } else {
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(0.6, '#1e293b');
+        grad.addColorStop(1, '#451a03');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Cinematic camera zoom & pan
+      ctx.save();
+      const zoom = 1.0 + p * 0.14;
+      const panX = (beatIdx % 2 === 0 ? -1 : 1) * (p - 0.5) * 45;
+      ctx.translate(W / 2 + panX, H * 0.52);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-W / 2, -H * 0.52);
+
+      // 3D Perspective Floor Grid / Wooden Deck Planks
+      const horizonY = H * 0.56;
+      ctx.fillStyle = isInk ? '#090d18' : '#29180b';
+      ctx.fillRect(0, horizonY, W, H - horizonY);
+      ctx.strokeStyle = isInk ? 'rgba(249, 115, 22, 0.25)' : 'rgba(250, 204, 21, 0.18)';
+      ctx.lineWidth = 3;
+      for (let i = -6; i <= 6; i++) {
+        ctx.beginPath();
+        ctx.moveTo(W / 2 + i * 35, horizonY);
+        ctx.lineTo(W / 2 + i * 190, H);
+        ctx.stroke();
+      }
+      for (let y = horizonY + 25; y < H; y += (y - horizonY) * 0.35 + 12) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // 3D Architectural Pillars / Ship Masts in mid-ground
+      [-210, 210].forEach((offsetX, idx) => {
+        ctx.fillStyle = isInk ? '#111827' : '#3e2723';
+        ctx.fillRect(W / 2 + offsetX - 28, H * 0.16, 56, horizonY - H * 0.12);
+        // Burning Amber Torch Glow
+        const glow = ctx.createRadialGradient(W / 2 + offsetX, H * 0.36, 5, W / 2 + offsetX, H * 0.36, 110);
+        glow.addColorStop(0, 'rgba(251, 146, 60, 0.85)');
+        glow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath(); ctx.arc(W / 2 + offsetX, H * 0.36, 110, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Hero 2D Character (Round white head, thick ink outline, expressive face & animated stick limbs!)
+      const charX = W / 2 + Math.sin(localT * 2.5) * 18;
+      const charY = H * 0.58 + Math.abs(Math.sin(localT * 6)) * -12;
+
+      // Ground contact shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath(); ctx.ellipse(charX, charY + 135, 65, 18, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Stick limbs & torso
+      ctx.strokeStyle = isInk ? '#f8fafc' : '#111827';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      // Legs walking
+      const step = Math.sin(localT * 6) * 28;
+      ctx.beginPath(); ctx.moveTo(charX - 18, charY + 45); ctx.lineTo(charX - 24 + step, charY + 130); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(charX + 18, charY + 45); ctx.lineTo(charX + 24 - step, charY + 130); ctx.stroke();
+
+      // Torso tunic
+      ctx.fillStyle = isInk ? '#1e293b' : (beatIdx % 2 === 0 ? '#dc2626' : '#2563eb');
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.roundRect(charX - 42, charY - 45, 84, 96, 22);
+      ctx.fill(); ctx.stroke();
+
+      // Gesturing Stick Arms
+      const armWave = Math.sin(localT * 5) * 24;
+      ctx.beginPath(); ctx.moveTo(charX - 42, charY - 20); ctx.lineTo(charX - 95, charY - 40 + armWave); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(charX + 42, charY - 20); ctx.lineTo(charX + 95, charY - 55 - armWave); ctx.stroke();
+
+      // Round White Cartoon Head
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(charX, charY - 105, 58, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Expressive Eyes & Eyepatch / Ink Brows
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.arc(charX - 18, charY - 110, 8, 0, Math.PI * 2); ctx.fill();
+      if (beatIdx % 2 === 0 && !isInk) {
+        // Pirate eyepatch flip!
+        ctx.beginPath(); ctx.moveTo(charX - 54, charY - 125); ctx.lineTo(charX + 54, charY - 95); ctx.stroke();
+        ctx.beginPath(); ctx.arc(charX + 18, charY - 108, 15, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.arc(charX + 18, charY - 110, 8, 0, Math.PI * 2); ctx.fill();
+      }
+      // Animated talking mouth
+      const mouthH = 6 + Math.abs(Math.sin(localT * 11)) * 14;
+      ctx.beginPath(); ctx.ellipse(charX, charY - 82, 14, mouthH, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawWordQuizFrame(ctx, W, H, localT, p, beatText) {
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, '#1e1b4b');
+      grad.addColorStop(1, '#090d16');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      const parts = beatText.split('•').map(s => s.trim());
+      const word = parts[0] || 'TREBUCHET';
+      const phonetic = parts[1] || '/ˈtreb.jʊ.ʃeɪ/';
+      const hint = parts[2] || 'Guess the word before time runs out!';
+
+      // Picture / Icon Card at top
+      ctx.fillStyle = '#141928';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.roundRect(W * 0.14, H * 0.14, W * 0.72, H * 0.28, 28); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '700 30px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(hint.slice(0, 34), W / 2, H * 0.28);
+
+      // 3 - 2 - 1 Countdown Ring (first 62% of beat) vs Word Reveal (last 38%)
+      if (p < 0.62) {
+        const countNum = Math.max(1, 3 - Math.floor((p / 0.62) * 3));
+        const ringP = ((p / 0.62) * 3) % 1;
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.arc(W / 2, H * 0.56, 85, -Math.PI / 2, -Math.PI / 2 + (1 - ringP) * Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#facc15';
+        ctx.font = '900 92px system-ui, sans-serif';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(countNum), W / 2, H * 0.56);
+      } else {
+        ctx.fillStyle = '#4ade80';
+        ctx.font = '900 62px system-ui, sans-serif';
+        ctx.fillText(word.toUpperCase(), W / 2, H * 0.53);
+        ctx.fillStyle = '#facc15';
+        ctx.font = '700 36px system-ui, sans-serif';
+        ctx.fillText(phonetic, W / 2, H * 0.60);
+      }
+    }
+
+    function drawHouseTimelapseFrame(ctx, W, H, overallProgress) {
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, overallProgress > 0.8 ? '#0f172a' : '#0284c7');
+      grad.addColorStop(0.55, overallProgress > 0.8 ? '#312e81' : '#bae6fd');
+      grad.addColorStop(0.56, '#15803d');
+      grad.addColorStop(1, '#14532d');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      const cx = W / 2, baseY = H * 0.62;
+      // Stage 1+: Foundation slab
+      if (overallProgress > 0.08) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(cx - 190, baseY - 25, 380, 35);
+      }
+      // Stage 2+: Timber Frame & Walls
+      if (overallProgress > 0.28) {
+        ctx.fillStyle = overallProgress > 0.5 ? '#f8fafc' : '#b45309';
+        ctx.fillRect(cx - 170, baseY - 175, 340, 150);
+      }
+      // Stage 3+: Pitched Slate Roof
+      if (overallProgress > 0.55) {
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.moveTo(cx - 205, baseY - 175);
+        ctx.lineTo(cx, baseY - 295);
+        ctx.lineTo(cx + 205, baseY - 175);
+        ctx.closePath();
+        ctx.fill();
+      }
+      // Stage 4+: Warm Glowing Windows & Garden Pond
+      if (overallProgress > 0.75) {
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(cx - 115, baseY - 130, 65, 55);
+        ctx.fillRect(cx + 50, baseY - 130, 65, 55);
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.ellipse(cx + 95, baseY + 85, 85, 32, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function renderFrame(t) {
+      const clampedT = Math.min(Math.max(0, t), Math.max(0, totalDur - 0.001));
+      const beatDurActual = totalDur / beats.length;
+      const beatIdx = Math.min(beats.length - 1, Math.floor(clampedT / beatDurActual));
+      const localT = clampedT - beatIdx * beatDurActual;
+      const p = Math.min(1, Math.max(0, localT / beatDurActual));
+
+      const W = canvas.width, H = canvas.height;
+      if (currentTplKey === 'word-quiz') {
+        drawWordQuizFrame(ctx, W, H, localT, p, beats[beatIdx]);
+      } else if (currentTplKey === 'house-timelapse') {
+        drawHouseTimelapseFrame(ctx, W, H, clampedT / totalDur);
+      } else {
+        draw2DCharacterIn3DWorld(ctx, W, H, localT, p, beatIdx, currentTplKey === 'ink-legends');
+      }
+
+      // Edge-Safe Word-by-Word Captions
+      const words = (beats[beatIdx] || '').split(/\s+/).filter(Boolean);
+      if (words.length) {
+        const activeWord = Math.min(words.length - 1, Math.floor(p * words.length));
+        const chunkStart = Math.floor(activeWord / 3) * 3;
+        const chunk = words.slice(chunkStart, chunkStart + 3);
+        const textLine = chunk.join(' ').toUpperCase();
+
+        ctx.save();
+        let fontSize = 44;
+        ctx.font = `900 ${fontSize}px Impact, "Arial Black", system-ui, sans-serif`;
+        const maxW = W * 0.82;
+        const mW = ctx.measureText(textLine).width;
+        if (mW > maxW) {
+          fontSize = Math.max(24, Math.floor(fontSize * (maxW / mW)));
+          ctx.font = `900 ${fontSize}px Impact, "Arial Black", system-ui, sans-serif`;
+        }
+        ctx.textAlign = 'center';
+        ctx.lineWidth = Math.round(fontSize * 0.18);
+        ctx.strokeStyle = '#000';
+        ctx.strokeText(textLine, W / 2, H * 0.82);
+        ctx.fillStyle = document.getElementById('tplCapStyle').value === 'white' ? '#ffffff' : '#facc15';
+        ctx.fillText(textLine, W / 2, H * 0.82);
+        ctx.restore();
+      }
+
+      tplSeek.value = clampedT.toFixed(2);
+      tplTimeLabel.textContent = `${clampedT.toFixed(1)}s / ${totalDur.toFixed(1)}s`;
+      tplShotBadge.textContent = `Beat ${beatIdx + 1} / ${beats.length}`;
+    }
+
+    function tick(now) {
+      if (!isPlaying) return;
+      currentTime += (now - lastRaf) / 1000;
+      lastRaf = now;
+      if (currentTime >= totalDur) {
+        currentTime = totalDur;
+        renderFrame(currentTime);
+        isPlaying = false;
+        tplPlayBtn.textContent = '▶ Play Preview';
+        return;
+      }
+      renderFrame(currentTime);
+      requestAnimationFrame(tick);
+    }
+
+    document.querySelectorAll('.tpl-card').forEach(card => {
+      card.addEventListener('click', () => selectTemplate(card.dataset.tpl));
+    });
+
+    document.getElementById('suggestBtn').addEventListener('click', () => {
+      const list = TEMPLATES[currentTplKey].suggestions;
+      suggestIdx = (suggestIdx + 1) % list.length;
+      tplTopic.value = list[suggestIdx];
+    });
+
+    document.getElementById('genScriptBtn').addEventListener('click', () => {
+      const topic = tplTopic.value.trim() || 'Strange Historical Mystery';
+      beats = [
+        `Everyone thinks they know the true story behind ${topic}.`,
+        `But looking closer at the historical evidence reveals a completely different problem.`,
+        `People back then had to solve this using clever everyday physics instead of modern tech.`,
+        `So they invented a simple trick that worked in seconds.`,
+        `And that hidden detail changed how history remembers it forever.`
+      ];
+      currentTime = 0;
+      rebuildBeatInputs();
+      renderFrame(0);
+      tplStatus.className = 'status ok';
+      tplStatus.textContent = `Generated 5-beat story for "${topic}". Edit any line above!`;
+    });
+
+    tplPlayBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        isPlaying = false;
+        tplPlayBtn.textContent = '▶ Play Preview';
+      } else {
+        if (currentTime >= totalDur - 0.05) currentTime = 0;
+        isPlaying = true;
+        lastRaf = performance.now();
+        tplPlayBtn.textContent = '⏸ Pause';
+        requestAnimationFrame(tick);
+      }
+    });
+
+    document.getElementById('tplRestartBtn').addEventListener('click', () => {
+      currentTime = 0; renderFrame(0);
+    });
+
+    tplSeek.addEventListener('input', () => {
+      isPlaying = false;
+      tplPlayBtn.textContent = '▶ Play Preview';
+      currentTime = Number(tplSeek.value);
+      renderFrame(currentTime);
+    });
+
+    document.getElementById('copyTplPromptBtn').addEventListener('click', async (e) => {
+      const tpl = TEMPLATES[currentTplKey];
+      const prompt = `Write a viral ${tpl.name} Short about "${tplTopic.value}" in ${document.getElementById('tplLang').value} (${document.getElementById('tplLength').value}s). Style: ${tpl.desc}. Return a clean voiceover script block and 6 numbered visual scene beats.`;
+      await navigator.clipboard.writeText(prompt);
+      e.target.textContent = '✓ Prompt Copied!';
+      setTimeout(() => (e.target.textContent = 'Copy Claude Prompt'), 1600);
+    });
+
+    document.getElementById('exportTplBtn').addEventListener('click', async (e) => {
+      if (typeof VideoEncoder === 'undefined') {
+        tplStatus.className = 'status err';
+        tplStatus.textContent = 'Use Chrome, Edge, or Safari 16.4+ over HTTPS to export MP4.';
+        return;
+      }
+      isPlaying = false;
+      e.target.disabled = true;
+      const fps = 30, W = 720, H = 1280, frames = Math.ceil(totalDur * fps);
+      const muxer = new Muxer({ target: new ArrayBufferTarget(), video: { codec: 'avc', width: W, height: H }, fastStart: 'in-memory' });
+      const enc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: console.error });
+      enc.configure({ codec: 'avc1.4d002a', width: W, height: H, bitrate: 3_500_000, framerate: fps });
+
+      for (let f = 0; f < frames; f++) {
+        renderFrame(f / fps);
+        const vf = new VideoFrame(canvas, { timestamp: Math.round((f / fps) * 1e6), duration: Math.round((1 / fps) * 1e6) });
+        enc.encode(vf, { keyFrame: f % 60 === 0 });
+        vf.close();
+        if (f % 10 === 0) {
+          tplStatus.textContent = `Encoding frame ${f + 1}/${frames}...`;
+          await new Promise(r => setTimeout(r, 0));
+        }
+      }
+      await enc.flush(); enc.close(); muxer.finalize();
+      const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${currentTplKey}-short.mp4`;
+      a.click();
+      e.target.disabled = false;
+      tplStatus.className = 'status ok';
+      tplStatus.textContent = 'Exported MP4 successfully!';
+    });
+
+    selectTemplate(currentTplKey);
+  </script>
+</body>
+</html>

@@ -1,6 +1,9 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { Muxer, ArrayBufferTarget } from 'https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.mjs';
-
 // ============================================================================
 // 1. PROCEDURAL PBR TEXTURES, REFLECTION ENV-MAP & TOONKIT (TK) PRO 3D ENGINE
 // ============================================================================
@@ -135,7 +138,8 @@ const TK = {
       return m;
     },
     box(w, h, d, mat, pos) {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat || TK.mat.solid());
+      const r = Math.min(w, h, d) * 0.08;
+      const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), mat || TK.mat.solid());
       if (pos) m.position.copy(TK.v3(pos));
       return TK.mesh.shadow(m);
     },
@@ -291,6 +295,45 @@ const TK = {
       }
       g.scale.setScalar(scale);
       return g;
+    }
+  },
+  gltf: {
+    catalog: {
+      soldier: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/Soldier.glb',
+      robot: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/RobotExpressive/RobotExpressive.glb',
+      horse: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/Horse.glb',
+      fox: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb',
+      helmet: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb',
+      lantern: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Lantern/glTF-Binary/Lantern.glb',
+      car: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb'
+    },
+    _cache: new Map(),
+    _loader: new GLTFLoader(),
+    add(nameOrUrl, parentGroup, opts = {}) {
+      const url = TK.gltf.catalog[nameOrUrl] || nameOrUrl;
+      const holder = new THREE.Group();
+      if (opts.pos) holder.position.copy(TK.v3(opts.pos));
+      if (opts.scale) holder.scale.setScalar(opts.scale);
+      if (opts.rotY) holder.rotation.y = opts.rotY;
+      parentGroup.add(holder);
+
+      const attach = (gltf) => {
+        const clone = SkeletonUtils.clone(gltf.scene);
+        clone.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+        holder.add(clone);
+        if (gltf.animations && gltf.animations.length) {
+          const mixer = new THREE.AnimationMixer(clone);
+          const clip = (opts.anim && THREE.AnimationClip.findByName(gltf.animations, opts.anim)) || gltf.animations[0];
+          const action = mixer.clipAction(clip);
+          action.play();
+          holder.userData.setTime = (t) => mixer.setTime(t * (opts.speed || 1));
+        }
+        if (typeof renderPreview === 'function') renderPreview();
+      };
+
+      if (TK.gltf._cache.has(url)) attach(TK.gltf._cache.get(url));
+      else TK.gltf._loader.load(url, (gltf) => { TK.gltf._cache.set(url, gltf); attach(gltf); });
+      return holder;
     }
   },
 
@@ -1104,6 +1147,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 
 const threeScene = new THREE.Scene();
+threeScene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 threeScene.fog = new THREE.FogExp2(0x131b2e, 0.018);
 const camera = new THREE.PerspectiveCamera(42, 9 / 16, 0.1, 250);
 

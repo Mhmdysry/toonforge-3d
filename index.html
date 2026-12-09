@@ -28,12 +28,12 @@
       <div class="pill">Realistic 3D Explainer Engine • Custom Three.js Code • 1080p MP4</div>
       <h1>Realistic <span class="gradient-text">3D Explainer Shorts</span> From Your Voiceover</h1>
       <p class="hero-sub">
-        Claude writes the narration script and custom Three.js 3D scene code, you record or upload the voiceover, and the entire MP4 video renders right here in your browser.
+        Claude writes an exciting brain-flow narration script and compact 3D scene code, you record or upload the voiceover, and the entire MP4 renders right in your browser.
       </p>
       <div class="hero-pills">
         <span>X-Ray Cutaways</span>
-        <span>Instanced Block Swarms</span>
-        <span>3D Dimension Lines</span>
+        <span>Free-Plan Friendly Prefabs</span>
+        <span>Edge-Safe &amp; RTL Captions</span>
         <span>Physics Debris &amp; Camera Shake</span>
       </div>
     </div>
@@ -44,16 +44,55 @@
       <!-- STEP 1 -->
       <section class="card">
         <div class="card-head">
-          <h2><span class="step-badge">1</span> Get the Script &amp; 3D Code from Claude</h2>
-          <span class="tag">Free Claude Plan Works</span>
+          <h2><span class="step-badge">1</span> Configure &amp; Copy Master Prompt</h2>
+          <span class="tag">Optimized for Claude Free Plan</span>
         </div>
         <p class="hint">
-          1. Copy the Master Prompt and paste it into a new Claude chat (or type your topic first to embed it automatically).<br />
-          2. Claude replies with your voiceover script and full Three.js 3D scene code.<br />
-          <strong>Best topics:</strong> legendary objects (Trojan Horse, trebuchet, Viking longship), ancient wonders, rockets, ships, machines, and things counted or stacked.
+          Choose your preferences below (or leave them on <em>Ask / Recommend</em> so Claude guides you interactively), then copy the Master Prompt into a fresh Claude chat.
         </p>
+
+        <div class="settings-grid" style="margin-bottom: 12px;">
+          <label class="control">
+            <span>Language</span>
+            <select id="promptLang">
+              <option value="Ask me in chat" selected>Ask me in chat</option>
+              <option value="English">English</option>
+              <option value="Arabic (العربية)">Arabic (العربية)</option>
+              <option value="Egyptian Arabic (عامية مصرية)">Egyptian Arabic (مصري)</option>
+              <option value="Spanish (Español)">Spanish</option>
+              <option value="French (Français)">French</option>
+              <option value="German (Deutsch)">German</option>
+              <option value="Turkish (Türkçe)">Turkish</option>
+              <option value="Hindi (हिन्दी)">Hindi</option>
+            </select>
+          </label>
+
+          <label class="control">
+            <span>Region / Context</span>
+            <select id="promptRegion">
+              <option value="Auto-personalize based on me & my region" selected>Auto-Personalize</option>
+              <option value="Egypt & MENA (Middle East & North Africa)">Egypt &amp; MENA</option>
+              <option value="Global / International">Global</option>
+              <option value="North America & UK">US &amp; UK</option>
+              <option value="Europe">Europe</option>
+              <option value="Latin America">Latin America</option>
+              <option value="Asia">Asia</option>
+            </select>
+          </label>
+
+          <label class="control" style="grid-column: span 2;">
+            <span>Target Duration</span>
+            <select id="promptDuration">
+              <option value="Recommend the best duration for my topic and ask me to confirm" selected>Let Claude Recommend Best Duration</option>
+              <option value="25 to 30 seconds (5 shots, punchy Short)">25–30s (Quick Short • 5 Shots)</option>
+              <option value="40 to 45 seconds (7 shots, ideal story pacing)">40–45s (Standard Story • 7 Shots)</option>
+              <option value="55 to 60 seconds (9 shots, deep explainer)">55–60s (Deep Explainer • 9 Shots)</option>
+            </select>
+          </label>
+        </div>
+
         <div class="topic-row">
-          <input id="topicInput" type="text" placeholder="Optional: type topic (e.g. How a Viking Longship Crossed the Atlantic) or leave blank" />
+          <input id="topicInput" type="text" placeholder="Optional: type your topic (or leave blank so Claude suggests tailored ideas)" />
           <button id="copyPromptBtn" class="btn btn-primary">Copy Master Prompt</button>
         </div>
         <div class="quick-links">
@@ -70,7 +109,7 @@
           <button id="clearAudioBtn" class="btn btn-ghost btn-sm" style="display:none;">Remove Audio</button>
         </div>
         <p class="hint">
-          Read Claude's script word for word (a phone voice memo or AI voice like ElevenLabs works great). Supports <code>.mp3</code>, <code>.wav</code>, and <code>.m4a</code>.
+          Read Claude's script naturally (a phone voice memo or AI voice works great). Uploading audio automatically locks the 3D timeline to your exact speaking pace.
         </p>
         <div class="audio-actions">
           <label class="dropzone" for="audioInput" id="dropzone">
@@ -80,7 +119,7 @@
           </label>
           <button id="recordBtn" class="btn btn-ghost record-btn">● Record Mic</button>
         </div>
-        <div id="audioStatus" class="status">No voiceover uploaded yet (preview &amp; export still work with default shot timings).</div>
+        <div id="audioStatus" class="status">No voiceover uploaded yet (preview &amp; export still work with adjustable pacing).</div>
       </section>
 
       <!-- STEP 3 -->
@@ -97,15 +136,16 @@
           <button class="chip" data-example="pyramid">Great Pyramid (550 Blocks + X-Ray)</button>
           <button class="chip" data-example="trojan">Trojan Horse (Cutaway)</button>
           <button class="chip" data-example="trebuchet">Medieval Trebuchet (Physics Smash)</button>
+          <button class="chip" data-example="longship">Viking Longship (Ocean Oars)</button>
         </div>
-        <textarea id="jsonInput" spellcheck="false" placeholder="Paste the full Three.js 3D scene code from Claude here..."></textarea>
+        <textarea id="jsonInput" spellcheck="false" placeholder="Paste the Three.js 3D scene code from Claude here..."></textarea>
         <div id="jsonStatus" class="status"></div>
       </section>
 
       <!-- STEP 4 -->
       <section class="card">
         <div class="card-head">
-          <h2><span class="step-badge">4</span> Export the Video</h2>
+          <h2><span class="step-badge">4</span> Style, Pacing &amp; Export MP4</h2>
           <span class="tag">30 fps H.264 + AAC</span>
         </div>
 
@@ -130,10 +170,12 @@
           </label>
 
           <label class="control">
-            <span>Caption Position</span>
-            <select id="optCaptionPos">
-              <option value="bottom" selected>Bottom</option>
-              <option value="center">Center</option>
+            <span>Pacing / Speed</span>
+            <select id="optPacing">
+              <option value="1.25" selected>Relaxed (Natural Flow)</option>
+              <option value="1.45">Cinematic Slow</option>
+              <option value="1.0">Standard</option>
+              <option value="0.85">Fast Paced</option>
             </select>
           </label>
 
@@ -188,7 +230,7 @@
         <div class="preview-header">
           <span class="live-dot"></span>
           <strong>3D Viewport Preview</strong>
-          <span id="sceneBadge" class="scene-badge">Shot 1 / 5</span>
+          <span id="sceneBadge" class="scene-badge">Shot 1 / 4</span>
         </div>
 
         <div id="stageFrame" class="stage-frame ratio-9-16">
@@ -196,7 +238,7 @@
         </div>
 
         <div class="timeline-box">
-          <input id="seekBar" type="range" min="0" max="20" step="0.01" value="0" />
+          <input id="seekBar" type="range" min="0" max="25" step="0.01" value="0" />
           <div class="time-meta">
             <span id="timeLabel">0.0s / 0.0s</span>
             <span id="aspectLabel">9:16 • 30 fps</span>
@@ -217,32 +259,18 @@
       <div class="card info-card">
         <div class="info-num">TIP 01</div>
         <h3>Start a Fresh Chat</h3>
-        <p>Start a new Claude chat for each video and paste the Master Prompt so Claude focuses 100% on the Three.js scene architecture.</p>
+        <p>Paste the Master Prompt into a new Claude chat. If you didn't type a topic, Claude will suggest personalized regional &amp; global ideas with recommended durations.</p>
       </div>
       <div class="card info-card">
         <div class="info-num">TIP 02</div>
-        <h3>Copy the Whole Code Block</h3>
-        <p>Use Claude's copy button on the JavaScript code block—or click "Paste from Clipboard" in Step 3—down to the very last bracket.</p>
+        <h3>Built for Claude Free Plan</h3>
+        <p>Our engine includes high-detail 3D prefabs (<code>TK.prefab</code>) so Claude writes compact 70-line scripts that render 500+ textured blocks without hitting token limits.</p>
       </div>
       <div class="card info-card">
         <div class="info-num">TIP 03</div>
         <h3>Keep the Tab Open</h3>
-        <p>During MP4 export, your browser renders every 3D frame at 1080p 30fps via WebCodecs. Keep the tab in front until the download completes.</p>
+        <p>During MP4 export, your browser encodes every frame at 1080p 30fps via WebCodecs. Keep the tab in front until the download finishes.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="faq" class="container section-block">
-    <h2 class="section-title">FAQ</h2>
-    <div class="faq-list">
-      <details class="card faq-item" open>
-        <summary>What kind of 3D code does this engine run?</summary>
-        <p>It runs real Three.js JavaScript paired with our built-in ToonKit (<code>TK</code>) procedural library—supporting instanced meshes, procedural stone/wood/metal bump textures, X-ray glass cutaways, 3D dimension callouts, scale human figures, and physics debris.</p>
-      </details>
-      <details class="card faq-item">
-        <summary>Does it work on phones as well as laptops?</summary>
-        <p>Yes. Any modern mobile or desktop browser with WebGL and WebCodecs (Chrome, Edge, Safari 16.4+) can preview and export MP4 videos locally.</p>
-      </details>
     </div>
   </section>
 

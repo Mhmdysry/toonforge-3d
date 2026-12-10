@@ -2164,7 +2164,105 @@ camera.lookAt = function(x, y, z) {
 jsonInput.value = SHOWCASE_SCRIPTS.pyramid;
 loadProjectFromText();
 updatePreviewAspect();
-// Mobile touch-scroll friendliness & auto-scroll to 3D preview on build
+// ============================================================================
+// MOBILE HARD-FIX: GRID OVERFLOW, CACHE BYPASS & INITIAL 3D THUMBNAIL FRAME
+// ============================================================================
+(function applyMobileHardFix() {
+  const style = document.createElement('style');
+  style.id = 'mobile-hard-fix';
+  style.textContent = `
+    html, body {
+      width: 100% !important;
+      max-width: 100vw !important;
+      overflow-x: hidden !important;
+    }
+    .navbar, .hero, .container, .studio-layout, .studio-left, .studio-right, .card {
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    /* Fix CSS Grid 1fr overflow caused by wide <select> and <textarea> elements */
+    .studio-layout {
+      grid-template-columns: minmax(0, 1fr) 390px;
+    }
+    .control {
+      min-width: 0 !important;
+      overflow: hidden;
+    }
+    .control select {
+      max-width: 56% !important;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 960px) {
+      .container { padding: 0 12px !important; }
+      .studio-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px !important;
+      }
+      .studio-right {
+        position: static !important;
+        order: -1 !important;
+        width: 100% !important;
+      }
+      .nav-inner {
+        height: auto !important;
+        padding: 10px 12px !important;
+        flex-wrap: wrap !important;
+      }
+      .nav-links {
+        display: flex !important;
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 14px;
+        padding: 8px 2px 2px;
+        border-top: 1px solid rgba(255,255,255,0.08);
+        font-size: 13px;
+      }
+      .hero { padding: 20px 0 12px !important; }
+      .hero h1 { font-size: 24px !important; line-height: 1.18 !important; }
+      .hero-sub { font-size: 13.5px !important; margin-bottom: 10px !important; }
+      .hero-pills { display: none !important; }
+      .card { padding: 14px !important; border-radius: 14px !important; }
+      .card-head { flex-wrap: wrap !important; gap: 8px !important; }
+      .card-head h2 { font-size: 15px !important; width: 100% !important; }
+      .settings-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; }
+      .settings-grid > .control { grid-column: span 1 !important; }
+      .topic-row, .audio-actions, #kokoroBar {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+      }
+      .topic-row input, .topic-row .btn, .record-btn, #kokoroBar select, #kokoroBar button {
+        width: 100% !important;
+        margin-left: 0 !important;
+      }
+      .topic-row input, .control select, textarea { font-size: 16px !important; }
+      .stage-frame.ratio-9-16 {
+        width: 210px !important;
+        max-width: 62vw !important;
+        height: auto !important;
+        aspect-ratio: 9 / 16 !important;
+        margin: 0 auto !important;
+        border-radius: 16px !important;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+})();
+
+// Show completed 3D Pyramid thumbnail on initial load (at t = 3.6s), and play from 0.0s when Play is tapped
+currentTime = Math.min(3.6, totalDuration * 0.12);
+renderPreview();
+playBtn.addEventListener('click', () => {
+  if (isPlaying && currentTime > 3.5 && currentTime < 3.7) {
+    currentTime = 0;
+  }
+}, true);
+
 previewCanvas.style.touchAction = 'pan-y';
 function scrollPreviewOnMobile() {
   if (window.innerWidth <= 960) {

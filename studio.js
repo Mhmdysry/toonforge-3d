@@ -2164,4 +2164,13 @@ camera.lookAt = function(x, y, z) {
 jsonInput.value = SHOWCASE_SCRIPTS.pyramid;
 loadProjectFromText();
 updatePreviewAspect();
+// Mobile touch-scroll friendliness & auto-scroll to 3D preview on build
+previewCanvas.style.touchAction = 'pan-y';
+function scrollPreviewOnMobile() {
+  if (window.innerWidth <= 960) {
+    previewCanvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+loadJsonBtn.addEventListener('click', scrollPreviewOnMobile);
+document.querySelectorAll('[data-example]').forEach(b => b.addEventListener('click', scrollPreviewOnMobile));
 // === END OF STUDIO.JS ===
